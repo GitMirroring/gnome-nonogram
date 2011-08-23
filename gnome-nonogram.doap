@@ -1,0 +1,45 @@
+<Project xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:foaf="http://xmlns.com/foaf/0.1/"
+         xmlns:gnome="http://api.gnome.org/doap-extensions#"
+         xmlns="http://usefulinc.com/ns/doap#">
+
+    <name>GNOME Nonogram</name>
+    <created>2011-08-23</created>
+    <shortdesc xml:lang="en">
+        Free Software picture logic puzzle game for the GNOME desktop environment
+    </shortdesc>
+    <description xml:lang="en">
+        GNOME Nonogram is a Free Software picture logic puzzle game for the
+        GNOME desktop environment. It is a digitized version of a popular
+        puzzle[1] involving coloring a grid based on number clues to reveal a
+        picture. This puzzle is also known as Griddlers, Hanjie and Paint by
+        Numbers.
+    </description>
+    <category rdf:resource="http://api.gnome.org/doap-extensions#desktop" />
+    <maintainer>
+        <foaf:Person>
+            <foaf:name>Sunil Mohan Adapa</foaf:name>
+            <foaf:mbox rdf:resource="mailto:sunil@medhas.org" />
+        </foaf:Person>
+    </maintainer>
+    <maintainer>
+        <foaf:Person>
+            <foaf:name>O S K Chaitanya</foaf:name>
+            <foaf:mbox rdf:resource="mailto:oskchaitanya@gmail.com" />
+        </foaf:Person>
+    </maintainer>
+    <developer>
+        <foaf:Person>
+            <foaf:name>Sunil Mohan Adapa</foaf:name>
+            <foaf:mbox rdf:resource="mailto:sunil@medhas.org" />
+        </foaf:Person>
+    </developer>
+    <developer>
+        <foaf:Person>
+            <foaf:name>O S K Chaitanya</foaf:name>
+            <foaf:mbox rdf:resource="mailto:oskchaitanya@gmail.com" />
+        </foaf:Person>
+    </developer>
+    <programming-language>JavaScript</programming-language>
+</Project>
