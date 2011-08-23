@@ -1,0 +1,9 @@
+Makefile.in
+Makefile
+aclocal.m4
+configure
+install-sh
+missing
+autom4te.cache
+config.log
+config.status
