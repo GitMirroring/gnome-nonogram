@@ -10,3 +10,5 @@ config.status
 .emacs.desktop
 ChangeLog
 gnome-nonogram-0.1.tar.gz
+src/config.js
+src/gnome-nonogram

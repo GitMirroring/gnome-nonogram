@@ -21,6 +21,12 @@
 # along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 #
 
+NULL =
+
+SUBDIRS = \
+	src \
+	$(NULL)
+
 ChangeLog:
 	if [ -d $(top_srcdir)/.bzr ]; then \
 		bzr log --short > $@; \
