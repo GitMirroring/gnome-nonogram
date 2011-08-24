@@ -7,3 +7,4 @@ missing
 autom4te.cache
 config.log
 config.status
+.emacs.desktop
