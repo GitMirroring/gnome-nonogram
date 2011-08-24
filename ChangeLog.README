@@ -1,0 +1,4 @@
+The ChangeLog file is automatically generated from bazaar log. Do not commit
+the ChangeLog file into the repository. In order to generate the ChangeLog, use
+the command "make ChangeLog". It is automatically generated whenever a
+distribution tarball is generated using "make dist".
