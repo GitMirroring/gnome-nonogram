@@ -27,8 +27,11 @@ const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
 
 var signalHandlers = {
-    quit: Gtk.main_quit
+    quit: Gtk.main_quit,
+    about: about
 };
+
+var aboutDialog;
 
 function main() {
     Gtk.init(Seed.argv);
@@ -38,10 +41,16 @@ function main() {
     builder.connect_signals(signalHandlers);
 
     var window = builder.get_object("main_window");
+    aboutDialog = builder.get_object("aboutdialog");
 
     window.show_all();
 
     Gtk.main();
+}
+
+function about() {
+    aboutDialog.run();
+    aboutDialog.hide();
 }
 
 main();
