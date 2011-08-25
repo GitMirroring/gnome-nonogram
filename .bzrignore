@@ -8,6 +8,7 @@ autom4te.cache
 config.log
 config.status
 .emacs.desktop
+.emacs.desktop.lock
 ChangeLog
 gnome-nonogram-0.1.tar.gz
 src/config.js
