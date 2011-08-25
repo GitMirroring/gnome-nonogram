@@ -28,5 +28,6 @@ AC_PROG_SED
 
 AC_OUTPUT([
     Makefile
+    data/Makefile
     src/Makefile
 ])

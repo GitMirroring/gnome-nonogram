@@ -27,16 +27,12 @@ const Gtk = imports.gi.Gtk;
 
 function main()
 {
-/*
-    var builder = new Gtk.Builder();
+    Gtk.init(Seed.argv);
 
+    var builder = new Gtk.Builder();
     builder.add_from_file(imports.config.datadir + "/main-window.ui");
 
     var window = builder.get_object("main_window");
-*/
-    Gtk.init(Seed.argv);
-
-    var window = new Gtk.Window();
     window.signal.hide.connect(Gtk.main_quit);
 
     window.show_all();
