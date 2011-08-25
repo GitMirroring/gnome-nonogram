@@ -24,16 +24,20 @@
 */
 
 const Gtk = imports.gi.Gtk;
+const GtkBuilder = imports.gtkbuilder;
 
-function main()
-{
+var signalHandlers = {
+    quit: Gtk.main_quit
+};
+
+function main() {
     Gtk.init(Seed.argv);
 
     var builder = new Gtk.Builder();
     builder.add_from_file(imports.config.datadir + "/main-window.ui");
+    builder.connect_signals(signalHandlers);
 
     var window = builder.get_object("main_window");
-    window.signal.hide.connect(Gtk.main_quit);
 
     window.show_all();
 
