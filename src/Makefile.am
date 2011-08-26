@@ -31,6 +31,7 @@ gnome_nonogramdir = $(pkgdatadir)
 
 dist_gnome_nonogram_DATA = \
 	main.js \
+	labeltable.js \
 	$(NULL)
 
 gnome_nonogram_DATA = \
