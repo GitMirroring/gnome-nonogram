@@ -67,9 +67,6 @@ PixelGrid = new GType({
 
             // TODO: change the scale to use integer boundaries for line
             // drawing
-            cairoContext.save();
-            cairoContext.antialias = Cairo.Antialias.NONE;
-
             for(var i = 0; i < this.numRows + 1; ++i) {
                 cairoContext.line_width = 1.0;
                 if(i % 5 == 0)
@@ -102,7 +99,6 @@ PixelGrid = new GType({
                 cairoContext.restore();
             }
 
-            cairoContext.restore();
             return false;
         }
 
