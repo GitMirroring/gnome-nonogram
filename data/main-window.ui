@@ -310,7 +310,7 @@ Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
                   </packing>
                 </child>
                 <child>
-                  <object class="LabelTable" id="column_clues_table">
+                  <object class="ColumnLabelTable" id="column_clues_table">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
                     <property name="n_rows">2</property>
@@ -335,7 +335,7 @@ Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
                   </packing>
                 </child>
                 <child>
-                  <object class="LabelTable" id="row_clues_table">
+                  <object class="RowLabelTable" id="row_clues_table">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
                     <property name="n_rows">2</property>

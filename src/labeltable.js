@@ -22,6 +22,7 @@
 */
 
 const Gtk = imports.gi.Gtk;
+const GObject = imports.gi.GObject;
 
 LabelTable = new GType({
     parent: Gtk.Table.type,
@@ -50,33 +51,52 @@ LabelTable = new GType({
                    array.unshift(" ");
                 }
             }
+        }
 
+        this.populateData = function() {
             for(var i = 0; i < this.data.length; ++i) {
-                print(this.data[i].toString());
+                var array = this.data[i]
+
+                for(var j = 0; j < array.length; ++j) {
+                    var label = new Gtk.Label({label: array[j]});
+
+                    // Assuming orientation == "horizontal" by default
+                    var row = j;
+                    var col = i;
+
+                    if(this.orientation == "vertical") {
+                        row = i;
+                        col = j;
+                    }
+
+                    this.attach(label,
+                                row, row+1, col, col+1,
+                                Gtk.AttachOptions.EXPAND, Gtk.AttachOptions.EXPAND,
+                                0, 0);
+                }
             }
         }
 
         this.normalizeData();
+        this.populateData();
     }
 });
 
-/*
+
 RowLabelTable = new GType({
-    parent: LabelTable,
+    parent: LabelTable.type,
     name: "RowLabelTable",
-    init: function() {
-
-        for(var row in dummy_data) {
-            for(var i = 0; i < row.length; ++i) {
-                row[i]
-                var label = new Gtk.Label({label: );
-            }
-        }
-
-        this.attach(label,
-                    0, 1, 0, 1, // attachment (left, right, top, bottom)
-                    Gtk.AttachOptions.EXPAND, Gtk.AttachOptions.EXPAND, // x,y packing options
-                    0, 0); // padding
-
+    class_init: function(klass, prototype) {
+        prototype.orientation = "horizontal";
     }
-*/
+});
+
+
+ColumnLabelTable = new GType({
+    parent: LabelTable.type,
+    name: "ColumnLabelTable",
+    class_init: function(klass, prototype) {
+        prototype.orientation = "vertical";
+    }
+});
+
