@@ -58,7 +58,10 @@ LabelTable = new GType({
                 var array = this.data[i]
 
                 for(var j = 0; j < array.length; ++j) {
-                    var label = new Gtk.Label({label: array[j]});
+                    var label = new Gtk.Label({
+                        label: array[j],
+                        xalign: this.labelTextXAlign
+                    });
 
                     // Assuming orientation == "horizontal" by default
                     var row = j;
@@ -71,7 +74,10 @@ LabelTable = new GType({
 
                     this.attach(label,
                                 row, row+1, col, col+1,
-                                Gtk.AttachOptions.EXPAND, Gtk.AttachOptions.EXPAND,
+                                Gtk.AttachOptions.EXPAND |
+                                Gtk.AttachOptions.FILL,
+                                Gtk.AttachOptions.EXPAND |
+                                Gtk.AttachOptions.FILL,
                                 0, 0);
                 }
             }
@@ -88,6 +94,7 @@ RowLabelTable = new GType({
     name: "RowLabelTable",
     class_init: function(klass, prototype) {
         prototype.orientation = "horizontal";
+        prototype.labelTextXAlign = 1.0;
     }
 });
 
@@ -97,6 +104,7 @@ ColumnLabelTable = new GType({
     name: "ColumnLabelTable",
     class_init: function(klass, prototype) {
         prototype.orientation = "vertical";
+        prototype.labelTextXAlign = 0.5;
     }
 });
 
