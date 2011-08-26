@@ -288,7 +288,7 @@ Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
                 <property name="n_rows">2</property>
                 <property name="n_columns">2</property>
                 <child>
-                  <object class="GtkDrawingArea" id="grid_drawingarea">
+                  <object class="PixelGrid" id="pixelgrid">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
                   </object>

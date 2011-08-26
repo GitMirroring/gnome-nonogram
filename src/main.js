@@ -26,6 +26,7 @@
 const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
 const LabelTable = imports.labeltable;
+const PixelGrid = imports.pixelgrid;
 
 var signalHandlers = {
     quit: Gtk.main_quit,
