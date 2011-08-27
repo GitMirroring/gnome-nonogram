@@ -23,4 +23,6 @@
 # along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 #
 
+# %GENERATED_FILE_WARNING% # To put a warning in the output file
+
 /usr/bin/env seed %pkgdatadir%/main.js

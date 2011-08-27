@@ -25,6 +25,8 @@
 
 const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
+
+const Config = imports.config;
 const LabelTable = imports.labeltable;
 const PixelGrid = imports.pixelgrid;
 
@@ -44,6 +46,7 @@ function main() {
 
     var window = builder.get_object("main_window");
     aboutDialog = builder.get_object("aboutdialog");
+    aboutDialog.version = Config.version;
 
     window.show_all();
 

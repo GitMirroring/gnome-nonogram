@@ -21,4 +21,7 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
-datadir = "%pkgdatadir%"
+// %GENERATED_FILE_WARNING% // To put a warning in the output file
+
+datadir = "%pkgdatadir%";
+version = %VERSION%;

@@ -21,7 +21,7 @@
 # along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 #
 
-AC_INIT([gnome-nonogram], [0.1])
+AC_INIT([gnome-nonogram], [0.2])
 
 AM_INIT_AUTOMAKE
 AC_PROG_SED
