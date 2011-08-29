@@ -24,6 +24,7 @@
 AC_INIT([gnome-nonogram], [0.2])
 
 AM_INIT_AUTOMAKE
+AM_SILENT_RULES([yes])
 AC_PROG_SED
 
 AC_OUTPUT([
