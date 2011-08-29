@@ -28,6 +28,7 @@ const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
 
 const Config = imports.config;
+const GameWidget = imports.gamewidget;
 const LabelTable = imports.labeltable;
 const PixelGrid = imports.pixelgrid;
 
@@ -49,13 +50,8 @@ function main() {
     aboutDialog = builder.get_object("aboutdialog");
     aboutDialog.version = Config.version;
 
-    try {
-        var pixbuf = new GdkPixbuf.Pixbuf.from_file(imports.config.datadir +
-                             "/puzzles/gnu-alternative.pbm");
-        print("height = " + pixbuf.height + ", width = " + pixbuf.width);
-    } catch (ex) {
-        print("Exception in loading image: " + ex.message);
-    }
+    var gameWidget = builder.get_object("gamewidget");
+    gameWidget.puzzle_file = Config.datadir + "/puzzles/gnu-alternative.pbm";
 
     window.show_all();
 

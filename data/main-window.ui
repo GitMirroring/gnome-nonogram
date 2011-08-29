@@ -282,7 +282,7 @@ Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
               </packing>
             </child>
             <child>
-              <object class="GtkTable" id="game_area_table">
+              <object class="GameWidget" id="gamewidget">
                 <property name="visible">True</property>
                 <property name="can_focus">False</property>
                 <property name="n_rows">2</property>

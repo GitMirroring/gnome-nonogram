@@ -30,8 +30,9 @@ bin_SCRIPTS = \
 gnome_nonogramdir = $(pkgdatadir)
 
 dist_gnome_nonogram_DATA = \
-	main.js \
+	gamewidget.js \
 	labeltable.js \
+	main.js \
 	pixelgrid.js \
 	$(NULL)
 
