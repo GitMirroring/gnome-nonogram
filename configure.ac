@@ -29,5 +29,6 @@ AC_PROG_SED
 AC_OUTPUT([
     Makefile
     data/Makefile
+    data/puzzles/Makefile
     src/Makefile
 ])

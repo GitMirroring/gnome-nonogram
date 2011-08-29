@@ -23,6 +23,7 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
+const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
 
@@ -47,6 +48,14 @@ function main() {
     var window = builder.get_object("main_window");
     aboutDialog = builder.get_object("aboutdialog");
     aboutDialog.version = Config.version;
+
+    try {
+        var pixbuf = new GdkPixbuf.Pixbuf.from_file(imports.config.datadir +
+                             "/puzzles/gnu-alternative.pbm");
+        print("height = " + pixbuf.height + ", width = " + pixbuf.width);
+    } catch (ex) {
+        print("Exception in loading image: " + ex.message);
+    }
 
     window.show_all();
 

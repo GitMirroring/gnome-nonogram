@@ -23,6 +23,10 @@
 
 NULL =
 
+SUBDIRS = \
+	puzzles \
+	$(NULL)
+
 dist_pkgdata_DATA = \
 	main-window.ui \
 	$(NULL)
