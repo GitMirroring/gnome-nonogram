@@ -24,67 +24,63 @@
 const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
 
-LabelTable = new GType({
+LabelTable = new GType(_LabelTable = {
     parent: Gtk.Table.type,
     name: "LabelTable",
+
+    class_init: function(klass, prototype) {
+        prototype._populateData = _LabelTable._populateData;
+        prototype.setData = _LabelTable.setData;
+    },
+
     init: function() {
-        this.data = [[1, 11, 3], [1, 1, 4, 7, 11, 25], [7], [2, 6]];
+    },
 
-        this.normalizeData = function() {
-            var maxLength = 0;
-            for(var i = 0; i < this.data.length; ++i) {
-                if(maxLength < this.data[i].length)
-                    maxLength = this.data[i].length;
-            }
+    setData: function(data) {
+        this.data = data;
 
-            for(i = 0; i < this.data.length; ++i) {
-                var array = this.data[i];
-                for(var j = 0; j < array.length; ++j) {
-                    array[j] = array[j].toString();
+        this._populateData();
+    },
+
+    _populateData: function() {
+        var maxLength = 0;
+        for(var i = 0; i < this.data.length; ++i) {
+            if(maxLength < this.data[i].length)
+                maxLength = this.data[i].length;
+        }
+
+        for(i = 0; i < this.data.length; ++i) {
+            var array = this.data[i];
+
+            for(var j = 0; j < maxLength; ++j) {
+                var labelText = " ";
+                if (j >= maxLength - array.length)
+                    labelText = array[j - maxLength + array.length]
+                                   .count.toString();
+
+                var label = new Gtk.Label({
+                                              label: labelText,
+                                              xalign: this.labelTextXAlign
+                                          });
+
+                // Assuming orientation == "horizontal" by default
+                var row = j;
+                var col = i;
+
+                if(this.orientation == "vertical") {
+                    row = i;
+                    col = j;
                 }
+
+                this.attach(label,
+                            row, row+1, col, col+1,
+                            Gtk.AttachOptions.EXPAND |
+                            Gtk.AttachOptions.FILL,
+                            Gtk.AttachOptions.EXPAND |
+                            Gtk.AttachOptions.FILL,
+                            0, 0);
             }
-
-            for(i = 0; i < this.data.length; ++i) {
-                var array = this.data[i];
-                var elementsToAdd = maxLength - array.length;
-                for(var j = 0; j < elementsToAdd; ++j) {
-                   array.unshift(" ");
-                }
-            }
-        };
-
-        this.populateData = function() {
-            for(var i = 0; i < this.data.length; ++i) {
-                var array = this.data[i];
-
-                for(var j = 0; j < array.length; ++j) {
-                    var label = new Gtk.Label({
-                        label: array[j],
-                        xalign: this.labelTextXAlign
-                    });
-
-                    // Assuming orientation == "horizontal" by default
-                    var row = j;
-                    var col = i;
-
-                    if(this.orientation == "vertical") {
-                        row = i;
-                        col = j;
-                    }
-
-                    this.attach(label,
-                                row, row+1, col, col+1,
-                                Gtk.AttachOptions.EXPAND |
-                                Gtk.AttachOptions.FILL,
-                                Gtk.AttachOptions.EXPAND |
-                                Gtk.AttachOptions.FILL,
-                                0, 0);
-                }
-            }
-        };
-
-        this.normalizeData();
-        this.populateData();
+        }
     }
 });
 
@@ -107,4 +103,3 @@ ColumnLabelTable = new GType({
         prototype.labelTextXAlign = 0.5;
     }
 });
-

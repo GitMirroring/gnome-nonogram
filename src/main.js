@@ -41,12 +41,13 @@ var signalHandlers = {
     about: about
 };
 
+var builder;
 var aboutDialog;
 
 function main() {
     Gtk.init(Seed.argv);
 
-    var builder = new Gtk.Builder();
+    builder = new Gtk.Builder();
     builder.add_from_file(imports.config.datadir + "/main-window.ui");
     builder.connect_signals(signalHandlers);
 

@@ -24,6 +24,7 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
+const Main = imports.main; // FIXME:
 const NonogramIO = imports.nonogramio;
 
 GameWidget = new GType(_GameWidget = {
@@ -40,31 +41,128 @@ GameWidget = new GType(_GameWidget = {
         }
     ],
 
-    class_init: function(klass, prototype) {
-        prototype.__defineGetter__("_puzzleFile", _GameWidget.getPuzzleFile);
-        prototype.__defineSetter__("_puzzleFile", _GameWidget.setPuzzleFile);
+    _BACKGROUND_COLOR: 0xffffffff,
 
-        prototype.__defineGetter__("puzzleFile", _GameWidget.getPuzzleFile);
-        prototype.__defineSetter__("puzzleFile", _GameWidget.setPuzzleFile);
+    class_init: function(klass, prototype) {
+        prototype.__defineGetter__("_puzzleFile", _GameWidget._getPuzzleFile);
+        prototype.__defineSetter__("_puzzleFile", _GameWidget._setPuzzleFile);
+
+        prototype.__defineGetter__("puzzleFile", _GameWidget._getPuzzleFile);
+        prototype.__defineSetter__("puzzleFile", _GameWidget._setPuzzleFile);
+
+        prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
+        prototype._listColorIndices = _GameWidget._listColorIndices;
+        prototype._generateClues = _GameWidget._generateClues;
+        prototype._generateRowClues = _GameWidget._generateRowClues;
+        prototype._generateColumnClues = _GameWidget._generateColumnClues;
+        prototype._updateClueTables = _GameWidget._updateClueTables;
+        prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
     },
 
     init: function() {
     },
 
-    getPuzzleFile: function() {
+    _getPuzzleFile: function() {
         return this.__puzzleFile;
     },
 
-    setPuzzleFile: function(value) {
-        this.__puzzleFile = value;
-
+    _setPuzzleFile: function(value) {
         try {
-            this.puzzlePixels = NonogramIO.load_puzzle(this.__puzzleFile);
+            this._puzzlePixels = NonogramIO.load_puzzle(value);
         } catch (e) {
             if (e.name == "PuzzleLoadFileError")
                 print("File error while loading puzzle: " + e.message);
             else if (e.name == "PuzzleLoadImageError")
                 print("Image error while loading puzzle: " + e.message);
+            return;
         }
+
+        this._listColorIndices();
+        this._generateClues();
+
+        this._updateClueTables();
+        this._updatePixelGrid();
+
+        this.__puzzleFile = value;
+    },
+
+    _listColorIndices: function() {
+        this._colorIndices = {};
+        for (var y = 0; y < this._puzzlePixels.length; ++y) {
+            for (var x = 0; x < this._puzzlePixels[y].length; ++x) {
+                this._colorIndices[this._puzzlePixels[y][x]] = 1;
+            }
+        }
+    },
+
+    _generateClues: function() {
+        this._generateRowClues();
+        this._generateColumnClues();
+    },
+
+    _generateRowClues: function() {
+        this._rowClues = [];
+        for (var y = 0; y < this._puzzlePixels.length; ++y) {
+            var singleRowClue = [];
+            var currentColor = this._BACKGROUND_COLOR;
+            var currentCount = 0;
+            for (var x = 0; x < this._puzzlePixels[y].length; ++x) {
+                if (this._puzzlePixels[y][x] == currentColor)
+                    currentCount++;
+                else {
+                    if (currentColor != this._BACKGROUND_COLOR)
+                        singleRowClue.push({color: currentColor,
+                                            count: currentCount});
+
+                    currentColor = this._puzzlePixels[y][x];
+                    currentCount = 1;
+                }
+            }
+            if (currentColor != this._BACKGROUND_COLOR)
+                singleRowClue.push({color: currentColor,
+                                    count: currentCount});
+
+            this._rowClues.push(singleRowClue);
+        }
+    },
+
+    _generateColumnClues: function() {
+        this._columnClues = [];
+        for (var x = 0; x < this._puzzlePixels[0].length; ++x) {
+            var singleColumnClue = [];
+            var currentColor = this._BACKGROUND_COLOR;
+            var currentCount = 0;
+            for (var y = 0; y < this._puzzlePixels.length; ++y) {
+                if (this._puzzlePixels[y][x] == currentColor)
+                    currentCount++;
+                else {
+                    if (currentColor != this._BACKGROUND_COLOR)
+                        singleColumnClue.push({color: currentColor,
+                                               count: currentCount});
+
+                    currentColor = this._puzzlePixels[y][x];
+                    currentCount = 1;
+                }
+            }
+            if (currentColor != this._BACKGROUND_COLOR)
+                singleColumnClue.push({color: currentColor,
+                                       count: currentCount});
+
+            this._columnClues.push(singleColumnClue);
+        }
+    },
+
+    _updateClueTables: function() {
+        var rowCluesTable = Main.builder.get_object("row_clues_table");
+        var columnCluesTable = Main.builder.get_object("column_clues_table");
+
+        rowCluesTable.setData(this._rowClues);
+        columnCluesTable.setData(this._columnClues);
+    },
+
+    _updatePixelGrid: function() {
+        var pixelGrid = Main.builder.get_object("pixelgrid");
+
+        pixelGrid.setData(this._puzzlePixels);
     }
 });
