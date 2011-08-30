@@ -118,12 +118,11 @@ puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
           guint32 r = pixels[y * rowstride + x * num_channels + 0];
           guint32 g = pixels[y * rowstride + x * num_channels + 1];
           guint32 b = pixels[y * rowstride + x * num_channels + 2];
-          color = (r << 24) + (g << 16) + (b << 8);
+          guint32 a = 255;
           if (num_channels == 4)
-            {
-              guint32 a = pixels[y * rowstride + x * num_channels + 3];
-              color += a;
-            }
+            a = pixels[y * rowstride + x * num_channels + 3];
+
+          color = (r << 24) + (g << 16) + (b << 8) + a;
 
           row[x] = seed_value_from_int(ctx, color, exception);
           if (row[x] == NULL)
