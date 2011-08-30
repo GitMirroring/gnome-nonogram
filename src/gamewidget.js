@@ -22,10 +22,9 @@
 */
 
 const GObject = imports.gi.GObject;
-const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gtk = imports.gi.Gtk;
 
-imports.nonogramio.hello();
+const NonogramIO = imports.nonogramio;
 
 GameWidget = new GType(_GameWidget = {
     parent: Gtk.Table.type,
@@ -60,8 +59,7 @@ GameWidget = new GType(_GameWidget = {
         this.__puzzle_file = value;
 
         try {
-            var pixbuf = new GdkPixbuf.Pixbuf.from_file(this.__puzzle_file);
-            print("height = " + pixbuf.height + ", width = " + pixbuf.width);
+            NonogramIO.load_puzzle(this.__puzzle_file);
         } catch (ex) {
             print("Exception in loading image: " + ex.message);
         }
