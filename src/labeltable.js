@@ -37,25 +37,25 @@ LabelTable = new GType({
                     maxLength = this.data[i].length;
             }
 
-            for(var i = 0; i < this.data.length; ++i) {
-                var array = this.data[i]
+            for(i = 0; i < this.data.length; ++i) {
+                var array = this.data[i];
                 for(var j = 0; j < array.length; ++j) {
                     array[j] = array[j].toString();
                 }
             }
 
-            for(var i = 0; i < this.data.length; ++i) {
-                var array = this.data[i]
+            for(i = 0; i < this.data.length; ++i) {
+                var array = this.data[i];
                 var elementsToAdd = maxLength - array.length;
                 for(var j = 0; j < elementsToAdd; ++j) {
                    array.unshift(" ");
                 }
             }
-        }
+        };
 
         this.populateData = function() {
             for(var i = 0; i < this.data.length; ++i) {
-                var array = this.data[i]
+                var array = this.data[i];
 
                 for(var j = 0; j < array.length; ++j) {
                     var label = new Gtk.Label({
@@ -81,7 +81,7 @@ LabelTable = new GType({
                                 0, 0);
                 }
             }
-        }
+        };
 
         this.normalizeData();
         this.populateData();
