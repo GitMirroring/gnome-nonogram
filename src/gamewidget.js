@@ -59,9 +59,15 @@ GameWidget = new GType(_GameWidget = {
         this.__puzzle_file = value;
 
         try {
-            NonogramIO.load_puzzle(this.__puzzle_file);
-        } catch (ex) {
-            print("Exception in loading image: " + ex.message);
+            var puzzle = NonogramIO.load_puzzle(this.__puzzle_file);
+            for (var y = 0; y < puzzle.length; ++y) {
+                print(puzzle[y]);
+            }
+        } catch (e) {
+            if (e.name == "PuzzleLoadFileError")
+                print("File error while loading puzzle: " + e.message);
+            else if (e.name == "PuzzleLoadImageError")
+                print("Image error while loading puzzle: " + e.message);
         }
     }
 });

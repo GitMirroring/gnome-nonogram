@@ -2,9 +2,12 @@
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <seed.h>
 
-static GdkPixbuf * load_puzzle_file(guchar * path,
+static GdkPixbuf * load_puzzle_file(guchar *path,
                                     SeedContext ctx,
-                                    SeedException * exception);
+                                    SeedException *exception);
+static SeedValue puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
+                                        SeedContext ctx,
+                                        SeedException *exception);
 
 SeedValue
 load_puzzle(SeedContext ctx,
@@ -16,6 +19,7 @@ load_puzzle(SeedContext ctx,
 {
   guchar *path;
   GdkPixbuf *pixbuf;
+  SeedValue puzzle;
 
   // FIXME: Use CHECK_ARG_COUNT macro instead.
   // Currently, including seed-module.h results in build failure because
@@ -36,11 +40,17 @@ load_puzzle(SeedContext ctx,
   if (pixbuf == NULL)
     return seed_make_undefined(ctx);
 
-  g_print("Puzzle loaded\n");
+  g_print("Puzzle image loaded\n");
+
+  puzzle = puzzle_new_from_pixbuf(pixbuf, ctx, exception);
+  if (puzzle == NULL)
+    return seed_make_undefined(ctx);
+
+  g_print("Puzzle array created\n");
 
   g_free(path);
 
-  return seed_make_null(ctx);
+  return puzzle;
 }
 
 static GdkPixbuf *
@@ -61,6 +71,32 @@ load_puzzle_file(guchar * path,
     }
 
   return pixbuf;
+}
+
+static SeedValue
+puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
+                       SeedContext ctx,
+                       SeedException *exception) {
+  int width = gdk_pixbuf_get_width(pixbuf);
+  int height = gdk_pixbuf_get_height(pixbuf);
+  int x, y;
+
+  SeedValue puzzle_seed_array;
+  SeedValue puzzle[height];
+  for (y = 0; y < height; y++) {
+    SeedValue row[width];
+    for (x = 0; x < width; x++) {
+      row[x] = seed_value_from_int(ctx, 3, exception);
+      if (row[x] == NULL)
+        return NULL;
+    }
+    puzzle[y] = seed_make_array(ctx, row, width, exception);
+    if (puzzle[y] == NULL)
+      return NULL;
+  }
+
+  puzzle_seed_array = seed_make_array(ctx, puzzle, height, exception);
+  return puzzle_seed_array;
 }
 
 seed_static_function static_functions[] = {
