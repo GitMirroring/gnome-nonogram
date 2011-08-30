@@ -55,7 +55,7 @@ function main() {
     aboutDialog.version = Config.version;
 
     var gameWidget = builder.get_object("gamewidget");
-    gameWidget.puzzle_file = Config.datadir + "/puzzles/gnu-alternative.pbm";
+    gameWidget.puzzleFile = Config.datadir + "/puzzles/gnu-alternative.pbm";
 
     window.show_all();
 

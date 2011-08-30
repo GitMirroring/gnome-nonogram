@@ -31,7 +31,7 @@ GameWidget = new GType(_GameWidget = {
     name: "GameWidget",
     properties: [
         {
-            name: "puzzle_file",
+            name: "puzzleFile",
             type: GObject.TYPE_STRING,
             default_value: null,
             flags: GObject.ParamFlags.READABLE
@@ -41,28 +41,25 @@ GameWidget = new GType(_GameWidget = {
     ],
 
     class_init: function(klass, prototype) {
-        prototype.__defineGetter__("_puzzle_file", _GameWidget.getPuzzleFile);
-        prototype.__defineSetter__("_puzzle_file", _GameWidget.setPuzzleFile);
+        prototype.__defineGetter__("_puzzleFile", _GameWidget.getPuzzleFile);
+        prototype.__defineSetter__("_puzzleFile", _GameWidget.setPuzzleFile);
 
-        prototype.__defineGetter__("puzzle_file", _GameWidget.getPuzzleFile);
-        prototype.__defineSetter__("puzzle_file", _GameWidget.setPuzzleFile);
+        prototype.__defineGetter__("puzzleFile", _GameWidget.getPuzzleFile);
+        prototype.__defineSetter__("puzzleFile", _GameWidget.setPuzzleFile);
     },
 
     init: function() {
     },
 
     getPuzzleFile: function() {
-        return this.__puzzle_file;
+        return this.__puzzleFile;
     },
 
     setPuzzleFile: function(value) {
-        this.__puzzle_file = value;
+        this.__puzzleFile = value;
 
         try {
-            var puzzle = NonogramIO.load_puzzle(this.__puzzle_file);
-            for (var y = 0; y < puzzle.length; ++y) {
-                //print(puzzle[y]);
-            }
+            this.puzzlePixels = NonogramIO.load_puzzle(this.__puzzleFile);
         } catch (e) {
             if (e.name == "PuzzleLoadFileError")
                 print("File error while loading puzzle: " + e.message);
