@@ -124,7 +124,7 @@ puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
 
           color = (r << 24) + (g << 16) + (b << 8) + a;
 
-          row[x] = seed_value_from_int(ctx, color, exception);
+          row[x] = seed_value_from_uint(ctx, color, exception);
           if (row[x] == NULL)
             return NULL;
         }
