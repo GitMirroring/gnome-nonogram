@@ -28,6 +28,10 @@ const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
 
 const Config = imports.config;
+
+// Adding path to enable loading nonogram io seed module
+imports.searchPath.unshift(imports.config.libdir);
+
 const GameWidget = imports.gamewidget;
 const LabelTable = imports.labeltable;
 const PixelGrid = imports.pixelgrid;

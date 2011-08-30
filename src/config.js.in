@@ -24,4 +24,5 @@
 // %GENERATED_FILE_WARNING% // To put a warning in the output file
 
 datadir = "%pkgdatadir%";
+libdir = "%pkglibdir%";
 version = %VERSION%;

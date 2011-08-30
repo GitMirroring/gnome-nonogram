@@ -25,6 +25,8 @@ const GObject = imports.gi.GObject;
 const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gtk = imports.gi.Gtk;
 
+imports.nonogramio.hello();
+
 GameWidget = new GType(_GameWidget = {
     parent: Gtk.Table.type,
     name: "GameWidget",

@@ -13,3 +13,12 @@ ChangeLog
 gnome-nonogram-*.tar.gz
 src/config.js
 src/gnome-nonogram
+config.guess
+config.sub
+depcomp
+libtool
+ltmain.sh
+.deps
+.libs
+*.la
+*.lo

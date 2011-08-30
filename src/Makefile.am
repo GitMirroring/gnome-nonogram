@@ -23,6 +23,10 @@
 
 NULL =
 
+SUBDIRS = \
+	seed \
+	$(NULL)
+
 bin_SCRIPTS = \
 	gnome-nonogram \
 	$(NULL)
@@ -47,6 +51,7 @@ GENERATED_FILES = \
 
 $(GENERATED_FILES):: % : %.in
 	$(AM_V_GEN) $(SED) -e "s|%pkgdatadir%|$(pkgdatadir)|" \
+		-e "s|%pkglibdir%|$(pkglibdir)|" \
 		-e "s|%VERSION%|$(VERSION)|" \
 		-e "s|%GENERATED_FILE_WARNING%.*$$|Generated from $<, DO NOT EDIT|" $< > $@
 

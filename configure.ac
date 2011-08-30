@@ -25,11 +25,20 @@ AC_INIT([gnome-nonogram], [0.2])
 
 AM_INIT_AUTOMAKE
 AM_SILENT_RULES([yes])
+AC_PROG_CC
 AC_PROG_SED
+AC_PROG_LIBTOOL
+PKG_PROG_PKG_CONFIG
+
+PKG_CHECK_MODULES(SEED, seed)
+
+AC_SUBST(SEED_CFLAGS)
+AC_SUBST(SEED_LIBS)
 
 AC_OUTPUT([
     Makefile
     data/Makefile
     data/puzzles/Makefile
+    src/seed/Makefile
     src/Makefile
 ])
