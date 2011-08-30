@@ -109,10 +109,10 @@ puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
   SeedValue puzzle_seed_array;
   SeedValue puzzle[height];
   int x, y;
-  for (y = 0; y < height; y++)
+  for (y = 0; y < height; ++y)
     {
       SeedValue row[width];
-      for (x = 0; x < width; x++)
+      for (x = 0; x < width; ++x)
         {
           guint32 color;
           guint32 r = pixels[y * rowstride + x * num_channels + 0];
