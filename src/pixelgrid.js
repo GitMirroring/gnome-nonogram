@@ -37,7 +37,7 @@ PixelGrid = new GType({
             [0, 0, 0, 0, 2, 2, 0, 0, 0, 0],
             [0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
             [0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
-            [0, 0, 1, 1, 1, 1, 1, 1, 1, 0],
+            [0, 0, 1, 1, 1, 1, 1, 1, 1, 0]
         ];
 
         this.numRows = this.data.length;
@@ -83,7 +83,7 @@ PixelGrid = new GType({
                 cairoContext.restore();
             }
 
-            for(var i = 0; i < this.numColumns + 1; ++i) {
+            for(i = 0; i < this.numColumns + 1; ++i) {
                 cairoContext.line_width = 1.0;
                 if(i % 5 == 0)
                     cairoContext.line_width = 2.0;
@@ -100,7 +100,7 @@ PixelGrid = new GType({
             }
 
             return false;
-        }
+        };
 
         this.signal.expose_event.connect(Lang.bind(this, this.draw));
     }
