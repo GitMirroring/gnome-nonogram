@@ -2,6 +2,9 @@
 #include <gdk-pixbuf/gdk-pixbuf.h>
 #include <seed.h>
 
+#define SUPPORTED_BITS_PER_SAMPLE 8
+#define SUPPORTED_COLORSPACE GDK_COLORSPACE_RGB
+
 static GdkPixbuf * load_puzzle_file(guchar *path,
                                     SeedContext ctx,
                                     SeedException *exception);
@@ -34,19 +37,13 @@ load_puzzle(SeedContext ctx,
 
   path = seed_value_to_string(ctx, arguments[0], exception);
 
-  g_print("Path is '%s'\n", path);
-
   pixbuf = load_puzzle_file(path, ctx, exception);
   if (pixbuf == NULL)
     return seed_make_undefined(ctx);
 
-  g_print("Puzzle image loaded\n");
-
   puzzle = puzzle_new_from_pixbuf(pixbuf, ctx, exception);
   if (puzzle == NULL)
     return seed_make_undefined(ctx);
-
-  g_print("Puzzle array created\n");
 
   g_free(path);
 
@@ -56,7 +53,8 @@ load_puzzle(SeedContext ctx,
 static GdkPixbuf *
 load_puzzle_file(guchar * path,
                  SeedContext ctx,
-                 SeedException *exception) {
+                 SeedException *exception)
+{
   GError *error = NULL;
   GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file(path, &error);
   if (pixbuf == NULL)
@@ -65,7 +63,7 @@ load_puzzle_file(guchar * path,
       if (error->domain == GDK_PIXBUF_ERROR)
         error_type = "PuzzleLoadImageError";
 
-      seed_make_exception(ctx, exception, error_type, error->message);
+      seed_make_exception(ctx, exception, error_type, "%s", error->message);
       g_error_free(error);
       return NULL;
     }
@@ -77,23 +75,64 @@ static SeedValue
 puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
                        SeedContext ctx,
                        SeedException *exception) {
-  int width = gdk_pixbuf_get_width(pixbuf);
-  int height = gdk_pixbuf_get_height(pixbuf);
-  int x, y;
+  int bits_per_sample = gdk_pixbuf_get_bits_per_sample(pixbuf);
+  if (bits_per_sample != SUPPORTED_BITS_PER_SAMPLE)
+    {
+      seed_make_exception(ctx, exception, "PuzzleLoadImageError",
+                          "Image has %d bits per sample, %d expected",
+                          bits_per_sample, SUPPORTED_BITS_PER_SAMPLE);
+      return NULL;
+    }
+
+  int num_channels = gdk_pixbuf_get_n_channels(pixbuf);
+  if (num_channels != 3 && num_channels != 4)
+    {
+      seed_make_exception(ctx, exception, "PuzzleLoadImageError",
+                          "Image has %d channels, 3 or 4 channels expected",
+                          num_channels);
+      return NULL;
+    }
+
+  GdkColorspace colorspace = gdk_pixbuf_get_colorspace(pixbuf);
+  if (colorspace != SUPPORTED_COLORSPACE)
+    {
+      seed_make_exception(ctx, exception, "PuzzleLoadImageError",
+                          "Image colorspace not supported, expected RGB");
+      return NULL;
+    }
+
+  guchar *pixels = gdk_pixbuf_get_pixels(pixbuf);
+  guint width = gdk_pixbuf_get_width(pixbuf);
+  guint height = gdk_pixbuf_get_height(pixbuf);
+  guint rowstride = gdk_pixbuf_get_rowstride(pixbuf);
 
   SeedValue puzzle_seed_array;
   SeedValue puzzle[height];
-  for (y = 0; y < height; y++) {
-    SeedValue row[width];
-    for (x = 0; x < width; x++) {
-      row[x] = seed_value_from_int(ctx, 3, exception);
-      if (row[x] == NULL)
+  int x, y;
+  for (y = 0; y < height; y++)
+    {
+      SeedValue row[width];
+      for (x = 0; x < width; x++)
+        {
+          guint32 color;
+          guint32 r = pixels[y * rowstride + x * num_channels + 0];
+          guint32 g = pixels[y * rowstride + x * num_channels + 1];
+          guint32 b = pixels[y * rowstride + x * num_channels + 2];
+          color = (r << 24) + (g << 16) + (b << 8);
+          if (num_channels == 4)
+            {
+              guint32 a = pixels[y * rowstride + x * num_channels + 3];
+              color += a;
+            }
+
+          row[x] = seed_value_from_int(ctx, color, exception);
+          if (row[x] == NULL)
+            return NULL;
+        }
+      puzzle[y] = seed_make_array(ctx, row, width, exception);
+      if (puzzle[y] == NULL)
         return NULL;
     }
-    puzzle[y] = seed_make_array(ctx, row, width, exception);
-    if (puzzle[y] == NULL)
-      return NULL;
-  }
 
   puzzle_seed_array = seed_make_array(ctx, puzzle, height, exception);
   return puzzle_seed_array;

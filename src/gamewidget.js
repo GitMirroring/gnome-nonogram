@@ -61,7 +61,7 @@ GameWidget = new GType(_GameWidget = {
         try {
             var puzzle = NonogramIO.load_puzzle(this.__puzzle_file);
             for (var y = 0; y < puzzle.length; ++y) {
-                print(puzzle[y]);
+                //print(puzzle[y]);
             }
         } catch (e) {
             if (e.name == "PuzzleLoadFileError")
