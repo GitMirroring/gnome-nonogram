@@ -44,6 +44,7 @@ var signalHandlers = {
 
 var builder;
 var aboutDialog;
+var window;
 
 function main() {
     Gtk.init(Seed.argv);
@@ -52,7 +53,7 @@ function main() {
     builder.add_from_file(imports.config.datadir + "/main-window.ui");
     builder.connect_signals(signalHandlers);
 
-    var window = builder.get_object("main_window");
+    window = builder.get_object("main_window");
     aboutDialog = builder.get_object("aboutdialog");
     aboutDialog.version = Config.version;
 
@@ -70,7 +71,21 @@ function about() {
 }
 
 function newGame() {
-    print("new game");
+    var fileChooserDialog = new Gtk.FileChooserDialog();
+    fileChooserDialog.set_title("Open image file for puzzle");
+    fileChooserDialog.add_button("Cancel", Gtk.ResponseType.CANCEL);
+    fileChooserDialog.add_button("Open", Gtk.ResponseType.ACCEPT);
+    fileChooserDialog.set_action(Gtk.FileChooserAction.OPEN);
+    fileChooserDialog.set_transient_for(window);
+
+    var response = fileChooserDialog.run();
+
+    if(response == Gtk.ResponseType.ACCEPT) {
+        var filename = fileChooserDialog.get_filename();
+        print("filename: '" + filename + "'");
+    }
+
+    fileChooserDialog.destroy();
 }
 
 main();
