@@ -192,7 +192,7 @@ PixelGrid = new GType(_PixelGrid = {
     },
 
     _setPixelColor: function(row, column, color) {
-        prevColor = this._puzzlePixels[row][column];
+        var prevColor = this._puzzlePixels[row][column];
         if(prevColor == color)
             return;
 
