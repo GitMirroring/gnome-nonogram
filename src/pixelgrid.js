@@ -21,27 +21,56 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
+const Lang = imports.lang;
 const Cairo = imports.cairo;
+const GObject = imports.gi.GObject;
 const Gdk = imports.gi.Gdk;
 const Gtk = imports.gi.Gtk;
-const Lang = imports.lang;
 
 PixelGrid = new GType(_PixelGrid = {
     parent: Gtk.DrawingArea.type,
     name: "PixelGrid",
+    properties: [
+        {
+            // FIXME: This may not be accessible in the C interface
+            name: "puzzlePixels",
+            type: GObject.TYPE_ARRAY,
+            default_value: null,
+            flags: GObject.ParamFlags.READABLE
+                 | GObject.ParamFlags.WRITABLE
+                 | GObject.ParamFlags.CONSTRUCT
+        }
+    ],
+
+    signals: [
+        {name: "puzzle_changed"},
+        {name: "puzzle_full"}
+    ],
 
     _UNKNOWN_PIXEL_COLOR: 0x7f7f7fff,
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: -1,
 
-    class_init: function(klass, prototype) {
-        prototype.setPuzzlePixels = _PixelGrid.setPuzzlePixels;
+    __puzzlePixels: null,
+    _unknownPixelsCount: 0,
 
+    class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _PixelGrid._BACKGROUND_COLOR;
         prototype._UNKNOWN_PIXEL_COLOR = _PixelGrid._UNKNOWN_PIXEL_COLOR;
         prototype._NO_COLOR = _PixelGrid._NO_COLOR;
+
+        prototype.__puzzlePixels = _PixelGrid.__puzzlePixels;
+        prototype._unknownPixelsCount = _PixelGrid._unknownPixelsCount;
+
+        prototype.__defineGetter__("_puzzlePixels", _PixelGrid._getPuzzlePixels);
+        prototype.__defineSetter__("_puzzlePixels", _PixelGrid._setPuzzlePixels);
+        prototype.__defineGetter__("puzzlePixels", _PixelGrid._getPuzzlePixels);
+        prototype.__defineSetter__("puzzlePixels", _PixelGrid._setPuzzlePixels);
+
+        prototype._countUnknownPixels = _PixelGrid._countUnknownPixels;
         prototype._draw = _PixelGrid._draw;
         prototype._onButtonPress = _PixelGrid._onButtonPress;
+        prototype._setPixelColor = _PixelGrid._setPixelColor;
     },
 
     init: function() {
@@ -52,11 +81,28 @@ PixelGrid = new GType(_PixelGrid = {
                                                  this._onButtonPress));
     },
 
-    setPuzzlePixels: function(puzzlePixels) {
-        this._puzzlePixels = puzzlePixels;
+    _getPuzzlePixels: function() {
+        return this.__puzzlePixels;
+    },
+
+    _setPuzzlePixels: function(puzzlePixels) {
+        this.__puzzlePixels = puzzlePixels;
 
         this._numRows = this._puzzlePixels.length;
         this._numColumns = this._puzzlePixels[0].length;
+
+        this._countUnknownPixels();
+    },
+
+    _countUnknownPixels: function() {
+        this._unknownPixelsCount = 0;
+
+        for(var y = 0; y < this._numRows; ++y) {
+            for(var x = 0; x < this._numColumns; ++x) {
+                if(this._puzzlePixels[y][x] == this._NO_COLOR)
+                    ++this._unknownPixelsCount;
+            }
+        }
     },
 
     _draw: function(drawingArea) {
@@ -136,14 +182,31 @@ PixelGrid = new GType(_PixelGrid = {
         }
 
         if(event.button == 1)
-            this._puzzlePixels[row][column] = 0x00000000;
+            this._setPixelColor(row, column, 0x00000000);
         else if(event.button == 3)
-            this._puzzlePixels[row][column] = this._BACKGROUND_COLOR;
+            this._setPixelColor(row, column, this._BACKGROUND_COLOR);
         else if(event.button == 2)
-            this._puzzlePixels[row][column] = this._UNKNOWN_PIXEL_COLOR;
-
-        this.queue_draw();
+            this._setPixelColor(row, column, this._NO_COLOR);
 
         return false;
+    },
+
+    _setPixelColor: function(row, column, color) {
+        prevColor = this._puzzlePixels[row][column];
+        if(prevColor == color)
+            return;
+
+        this._puzzlePixels[row][column] = color;
+        this.queue_draw();
+
+        if(prevColor == this._NO_COLOR && color != this._NO_COLOR)
+            --this._unknownPixelsCount;
+        else if(prevColor != this._NO_COLOR && color == this._NO_COLOR)
+            ++this._unknownPixelsCount;
+
+        if(this._unknownPixelsCount == 0)
+            this.signal.puzzle_full.emit();
+
+        this.signal.puzzle_changed.emit();
     }
 });

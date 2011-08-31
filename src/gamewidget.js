@@ -21,6 +21,7 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
+const Lang = imports.lang;
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
@@ -44,15 +45,23 @@ GameWidget = new GType(_GameWidget = {
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: -1,
 
+    _rowCluesTable: null,
+    _columnCluesTable: null,
+    _pixelGrid: null,
+
     class_init: function(klass, prototype) {
+        prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
+        prototype._NO_COLOR = _GameWidget._NO_COLOR;
+        prototype._rowCluesTable = _GameWidget._rowCluesTable;
+        prototype._columnCluesTable = _GameWidget._columnCluesTable;
+        prototype._pixelGrid = _GameWidget._pixelGrid;
+
         prototype.__defineGetter__("_puzzleFile", _GameWidget._getPuzzleFile);
         prototype.__defineSetter__("_puzzleFile", _GameWidget._setPuzzleFile);
-
         prototype.__defineGetter__("puzzleFile", _GameWidget._getPuzzleFile);
         prototype.__defineSetter__("puzzleFile", _GameWidget._setPuzzleFile);
 
-        prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
-        prototype._NO_COLOR = _GameWidget._NO_COLOR;
+        prototype._onRealize = _GameWidget._onRealize;
         prototype._listColorIndices = _GameWidget._listColorIndices;
         prototype._generateClues = _GameWidget._generateClues;
         prototype._generateRowClues = _GameWidget._generateRowClues;
@@ -61,9 +70,23 @@ GameWidget = new GType(_GameWidget = {
         prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
         prototype._createBlankPuzzlePixels =
             _GameWidget._createBlankPuzzlePixels;
+        prototype._onPuzzleChanged = _GameWidget._onPuzzleChanged;
+        prototype._onPuzzleFull = _GameWidget._onPuzzleFull;
     },
 
     init: function() {
+        this.signal.realize.connect(Lang.bind(this, this._onRealize));
+    },
+
+    _onRealize: function() {
+        this._rowCluesTable = Main.builder.get_object("row_clues_table");
+        this._columnCluesTable = Main.builder.get_object("column_clues_table");
+        this._pixelGrid = Main.builder.get_object("pixelgrid");
+
+        this._pixelGrid.signal.puzzle_changed.connect(
+            Lang.bind(this, this._onPuzzleChanged));
+        this._pixelGrid.signal.puzzle_full.connect(
+            Lang.bind(this, this._onPuzzleFull));
     },
 
     _getPuzzleFile: function() {
@@ -157,17 +180,12 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _updateClueTables: function() {
-        var rowCluesTable = Main.builder.get_object("row_clues_table");
-        var columnCluesTable = Main.builder.get_object("column_clues_table");
-
-        rowCluesTable.setData(this._rowClues);
-        columnCluesTable.setData(this._columnClues);
+        this._rowCluesTable.setData(this._rowClues);
+        this._columnCluesTable.setData(this._columnClues);
     },
 
     _updatePixelGrid: function() {
-        var pixelGrid = Main.builder.get_object("pixelgrid");
-
-        pixelGrid.setPuzzlePixels(this._createBlankPuzzlePixels());
+        this._pixelGrid.puzzlePixels = this._createBlankPuzzlePixels();
     },
 
     _createBlankPuzzlePixels: function() {
@@ -180,5 +198,19 @@ GameWidget = new GType(_GameWidget = {
         }
 
         return blankPuzzlePixels;
+    },
+
+    _onPuzzleChanged: function() {
+        /*
+        var isPuzzleFinished = this._isPuzzleSolved();
+
+        if(isPuzzleFinished) {
+            showCongratulations();
+        }
+        */
+    },
+
+    _onPuzzleFull: function() {
+        print("fufo mama");
     }
 });
