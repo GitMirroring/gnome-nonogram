@@ -92,6 +92,8 @@ PixelGrid = new GType(_PixelGrid = {
         this._numColumns = this._puzzlePixels[0].length;
 
         this._countUnknownPixels();
+
+        this.queue_draw();
     },
 
     _countUnknownPixels: function() {
