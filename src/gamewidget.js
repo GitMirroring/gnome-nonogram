@@ -45,6 +45,7 @@ GameWidget = new GType(_GameWidget = {
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: -1,
 
+    _incorrectDialogShown: false,
     _rowCluesTable: null,
     _columnCluesTable: null,
     _pixelGrid: null,
@@ -52,6 +53,8 @@ GameWidget = new GType(_GameWidget = {
     class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
         prototype._NO_COLOR = _GameWidget._NO_COLOR;
+
+        prototype._incorrectDialogShown = _GameWidget._incorrectDialogShown;
         prototype._rowCluesTable = _GameWidget._rowCluesTable;
         prototype._columnCluesTable = _GameWidget._columnCluesTable;
         prototype._pixelGrid = _GameWidget._pixelGrid;
@@ -73,6 +76,9 @@ GameWidget = new GType(_GameWidget = {
         prototype._onPuzzleChanged = _GameWidget._onPuzzleChanged;
         prototype._onPuzzleFull = _GameWidget._onPuzzleFull;
         prototype._isPuzzleSolved = _GameWidget._isPuzzleSolved;
+        prototype._onPuzzleSolved = _GameWidget._onPuzzleSolved;
+        prototype._onPuzzleIncorrectSolution =
+            _GameWidget._onPuzzleIncorrectSolution;
     },
 
     init: function() {
@@ -112,6 +118,7 @@ GameWidget = new GType(_GameWidget = {
         this._updatePixelGrid();
 
         this.__puzzleFile = value;
+        this._incorrectDialogShown = false;
     },
 
     _listColorIndices: function() {
@@ -204,16 +211,13 @@ GameWidget = new GType(_GameWidget = {
     _onPuzzleChanged: function() {
         var isPuzzleSolved = this._isPuzzleSolved();
 
-        if(isPuzzleSolved) {
-            print("mama rocks");
-        }
-        else {
-            print("mama will rock later");
-        }
+        if(isPuzzleSolved)
+            this._onPuzzleSolved();
     },
 
     _onPuzzleFull: function() {
-        print("fufo mama");
+        if(this._isPuzzleSolved() == false)
+            this._onPuzzleIncorrectSolution();
     },
 
     _isPuzzleSolved: function() {
@@ -231,5 +235,23 @@ GameWidget = new GType(_GameWidget = {
         }
 
         return true;
+    },
+
+    _onPuzzleSolved: function() {
+        dialog = Main.builder.get_object("correct_solution_dialog");
+        dialog.run();
+        dialog.hide();
+        // TODO: disable puzzle interface
+    },
+
+    _onPuzzleIncorrectSolution: function() {
+        if(this._incorrectDialogShown)
+            return;
+
+        this._incorrectDialogShown = true;
+
+        dialog = Main.builder.get_object("incorrect_solution_dialog");
+        dialog.run();
+        dialog.hide();
     }
 });
