@@ -194,6 +194,12 @@ GameWidget = new GType(_GameWidget = {
 
     _updatePixelGrid: function() {
         this._pixelGrid.puzzlePixels = this._createBlankPuzzlePixels();
+        for(color in this._colorIndices) {
+            if(color != this._BACKGROUND_COLOR) {
+                this._pixelGrid.drawingColor = color;
+                break;
+            }
+        }
     },
 
     _createBlankPuzzlePixels: function() {

@@ -39,6 +39,14 @@ PixelGrid = new GType(_PixelGrid = {
             flags: GObject.ParamFlags.READABLE
                  | GObject.ParamFlags.WRITABLE
                  | GObject.ParamFlags.CONSTRUCT
+        },
+        {
+            name: "drawingColor",
+            type: GObject.TYPE_UINT,
+            default_value: null,
+            flags: GObject.ParamFlags.READABLE
+                 | GObject.ParamFlags.WRITABLE
+                 | GObject.ParamFlags.CONSTRUCT
         }
     ],
 
@@ -59,13 +67,17 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._UNKNOWN_PIXEL_COLOR = _PixelGrid._UNKNOWN_PIXEL_COLOR;
         prototype._NO_COLOR = _PixelGrid._NO_COLOR;
 
-        prototype.__puzzlePixels = _PixelGrid.__puzzlePixels;
         prototype._unknownPixelsCount = _PixelGrid._unknownPixelsCount;
 
         prototype.__defineGetter__("_puzzlePixels", _PixelGrid._getPuzzlePixels);
         prototype.__defineSetter__("_puzzlePixels", _PixelGrid._setPuzzlePixels);
         prototype.__defineGetter__("puzzlePixels", _PixelGrid._getPuzzlePixels);
         prototype.__defineSetter__("puzzlePixels", _PixelGrid._setPuzzlePixels);
+
+        prototype.__defineGetter__("_drawingColor", _PixelGrid._getDrawingColor);
+        prototype.__defineSetter__("_drawingColor", _PixelGrid._setDrawingColor);
+        prototype.__defineGetter__("drawingColor", _PixelGrid._getDrawingColor);
+        prototype.__defineSetter__("drawingColor", _PixelGrid._setDrawingColor);
 
         prototype._countUnknownPixels = _PixelGrid._countUnknownPixels;
         prototype._draw = _PixelGrid._draw;
@@ -94,6 +106,14 @@ PixelGrid = new GType(_PixelGrid = {
         this._countUnknownPixels();
 
         this.queue_draw();
+    },
+
+    _getDrawingColor: function() {
+        return this.__drawingColor;
+    },
+
+    _setDrawingColor: function(value) {
+        this.__drawingColor = value;
     },
 
     _countUnknownPixels: function() {
@@ -184,7 +204,7 @@ PixelGrid = new GType(_PixelGrid = {
         }
 
         if(event.button == 1)
-            this._setPixelColor(row, column, 0x000000ff);
+            this._setPixelColor(row, column, this._drawingColor);
         else if(event.button == 3)
             this._setPixelColor(row, column, this._BACKGROUND_COLOR);
         else if(event.button == 2)
