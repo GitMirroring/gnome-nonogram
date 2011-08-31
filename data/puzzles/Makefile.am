@@ -27,4 +27,5 @@ puzzlesdir = $(pkgdatadir)/puzzles
 
 dist_puzzles_DATA = \
 	gnu-alternative.pbm \
+	marvin.pbm \
 	$(NULL)
