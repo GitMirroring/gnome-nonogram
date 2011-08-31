@@ -22,6 +22,7 @@
 */
 
 const Cairo = imports.cairo;
+const Gdk = imports.gi.Gdk;
 const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 
@@ -32,10 +33,15 @@ PixelGrid = new GType(_PixelGrid = {
     class_init: function(klass, prototype) {
         prototype._draw = _PixelGrid._draw;
         prototype.setData = _PixelGrid.setData;
+        prototype._onButtonPress = _PixelGrid._onButtonPress;
     },
 
     init: function() {
+        this.add_events(Gdk.EventMask.BUTTON_PRESS_MASK);
+
         this.signal.expose_event.connect(Lang.bind(this, this._draw));
+        this.signal.button_press_event.connect(Lang.bind(this,
+                                                 this._onButtonPress));
     },
 
     setData: function(data) {
@@ -100,6 +106,17 @@ PixelGrid = new GType(_PixelGrid = {
             cairoContext.stroke();
             cairoContext.restore();
         }
+
+        return false;
+    },
+
+    _onButtonPress: function(widget, event) {
+        event = event.button;
+
+        var widgetSize = this.window.get_size();
+
+        row = Math.floor(event.y * this.data.length / widgetSize.height);
+        column = Math.floor(event.x * this.data[0].length / widgetSize.width);
 
         return false;
     }
