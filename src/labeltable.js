@@ -62,13 +62,26 @@ LabelTable = new GType(_LabelTable = {
 
             for(var j = 0; j < maxLength; ++j) {
                 var labelText = " ";
-                if (j >= maxLength - array.length)
-                    labelText = array[j - maxLength + array.length]
-                                   .count.toString();
+                var index = j - maxLength + array.length;
+                if (index >= 0) {
+                    labelText = array[index].count.toString();
+
+                    var labelColor = array[index].color.toString(16);
+                    labelColor = "00000000".slice(0, -labelColor.length)
+                                    + labelColor;
+                    labelColor = labelColor.slice(0, -2);
+
+                    labelText = "<span color='#"
+                                    + labelColor
+                                    + "'><big>"
+                                    + labelText
+                                    + "</big></span>";
+                }
 
                 var label = new Gtk.Label({
                                               label: labelText,
-                                              xalign: this.labelTextXAlign
+                                              xalign: this.labelTextXAlign,
+                                              use_markup: true
                                           });
 
                 // Assuming orientation == "horizontal" by default
