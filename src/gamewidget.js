@@ -42,6 +42,7 @@ GameWidget = new GType(_GameWidget = {
     ],
 
     _BACKGROUND_COLOR: 0xffffffff,
+    _NO_COLOR: -1,
 
     class_init: function(klass, prototype) {
         prototype.__defineGetter__("_puzzleFile", _GameWidget._getPuzzleFile);
@@ -51,12 +52,15 @@ GameWidget = new GType(_GameWidget = {
         prototype.__defineSetter__("puzzleFile", _GameWidget._setPuzzleFile);
 
         prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
+        prototype._NO_COLOR = _GameWidget._NO_COLOR;
         prototype._listColorIndices = _GameWidget._listColorIndices;
         prototype._generateClues = _GameWidget._generateClues;
         prototype._generateRowClues = _GameWidget._generateRowClues;
         prototype._generateColumnClues = _GameWidget._generateColumnClues;
         prototype._updateClueTables = _GameWidget._updateClueTables;
         prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
+        prototype._createBlankPuzzlePixels =
+            _GameWidget._createBlankPuzzlePixels;
     },
 
     init: function() {
@@ -68,7 +72,7 @@ GameWidget = new GType(_GameWidget = {
 
     _setPuzzleFile: function(value) {
         try {
-            this._puzzlePixels = NonogramIO.load_puzzle(value);
+            this._solutionPuzzlePixels = NonogramIO.load_puzzle(value);
         } catch (e) {
             if (e.name == "PuzzleLoadFileError")
                 print("File error while loading puzzle: " + e.message);
@@ -88,9 +92,9 @@ GameWidget = new GType(_GameWidget = {
 
     _listColorIndices: function() {
         this._colorIndices = {};
-        for (var y = 0; y < this._puzzlePixels.length; ++y) {
-            for (var x = 0; x < this._puzzlePixels[y].length; ++x) {
-                this._colorIndices[this._puzzlePixels[y][x]] = 1;
+        for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+            for (var x = 0; x < this._solutionPuzzlePixels[y].length; ++x) {
+                this._colorIndices[this._solutionPuzzlePixels[y][x]] = 1;
             }
         }
     },
@@ -102,19 +106,19 @@ GameWidget = new GType(_GameWidget = {
 
     _generateRowClues: function() {
         this._rowClues = [];
-        for (var y = 0; y < this._puzzlePixels.length; ++y) {
+        for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
             var singleRowClue = [];
             var currentColor = this._BACKGROUND_COLOR;
             var currentCount = 0;
-            for (var x = 0; x < this._puzzlePixels[y].length; ++x) {
-                if (this._puzzlePixels[y][x] == currentColor)
+            for (var x = 0; x < this._solutionPuzzlePixels[y].length; ++x) {
+                if (this._solutionPuzzlePixels[y][x] == currentColor)
                     currentCount++;
                 else {
                     if (currentColor != this._BACKGROUND_COLOR)
                         singleRowClue.push({color: currentColor,
                                             count: currentCount});
 
-                    currentColor = this._puzzlePixels[y][x];
+                    currentColor = this._solutionPuzzlePixels[y][x];
                     currentCount = 1;
                 }
             }
@@ -128,19 +132,19 @@ GameWidget = new GType(_GameWidget = {
 
     _generateColumnClues: function() {
         this._columnClues = [];
-        for (var x = 0; x < this._puzzlePixels[0].length; ++x) {
+        for (var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
             var singleColumnClue = [];
             var currentColor = this._BACKGROUND_COLOR;
             var currentCount = 0;
-            for (var y = 0; y < this._puzzlePixels.length; ++y) {
-                if (this._puzzlePixels[y][x] == currentColor)
+            for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+                if (this._solutionPuzzlePixels[y][x] == currentColor)
                     currentCount++;
                 else {
                     if (currentColor != this._BACKGROUND_COLOR)
                         singleColumnClue.push({color: currentColor,
                                                count: currentCount});
 
-                    currentColor = this._puzzlePixels[y][x];
+                    currentColor = this._solutionPuzzlePixels[y][x];
                     currentCount = 1;
                 }
             }
@@ -163,6 +167,18 @@ GameWidget = new GType(_GameWidget = {
     _updatePixelGrid: function() {
         var pixelGrid = Main.builder.get_object("pixelgrid");
 
-        pixelGrid.setData(this._puzzlePixels);
+        pixelGrid.setPuzzlePixels(this._createBlankPuzzlePixels());
+    },
+
+    _createBlankPuzzlePixels: function() {
+        var blankPuzzlePixels = [];
+        for(var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+            blankPuzzlePixels[y] = [];
+            for(var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
+                blankPuzzlePixels[y][x] = this._NO_COLOR;
+            }
+        }
+
+        return blankPuzzlePixels;
     }
 });

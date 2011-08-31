@@ -30,9 +30,17 @@ PixelGrid = new GType(_PixelGrid = {
     parent: Gtk.DrawingArea.type,
     name: "PixelGrid",
 
+    _UNKNOWN_PIXEL_COLOR: 0x7f7f7fff,
+    _BACKGROUND_COLOR: 0xffffffff,
+    _NO_COLOR: -1,
+
     class_init: function(klass, prototype) {
+        prototype.setPuzzlePixels = _PixelGrid.setPuzzlePixels;
+
+        prototype._BACKGROUND_COLOR = _PixelGrid._BACKGROUND_COLOR;
+        prototype._UNKNOWN_PIXEL_COLOR = _PixelGrid._UNKNOWN_PIXEL_COLOR;
+        prototype._NO_COLOR = _PixelGrid._NO_COLOR;
         prototype._draw = _PixelGrid._draw;
-        prototype.setData = _PixelGrid.setData;
         prototype._onButtonPress = _PixelGrid._onButtonPress;
     },
 
@@ -44,23 +52,26 @@ PixelGrid = new GType(_PixelGrid = {
                                                  this._onButtonPress));
     },
 
-    setData: function(data) {
-        this.data = data;
+    setPuzzlePixels: function(puzzlePixels) {
+        this._puzzlePixels = puzzlePixels;
 
-        this.numRows = this.data.length;
-        this.numColumns = this.data[0].length;
+        this._numRows = this._puzzlePixels.length;
+        this._numColumns = this._puzzlePixels[0].length;
     },
 
     _draw: function(drawingArea) {
         var cairoContext = new Cairo.Context.from_drawable(drawingArea.window);
 
         var size = drawingArea.window.get_size();
-        cairoContext.scale(size.width / this.numColumns,
-                           size.height / this.numRows);
+        cairoContext.scale(size.width / this._numColumns,
+                           size.height / this._numRows);
 
-        for(var i = 0; i < this.numRows; ++i) {
-            for(var j = 0; j < this.numColumns; ++j) {
-                var color = this.data[i][j];
+        for(var i = 0; i < this._numRows; ++i) {
+            for(var j = 0; j < this._numColumns; ++j) {
+                var color = this._puzzlePixels[i][j];
+                if(color == this._NO_COLOR)
+                    color = this._UNKNOWN_PIXEL_COLOR;
+
                 var r = ((color >> 24) & 0xff) / 255.0;
                 var g = ((color >> 16) & 0xff) / 255.0;
                 var b = ((color >> 8) & 0xff) / 255.0;
@@ -75,34 +86,34 @@ PixelGrid = new GType(_PixelGrid = {
 
         // TODO: change the scale to use integer boundaries for line
         // drawing
-        for(var i = 0; i < this.numRows + 1; ++i) {
+        for(var i = 0; i < this._numRows + 1; ++i) {
             cairoContext.line_width = 1.0;
             if(i % 5 == 0)
                 cairoContext.line_width = 3.0;
-            if(i == 0 || i == this.numRows)
+            if(i == 0 || i == this._numRows)
                 cairoContext.line_width = 6.0;
 
             cairoContext.move_to(0, i);
-            cairoContext.line_to(this.numColumns, i);
+            cairoContext.line_to(this._numColumns, i);
             cairoContext.save();
-            cairoContext.scale(this.numColumns / size.width,
-                               this.numColumns / size.height);
+            cairoContext.scale(this._numColumns / size.width,
+                               this._numColumns / size.height);
             cairoContext.stroke();
             cairoContext.restore();
         }
 
-        for(i = 0; i < this.numColumns + 1; ++i) {
+        for(i = 0; i < this._numColumns + 1; ++i) {
             cairoContext.line_width = 1.0;
             if(i % 5 == 0)
                 cairoContext.line_width = 2.0;
-            if(i == 0 || i == this.numColumns)
+            if(i == 0 || i == this._numColumns)
                 cairoContext.line_width = 4.0;
 
             cairoContext.move_to(i, 0);
-            cairoContext.line_to(i, this.numRows);
+            cairoContext.line_to(i, this._numRows);
             cairoContext.save();
-            cairoContext.scale(this.numRows / size.width,
-                               this.numRows / size.height);
+            cairoContext.scale(this._numRows / size.width,
+                               this._numRows / size.height);
             cairoContext.stroke();
             cairoContext.restore();
         }
@@ -115,8 +126,23 @@ PixelGrid = new GType(_PixelGrid = {
 
         var widgetSize = this.window.get_size();
 
-        row = Math.floor(event.y * this.data.length / widgetSize.height);
-        column = Math.floor(event.x * this.data[0].length / widgetSize.width);
+        row = Math.floor(event.y * this._numRows / widgetSize.height);
+        column = Math.floor(event.x * this._numColumns / widgetSize.width);
+
+        if((row < 0) || (row > this._numRows) ||
+           (column < 0) || (column > this._numColumns)) {
+            print("Unexpected row, column from click. Coding error.");
+            return false;
+        }
+
+        if(event.button == 1)
+            this._puzzlePixels[row][column] = 0x00000000;
+        else if(event.button == 3)
+            this._puzzlePixels[row][column] = this._BACKGROUND_COLOR;
+        else if(event.button == 2)
+            this._puzzlePixels[row][column] = this._UNKNOWN_PIXEL_COLOR;
+
+        this.queue_draw();
 
         return false;
     }
