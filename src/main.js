@@ -38,7 +38,8 @@ const PixelGrid = imports.pixelgrid;
 
 var signalHandlers = {
     quit: Gtk.main_quit,
-    about: about
+    about: about,
+    newGame: newGame
 };
 
 var builder;
@@ -66,6 +67,10 @@ function main() {
 function about() {
     aboutDialog.run();
     aboutDialog.hide();
+}
+
+function newGame() {
+    print("new game");
 }
 
 main();

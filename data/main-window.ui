@@ -38,6 +38,19 @@ Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
       </object>
     </child>
   </object>
+  <object class="GtkActionGroup" id="actiongroup">
+    <child>
+      <object class="GtkAction" id="new_game_action">
+        <property name="label" translatable="yes">_New Game</property>
+        <property name="short_label" translatable="yes">New Game</property>
+        <property name="tooltip" translatable="yes">Start a new game</property>
+        <property name="stock_id">gtk-new</property>
+        <property name="is_important">True</property>
+        <signal name="activate" handler="newGame" swapped="no"/>
+      </object>
+      <accelerator key="n" modifiers="GDK_CONTROL_MASK"/>
+    </child>
+  </object>
   <object class="GtkImage" id="continue_image">
     <property name="visible">True</property>
     <property name="can_focus">False</property>
@@ -88,13 +101,10 @@ Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
                     </child>
                     <child>
                       <object class="GtkImageMenuItem" id="new_menuitem">
-                        <property name="label" translatable="yes">_New</property>
                         <property name="visible">True</property>
                         <property name="can_focus">False</property>
-                        <property name="use_action_appearance">False</property>
+                        <property name="related_action">new_game_action</property>
                         <property name="use_underline">True</property>
-                        <property name="image">new_image</property>
-                        <property name="use_stock">False</property>
                       </object>
                     </child>
                     <child>
@@ -233,11 +243,7 @@ Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
                   <object class="GtkToolButton" id="new_game_toolbutton">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
-                    <property name="use_action_appearance">False</property>
-                    <property name="is_important">True</property>
-                    <property name="label" translatable="yes">New Game</property>
-                    <property name="use_underline">True</property>
-                    <property name="stock_id">gtk-new</property>
+                    <property name="related_action">new_game_action</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -431,11 +437,6 @@ Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
         </child>
       </object>
     </child>
-  </object>
-  <object class="GtkImage" id="new_image">
-    <property name="visible">True</property>
-    <property name="can_focus">False</property>
-    <property name="stock">gtk-new</property>
   </object>
   <object class="GtkImage" id="tutorial_image">
     <property name="visible">True</property>
