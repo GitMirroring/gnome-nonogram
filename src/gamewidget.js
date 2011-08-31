@@ -72,6 +72,7 @@ GameWidget = new GType(_GameWidget = {
             _GameWidget._createBlankPuzzlePixels;
         prototype._onPuzzleChanged = _GameWidget._onPuzzleChanged;
         prototype._onPuzzleFull = _GameWidget._onPuzzleFull;
+        prototype._isPuzzleSolved = _GameWidget._isPuzzleSolved;
     },
 
     init: function() {
@@ -201,16 +202,34 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _onPuzzleChanged: function() {
-        /*
-        var isPuzzleFinished = this._isPuzzleSolved();
+        var isPuzzleSolved = this._isPuzzleSolved();
 
-        if(isPuzzleFinished) {
-            showCongratulations();
+        if(isPuzzleSolved) {
+            print("mama rocks");
         }
-        */
+        else {
+            print("mama will rock later");
+        }
     },
 
     _onPuzzleFull: function() {
         print("fufo mama");
+    },
+
+    _isPuzzleSolved: function() {
+        var puzzlePixels = this._pixelGrid.puzzlePixels;
+
+        for(var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+            for(var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
+                if(this._solutionPuzzlePixels[y][x] == this._BACKGROUND_COLOR
+                    && puzzlePixels[y][x] == this._NO_COLOR)
+                    continue;
+
+                if(this._solutionPuzzlePixels[y][x] != puzzlePixels[y][x])
+                    return false;
+            }
+        }
+
+        return true;
     }
 });
