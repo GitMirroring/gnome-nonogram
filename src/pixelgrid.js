@@ -182,7 +182,7 @@ PixelGrid = new GType(_PixelGrid = {
         }
 
         if(event.button == 1)
-            this._setPixelColor(row, column, 0x00000000);
+            this._setPixelColor(row, column, 0x000000ff);
         else if(event.button == 3)
             this._setPixelColor(row, column, this._BACKGROUND_COLOR);
         else if(event.button == 2)
