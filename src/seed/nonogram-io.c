@@ -30,7 +30,7 @@ load_puzzle(SeedContext ctx,
   if (argument_count != 1)
     {
       seed_make_exception(ctx, exception, "ArgumentError",
-                          "wrong number of arguments; expected %d, got %d",
+                          "wrong number of arguments; expected %u, got %lu",
                           1, argument_count);
       return seed_make_undefined(ctx);
     }
