@@ -57,9 +57,6 @@ function main() {
     aboutDialog = builder.get_object("aboutdialog");
     aboutDialog.version = Config.version;
 
-    var gameWidget = builder.get_object("gamewidget");
-    gameWidget.puzzleFile = Config.datadir + "/puzzles/marvin.pbm";
-
     window.show_all();
 
     Gtk.main();
@@ -82,7 +79,9 @@ function newGame() {
 
     if(response == Gtk.ResponseType.ACCEPT) {
         var filename = fileChooserDialog.get_filename();
-        print("filename: '" + filename + "'");
+
+        var gameWidget = builder.get_object("gamewidget");
+        gameWidget.puzzleFile = filename;
     }
 
     fileChooserDialog.destroy();

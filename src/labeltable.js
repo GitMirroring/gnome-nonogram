@@ -39,7 +39,15 @@ LabelTable = new GType(_LabelTable = {
     setData: function(data) {
         this.data = data;
 
+        this.foreach(
+            function(child) {
+                child.get_parent().remove(child);
+            }
+        );
+        this.resize(data.length, data[0].length);
+
         this._populateData();
+        this.show_all();
     },
 
     _populateData: function() {
