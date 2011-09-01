@@ -25,4 +25,4 @@
 
 datadir = "%pkgdatadir%";
 libdir = "%pkglibdir%";
-version = %VERSION%;
+version = "%VERSION%";
