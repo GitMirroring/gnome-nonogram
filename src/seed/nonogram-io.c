@@ -74,7 +74,8 @@ load_puzzle_file(guchar * path,
 static SeedValue
 puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
                        SeedContext ctx,
-                       SeedException *exception) {
+                       SeedException *exception)
+{
   int bits_per_sample = gdk_pixbuf_get_bits_per_sample(pixbuf);
   if (bits_per_sample != SUPPORTED_BITS_PER_SAMPLE)
     {
