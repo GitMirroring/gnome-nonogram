@@ -3,3 +3,4 @@
 - See if we can make a macro for seed exceptions
 - Cleanup UI files and remove needless entries
 - Move file chooser dialog into ui file
+- Fix GTK warning
