@@ -44,6 +44,10 @@ GameWidget = new GType(_GameWidget = {
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: -1,
 
+    _solutionPuzzlePixels: null,
+    _numRows: 0,
+    _numColumns: 0,
+
     _rowClueTable: null,
     _columnClueTable: null,
     _pixelGrid: null,
@@ -54,6 +58,10 @@ GameWidget = new GType(_GameWidget = {
     class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
         prototype._NO_COLOR = _GameWidget._NO_COLOR;
+
+        prototype._solutionPuzzlePixels = _GameWidget._solutionPuzzlePixels;
+        prototype._numRows = _GameWidget._numRows;
+        prototype._numColumns = _GameWidget._numColumns;
 
         prototype._rowClueTable = _GameWidget._rowClueTable;
         prototype._columnClueTable = _GameWidget._columnClueTable;
@@ -130,6 +138,8 @@ GameWidget = new GType(_GameWidget = {
         }
 
         this.__puzzleFile = value;
+        this._numRows = this._solutionPuzzlePixels.length;
+        this._numColumns = this._solutionPuzzlePixels[0].length;
 
         this._listColorIndices();
         this._generateClues();
@@ -142,8 +152,8 @@ GameWidget = new GType(_GameWidget = {
 
     _listColorIndices: function() {
         this._colorIndices = {};
-        for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
-            for (var x = 0; x < this._solutionPuzzlePixels[y].length; ++x) {
+        for (var y = 0; y < this._numRows; ++y) {
+            for (var x = 0; x < this._numColumns; ++x) {
                 this._colorIndices[this._solutionPuzzlePixels[y][x]] = 1;
             }
         }
@@ -156,11 +166,11 @@ GameWidget = new GType(_GameWidget = {
 
     _generateRowClues: function() {
         this._rowClues = [];
-        for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+        for (var y = 0; y < this._numRows; ++y) {
             var singleRowClues = [];
             var currentColor = this._BACKGROUND_COLOR;
             var currentCount = 0;
-            for (var x = 0; x < this._solutionPuzzlePixels[y].length; ++x) {
+            for (var x = 0; x < this._numColumns; ++x) {
                 if (this._solutionPuzzlePixels[y][x] == currentColor)
                     currentCount++;
                 else {
@@ -182,11 +192,11 @@ GameWidget = new GType(_GameWidget = {
 
     _generateColumnClues: function() {
         this._columnClues = [];
-        for (var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
+        for (var x = 0; x < this._numColumns; ++x) {
             var singleColumnClues = [];
             var currentColor = this._BACKGROUND_COLOR;
             var currentCount = 0;
-            for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+            for (var y = 0; y < this._numRows; ++y) {
                 if (this._solutionPuzzlePixels[y][x] == currentColor)
                     currentCount++;
                 else {
@@ -223,9 +233,9 @@ GameWidget = new GType(_GameWidget = {
 
     _createBlankPuzzlePixels: function() {
         var blankPuzzlePixels = [];
-        for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+        for (var y = 0; y < this._numRows; ++y) {
             blankPuzzlePixels[y] = [];
-            for (var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
+            for (var x = 0; x < this._numColumns; ++x) {
                 blankPuzzlePixels[y][x] = this._NO_COLOR;
             }
         }
@@ -248,8 +258,8 @@ GameWidget = new GType(_GameWidget = {
     _isPuzzleSolved: function() {
         var puzzlePixels = this._pixelGrid.puzzlePixels;
 
-        for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
-            for (var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
+        for (var y = 0; y < this._numRows; ++y) {
+            for (var x = 0; x < this._numColumns; ++x) {
                 if (this._solutionPuzzlePixels[y][x] == this._BACKGROUND_COLOR
                     && puzzlePixels[y][x] == this._NO_COLOR)
                     continue;
