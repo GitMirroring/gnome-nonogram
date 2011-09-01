@@ -44,7 +44,7 @@ GameWidget = new GType(_GameWidget = {
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: -1,
 
-    _incorrectDialogShown: false,
+    _incorrectSolutionDialogShown: false,
     _rowClueTable: null,
     _columnClueTable: null,
     _pixelGrid: null,
@@ -55,7 +55,8 @@ GameWidget = new GType(_GameWidget = {
         prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
         prototype._NO_COLOR = _GameWidget._NO_COLOR;
 
-        prototype._incorrectDialogShown = _GameWidget._incorrectDialogShown;
+        prototype._incorrectSolutionDialogShown =
+            _GameWidget._incorrectSolutionDialogShown;
         prototype._rowClueTable = _GameWidget._rowClueTable;
         prototype._columnClueTable = _GameWidget._columnClueTable;
         prototype._pixelGrid = _GameWidget._pixelGrid;
@@ -135,7 +136,7 @@ GameWidget = new GType(_GameWidget = {
         this._updatePixelGrid();
 
         this.__puzzleFile = value;
-        this._incorrectDialogShown = false;
+        this._incorrectSolutionDialogShown = false;
     },
 
     _listColorIndices: function() {
@@ -267,10 +268,10 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _onPuzzleIncorrectSolution: function() {
-        if (this._incorrectDialogShown)
+        if (this._incorrectSolutionDialogShown)
             return;
 
-        this._incorrectDialogShown = true;
+        this._incorrectSolutionDialogShown = true;
 
         this._incorrectSolutionDialog.run();
         this._incorrectSolutionDialog.hide();
