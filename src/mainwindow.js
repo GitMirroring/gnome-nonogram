@@ -43,6 +43,7 @@ MainWindow = new GType(_MainWindow = {
         prototype._acquireChildren = _MainWindow._acquireChildren;
         prototype._about = _MainWindow._about;
         prototype._newGame = _MainWindow._newGame;
+        prototype._restartGame = _MainWindow._restartGame;
     },
 
     init: function() {
@@ -52,7 +53,8 @@ MainWindow = new GType(_MainWindow = {
         var signalHandlers = {
             quit: Gtk.main_quit,
             about: Lang.bind(this, this._about),
-            newGame: Lang.bind(this, this._newGame)
+            newGame: Lang.bind(this, this._newGame),
+            restartGame: Lang.bind(this, this._restartGame)
         };
 
         builder.connect_signals(signalHandlers);
@@ -92,5 +94,9 @@ MainWindow = new GType(_MainWindow = {
         }
 
         fileChooserDialog.destroy();
+    },
+
+    _restartGame: function() {
+        this._gameWidget.restart();
     }
 });

@@ -79,6 +79,7 @@ GameWidget = new GType(_GameWidget = {
 
         prototype.connectSignalsAndChildren =
             _GameWidget.connectSignalsAndChildren;
+        prototype.restart = _GameWidget.restart;
         prototype._acquireChildren = _GameWidget._acquireChildren;
         prototype._listColorIndices = _GameWidget._listColorIndices;
         prototype._generateClues = _GameWidget._generateClues;
@@ -86,8 +87,6 @@ GameWidget = new GType(_GameWidget = {
         prototype._generateColumnClues = _GameWidget._generateColumnClues;
         prototype._updateClueTables = _GameWidget._updateClueTables;
         prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
-        prototype._createBlankPuzzlePixels =
-            _GameWidget._createBlankPuzzlePixels;
         prototype._onPuzzleChanged = _GameWidget._onPuzzleChanged;
         prototype._onPuzzleFull = _GameWidget._onPuzzleFull;
         prototype._isPuzzleSolved = _GameWidget._isPuzzleSolved;
@@ -106,6 +105,10 @@ GameWidget = new GType(_GameWidget = {
             Lang.bind(this, this._onPuzzleChanged));
         this._pixelGrid.signal.puzzle_full.connect(
             Lang.bind(this, this._onPuzzleFull));
+    },
+
+    restart: function() {
+        this._pixelGrid.reset();
     },
 
     _acquireChildren: function(builder) {
@@ -228,25 +231,13 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _updatePixelGrid: function() {
-        this._pixelGrid.puzzlePixels = this._createBlankPuzzlePixels();
+        this._pixelGrid.createBlank(this._numColumns, this._numRows);
         for (color in this._colorIndices) {
             if (color != this._BACKGROUND_COLOR) {
                 this._pixelGrid.drawingColor = color;
                 break;
             }
         }
-    },
-
-    _createBlankPuzzlePixels: function() {
-        var blankPuzzlePixels = [];
-        for (var y = 0; y < this._numRows; ++y) {
-            blankPuzzlePixels[y] = [];
-            for (var x = 0; x < this._numColumns; ++x) {
-                blankPuzzlePixels[y][x] = this._NO_COLOR;
-            }
-        }
-
-        return blankPuzzlePixels;
     },
 
     _onPuzzleChanged: function() {

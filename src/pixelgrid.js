@@ -83,6 +83,8 @@ PixelGrid = new GType(_PixelGrid = {
         prototype.__defineGetter__("drawingColor", _PixelGrid._getDrawingColor);
         prototype.__defineSetter__("drawingColor", _PixelGrid._setDrawingColor);
 
+        prototype.createBlank = _PixelGrid.createBlank;
+        prototype.reset = _PixelGrid.reset;
         prototype._countUnknownPixels = _PixelGrid._countUnknownPixels;
         prototype._onDraw = _PixelGrid._onDraw;
         prototype._onButtonPress = _PixelGrid._onButtonPress;
@@ -95,6 +97,23 @@ PixelGrid = new GType(_PixelGrid = {
         this.signal.expose_event.connect(Lang.bind(this, this._onDraw));
         this.signal.button_press_event.connect(Lang.bind(this,
                                                  this._onButtonPress));
+    },
+
+    createBlank: function(columns, rows) {
+        this._numRows = rows;
+        this._numColumns = columns;
+        this.reset();
+    },
+
+    reset: function() {
+        this.__puzzlePixels = [];
+        for (var y = 0; y < this._numRows; ++y) {
+            this.__puzzlePixels[y] = [];
+            for (var x = 0; x < this._numColumns; ++x) {
+                this.__puzzlePixels[y][x] = this._NO_COLOR;
+            }
+        }
+        this.queue_draw();
     },
 
     _getPuzzlePixels: function() {
