@@ -69,18 +69,22 @@ PixelGrid = new GType(_PixelGrid = {
 
         prototype._unknownPixelsCount = _PixelGrid._unknownPixelsCount;
 
-        prototype.__defineGetter__("_puzzlePixels", _PixelGrid._getPuzzlePixels);
-        prototype.__defineSetter__("_puzzlePixels", _PixelGrid._setPuzzlePixels);
+        prototype.__defineGetter__("_puzzlePixels",
+                                   _PixelGrid._getPuzzlePixels);
+        prototype.__defineSetter__("_puzzlePixels",
+                                   _PixelGrid._setPuzzlePixels);
         prototype.__defineGetter__("puzzlePixels", _PixelGrid._getPuzzlePixels);
         prototype.__defineSetter__("puzzlePixels", _PixelGrid._setPuzzlePixels);
 
-        prototype.__defineGetter__("_drawingColor", _PixelGrid._getDrawingColor);
-        prototype.__defineSetter__("_drawingColor", _PixelGrid._setDrawingColor);
+        prototype.__defineGetter__("_drawingColor",
+                                   _PixelGrid._getDrawingColor);
+        prototype.__defineSetter__("_drawingColor",
+                                   _PixelGrid._setDrawingColor);
         prototype.__defineGetter__("drawingColor", _PixelGrid._getDrawingColor);
         prototype.__defineSetter__("drawingColor", _PixelGrid._setDrawingColor);
 
         prototype._countUnknownPixels = _PixelGrid._countUnknownPixels;
-        prototype._draw = _PixelGrid._draw;
+        prototype._onDraw = _PixelGrid._onDraw;
         prototype._onButtonPress = _PixelGrid._onButtonPress;
         prototype._setPixelColor = _PixelGrid._setPixelColor;
     },
@@ -88,7 +92,7 @@ PixelGrid = new GType(_PixelGrid = {
     init: function() {
         this.add_events(Gdk.EventMask.BUTTON_PRESS_MASK);
 
-        this.signal.expose_event.connect(Lang.bind(this, this._draw));
+        this.signal.expose_event.connect(Lang.bind(this, this._onDraw));
         this.signal.button_press_event.connect(Lang.bind(this,
                                                  this._onButtonPress));
     },
@@ -127,7 +131,7 @@ PixelGrid = new GType(_PixelGrid = {
         }
     },
 
-    _draw: function(drawingArea) {
+    _onDraw: function(drawingArea) {
         var cairoContext = new Cairo.Context.from_drawable(drawingArea.window);
 
         var size = drawingArea.window.get_size();
@@ -194,8 +198,8 @@ PixelGrid = new GType(_PixelGrid = {
 
         var widgetSize = this.window.get_size();
 
-        row = Math.floor(event.y * this._numRows / widgetSize.height);
-        column = Math.floor(event.x * this._numColumns / widgetSize.width);
+        var row = Math.floor(event.y * this._numRows / widgetSize.height);
+        var column = Math.floor(event.x * this._numColumns / widgetSize.width);
 
         if ((row < 0) || (row > this._numRows) ||
            (column < 0) || (column > this._numColumns)) {
