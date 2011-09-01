@@ -44,25 +44,25 @@ GameWidget = new GType(_GameWidget = {
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: -1,
 
-    _incorrectSolutionDialogShown: false,
     _rowClueTable: null,
     _columnClueTable: null,
     _pixelGrid: null,
     _correctSolutionDialog: null,
     _incorrectSolutionDialog: null,
+    _incorrectSolutionDialogShown: false,
 
     class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
         prototype._NO_COLOR = _GameWidget._NO_COLOR;
 
-        prototype._incorrectSolutionDialogShown =
-            _GameWidget._incorrectSolutionDialogShown;
         prototype._rowClueTable = _GameWidget._rowClueTable;
         prototype._columnClueTable = _GameWidget._columnClueTable;
         prototype._pixelGrid = _GameWidget._pixelGrid;
         prototype._correctSolutionDialog = _GameWidget._correctSolutionDialog;
         prototype._incorrectSolutionDialog =
             _GameWidget._incorrectSolutionDialog;
+        prototype._incorrectSolutionDialogShown =
+            _GameWidget._incorrectSolutionDialogShown;
 
         prototype.__defineGetter__("_puzzleFile", _GameWidget._getPuzzleFile);
         prototype.__defineSetter__("_puzzleFile", _GameWidget._setPuzzleFile);
@@ -129,13 +129,14 @@ GameWidget = new GType(_GameWidget = {
             return;
         }
 
+        this.__puzzleFile = value;
+
         this._listColorIndices();
         this._generateClues();
 
         this._updateClueTables();
         this._updatePixelGrid();
 
-        this.__puzzleFile = value;
         this._incorrectSolutionDialogShown = false;
     },
 
@@ -156,7 +157,7 @@ GameWidget = new GType(_GameWidget = {
     _generateRowClues: function() {
         this._rowClues = [];
         for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
-            var singleRowClue = [];
+            var singleRowClues = [];
             var currentColor = this._BACKGROUND_COLOR;
             var currentCount = 0;
             for (var x = 0; x < this._solutionPuzzlePixels[y].length; ++x) {
@@ -164,7 +165,7 @@ GameWidget = new GType(_GameWidget = {
                     currentCount++;
                 else {
                     if (currentColor != this._BACKGROUND_COLOR)
-                        singleRowClue.push({color: currentColor,
+                        singleRowClues.push({color: currentColor,
                                             count: currentCount});
 
                     currentColor = this._solutionPuzzlePixels[y][x];
@@ -172,17 +173,17 @@ GameWidget = new GType(_GameWidget = {
                 }
             }
             if (currentColor != this._BACKGROUND_COLOR)
-                singleRowClue.push({color: currentColor,
+                singleRowClues.push({color: currentColor,
                                     count: currentCount});
 
-            this._rowClues.push(singleRowClue);
+            this._rowClues.push(singleRowClues);
         }
     },
 
     _generateColumnClues: function() {
         this._columnClues = [];
         for (var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
-            var singleColumnClue = [];
+            var singleColumnClues = [];
             var currentColor = this._BACKGROUND_COLOR;
             var currentCount = 0;
             for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
@@ -190,7 +191,7 @@ GameWidget = new GType(_GameWidget = {
                     currentCount++;
                 else {
                     if (currentColor != this._BACKGROUND_COLOR)
-                        singleColumnClue.push({color: currentColor,
+                        singleColumnClues.push({color: currentColor,
                                                count: currentCount});
 
                     currentColor = this._solutionPuzzlePixels[y][x];
@@ -198,10 +199,10 @@ GameWidget = new GType(_GameWidget = {
                 }
             }
             if (currentColor != this._BACKGROUND_COLOR)
-                singleColumnClue.push({color: currentColor,
+                singleColumnClues.push({color: currentColor,
                                        count: currentCount});
 
-            this._columnClues.push(singleColumnClue);
+            this._columnClues.push(singleColumnClues);
         }
     },
 
