@@ -276,7 +276,6 @@
                 <child>
                   <object class="GtkButton" id="grey_brush">
                     <property name="label" translatable="yes">Grey</property>
-                    <property name="receives_default">True</property>
                   </object>
                   <packing>
                     <property name="expand">True</property>
@@ -287,7 +286,6 @@
                 <child>
                   <object class="GtkButton" id="white_brush">
                     <property name="label" translatable="yes">White</property>
-                    <property name="receives_default">True</property>
                   </object>
                   <packing>
                     <property name="expand">True</property>
@@ -298,7 +296,6 @@
                 <child>
                   <object class="GtkButton" id="black_brush">
                     <property name="label" translatable="yes">Black</property>
-                    <property name="receives_default">True</property>
                   </object>
                   <packing>
                     <property name="expand">True</property>
