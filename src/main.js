@@ -46,7 +46,7 @@ function main() {
     builder.add_from_file(imports.config.datadir + "/main-window.ui");
 
     window = builder.get_object("mainwindow");
-    window.connect(builder);
+    window.connectSignalsAndChildren(builder);
     window.show_all();
 
     Gtk.main();

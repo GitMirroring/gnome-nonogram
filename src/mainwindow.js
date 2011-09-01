@@ -38,7 +38,8 @@ MainWindow = new GType(_MainWindow = {
         prototype._aboutDialog = _MainWindow._aboutDialog;
         prototype._gameWidget = _MainWindow._gameWidget;
 
-        prototype.connect = _MainWindow.connect;
+        prototype.connectSignalsAndChildren =
+            _MainWindow.connectSignalsAndChildren;
         prototype._acquireChildren = _MainWindow._acquireChildren;
         prototype._about = _MainWindow._about;
         prototype._newGame = _MainWindow._newGame;
@@ -52,7 +53,7 @@ MainWindow = new GType(_MainWindow = {
         this._aboutDialog.transient_for = this;
     },
 
-    connect: function(mainBuilder) {
+    connectSignalsAndChildren: function(mainBuilder) {
         var signalHandlers = {
             quit: Gtk.main_quit,
             about: Lang.bind(this, this._about),
