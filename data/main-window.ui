@@ -69,7 +69,6 @@
                         <property name="label" translatable="yes">_Tutorial</property>
                         <property name="use_underline">True</property>
                         <property name="image">tutorial_image</property>
-                        <property name="use_stock">False</property>
                       </object>
                     </child>
                     <child>
@@ -87,7 +86,6 @@
                         <property name="label" translatable="yes">_Continue</property>
                         <property name="use_underline">True</property>
                         <property name="image">continue_image</property>
-                        <property name="use_stock">False</property>
                       </object>
                     </child>
                     <child>
@@ -134,7 +132,6 @@
                         <property name="label" translatable="yes">_How to play</property>
                         <property name="use_underline">True</property>
                         <property name="image">how_to_play_image</property>
-                        <property name="use_stock">False</property>
                       </object>
                     </child>
                     <child>
@@ -142,7 +139,6 @@
                         <property name="label" translatable="yes">_Contents</property>
                         <property name="use_underline">True</property>
                         <property name="image">help_contents_image</property>
-                        <property name="use_stock">False</property>
                       </object>
                     </child>
                     <child>
@@ -185,7 +181,6 @@
                   <object class="GtkToolButton" id="dashboard_toolbutton">
                     <property name="is_important">True</property>
                     <property name="label" translatable="yes">Dashboard</property>
-                    <property name="use_underline">True</property>
                     <property name="stock_id">gtk-go-back</property>
                   </object>
                   <packing>
@@ -197,7 +192,6 @@
                   <object class="GtkToolButton" id="restart_game_toolbutton">
                     <property name="is_important">True</property>
                     <property name="label" translatable="yes">Restart Game</property>
-                    <property name="use_underline">True</property>
                     <property name="stock_id">gtk-refresh</property>
                   </object>
                   <packing>
