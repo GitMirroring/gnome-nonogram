@@ -47,12 +47,14 @@ ClueTable = new GType(_ClueTable = {
     setClues: function(clues) {
         this._clues = clues;
 
+        // Remove existing children
         this.foreach(
             function(child) {
                 child.get_parent().remove(child);
             }
         );
 
+        // Find new dimensions
         this._numClueLines = this._clues.length;
         this._maxClueLineLength = 0;
         for (var i = 0; i < this._numClueLines; ++i) {
@@ -60,6 +62,7 @@ ClueTable = new GType(_ClueTable = {
                 this._maxClueLineLength = this._clues[i].length;
         }
 
+        // Resize
         if (this.orientation == "vertical") {
             this.resize(this._maxClueLineLength, this._numClueLines);
         }
@@ -67,7 +70,10 @@ ClueTable = new GType(_ClueTable = {
             this.resize(this._numClueLines, this._maxClueLineLength);
         }
 
+        // Create new children
         this._populateClues();
+
+        // Show the new children
         this.show_all();
     },
 
