@@ -46,27 +46,27 @@ MainWindow = new GType(_MainWindow = {
     },
 
     init: function() {
-        var builder = new Gtk.Builder();
-        builder.add_from_file(imports.config.datadir + "/about-dialog.ui");
-        this._aboutDialog = builder.get_object("aboutdialog");
-        this._aboutDialog.version = Config.version;
-        this._aboutDialog.transient_for = this;
     },
 
-    connectSignalsAndChildren: function(mainBuilder) {
+    connectSignalsAndChildren: function(builder) {
         var signalHandlers = {
             quit: Gtk.main_quit,
             about: Lang.bind(this, this._about),
             newGame: Lang.bind(this, this._newGame)
         };
 
-        mainBuilder.connect_signals(signalHandlers);
+        builder.connect_signals(signalHandlers);
 
-        this._acquireChildren(mainBuilder);
+        this._acquireChildren(builder);
     },
 
-    _acquireChildren: function(mainBuilder) {
-        this._gameWidget = mainBuilder.get_object("gamewidget");
+    _acquireChildren: function(builder) {
+        this._gameWidget = builder.get_object("gamewidget");
+
+        builder.add_from_file(imports.config.datadir + "/about-dialog.ui");
+        this._aboutDialog = builder.get_object("aboutdialog");
+        this._aboutDialog.version = Config.version;
+        this._aboutDialog.transient_for = this;
     },
 
     _about: function() {
