@@ -28,37 +28,41 @@ ClueTable = new GType(_ClueTable = {
     parent: Gtk.Table.type,
     name: "ClueTable",
 
+    _clues: null,
+
     class_init: function(klass, prototype) {
-        prototype._populateData = _ClueTable._populateData;
-        prototype.setData = _ClueTable.setData;
+        prototype._clues = _ClueTable._clues;
+
+        prototype.setClues = _ClueTable.setClues;
+        prototype._populateClues = _ClueTable._populateClues;
     },
 
     init: function() {
     },
 
-    setData: function(data) {
-        this.data = data;
+    setClues: function(clues) {
+        this._clues = clues;
 
         this.foreach(
             function(child) {
                 child.get_parent().remove(child);
             }
         );
-        this.resize(data.length, data[0].length);
+        this.resize(this._clues.length, this._clues[0].length);
 
-        this._populateData();
+        this._populateClues();
         this.show_all();
     },
 
-    _populateData: function() {
+    _populateClues: function() {
         var maxLength = 0;
-        for (var i = 0; i < this.data.length; ++i) {
-            if (maxLength < this.data[i].length)
-                maxLength = this.data[i].length;
+        for (var i = 0; i < this._clues.length; ++i) {
+            if (maxLength < this._clues[i].length)
+                maxLength = this._clues[i].length;
         }
 
-        for (i = 0; i < this.data.length; ++i) {
-            var array = this.data[i];
+        for (i = 0; i < this._clues.length; ++i) {
+            var array = this._clues[i];
 
             for (var j = 0; j < maxLength; ++j) {
                 var labelText = " ";

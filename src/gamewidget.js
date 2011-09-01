@@ -205,8 +205,8 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _updateClueTables: function() {
-        this._rowClueTable.setData(this._rowClues);
-        this._columnClueTable.setData(this._columnClues);
+        this._rowClueTable.setClues(this._rowClues);
+        this._columnClueTable.setClues(this._columnClues);
     },
 
     _updatePixelGrid: function() {
