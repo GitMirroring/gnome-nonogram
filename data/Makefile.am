@@ -28,5 +28,6 @@ SUBDIRS = \
 	$(NULL)
 
 dist_pkgdata_DATA = \
+	about-dialog.ui \
 	main-window.ui \
 	$(NULL)

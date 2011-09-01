@@ -39,6 +39,7 @@ dist_gnome_nonogram_DATA = \
 	gamewidget.js \
 	gnome-nonogram.in \
 	main.js \
+	mainwindow.js \
 	pixelgrid.js \
 	$(NULL)
 

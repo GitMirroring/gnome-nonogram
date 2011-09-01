@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk+" version="2.16"/>
+  <!-- interface-naming-policy project-wide -->
+  <object class="GtkAboutDialog" id="aboutdialog">
+    <property name="can_focus">False</property>
+    <property name="type_hint">normal</property>
+    <property name="program_name">GNOME Nonogram</property>
+    <property name="copyright" translatable="yes">Copyright © 2011 O S K Chaitanya
+Copyright © 2011 Sunil Mohan Adapa
+</property>
+    <property name="comments" translatable="yes">A free software picture logic puzzle game for GNOME</property>
+    <property name="license" translatable="yes">GNOME Nonogram is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+GNOME Nonogram is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with GNOME Nonogram. If not, see &lt;http://www.gnu.org/licenses/&gt;.
+</property>
+    <property name="authors">O S K Chaitanya &lt;oskchaitanya@gmail.com&gt;
+Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
+</property>
+    <property name="wrap_license">True</property>
+  </object>
+</interface>

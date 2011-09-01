@@ -23,6 +23,7 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
+const Lang = imports.lang;
 const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
@@ -32,15 +33,10 @@ const Config = imports.config;
 // Adding path to enable loading nonogram io seed module
 imports.searchPath.unshift(imports.config.libdir);
 
+const MainWindow = imports.mainwindow;
 const GameWidget = imports.gamewidget;
 const ClueTable = imports.cluetable;
 const PixelGrid = imports.pixelgrid;
-
-var signalHandlers = {
-    quit: Gtk.main_quit,
-    about: about,
-    newGame: newGame
-};
 
 var builder;
 var aboutDialog;
@@ -51,20 +47,19 @@ function main() {
 
     builder = new Gtk.Builder();
     builder.add_from_file(imports.config.datadir + "/main-window.ui");
-    builder.connect_signals(signalHandlers);
 
-    window = builder.get_object("main_window");
-    aboutDialog = builder.get_object("aboutdialog");
-    aboutDialog.version = Config.version;
+    window = builder.get_object("mainwindow");
+    var signalHandlers = {
+        quit: Gtk.main_quit,
+        about: Lang.bind(window, window.about),
+        newGame: newGame
+    };
+
+    builder.connect_signals(signalHandlers);
 
     window.show_all();
 
     Gtk.main();
-}
-
-function about() {
-    aboutDialog.run();
-    aboutDialog.hide();
 }
 
 function newGame() {
