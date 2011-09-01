@@ -86,7 +86,7 @@ MainWindow = new GType(_MainWindow = {
 
         var response = fileChooserDialog.run();
 
-        if(response == Gtk.ResponseType.ACCEPT) {
+        if (response == Gtk.ResponseType.ACCEPT) {
             var filename = fileChooserDialog.get_filename();
             this._gameWidget.puzzleFile = filename;
         }

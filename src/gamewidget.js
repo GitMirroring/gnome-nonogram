@@ -211,8 +211,8 @@ GameWidget = new GType(_GameWidget = {
 
     _updatePixelGrid: function() {
         this._pixelGrid.puzzlePixels = this._createBlankPuzzlePixels();
-        for(color in this._colorIndices) {
-            if(color != this._BACKGROUND_COLOR) {
+        for (color in this._colorIndices) {
+            if (color != this._BACKGROUND_COLOR) {
                 this._pixelGrid.drawingColor = color;
                 break;
             }
@@ -221,9 +221,9 @@ GameWidget = new GType(_GameWidget = {
 
     _createBlankPuzzlePixels: function() {
         var blankPuzzlePixels = [];
-        for(var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+        for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
             blankPuzzlePixels[y] = [];
-            for(var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
+            for (var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
                 blankPuzzlePixels[y][x] = this._NO_COLOR;
             }
         }
@@ -234,25 +234,25 @@ GameWidget = new GType(_GameWidget = {
     _onPuzzleChanged: function() {
         var isPuzzleSolved = this._isPuzzleSolved();
 
-        if(isPuzzleSolved)
+        if (isPuzzleSolved)
             this._onPuzzleSolved();
     },
 
     _onPuzzleFull: function() {
-        if(this._isPuzzleSolved() == false)
+        if (this._isPuzzleSolved() == false)
             this._onPuzzleIncorrectSolution();
     },
 
     _isPuzzleSolved: function() {
         var puzzlePixels = this._pixelGrid.puzzlePixels;
 
-        for(var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
-            for(var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
-                if(this._solutionPuzzlePixels[y][x] == this._BACKGROUND_COLOR
+        for (var y = 0; y < this._solutionPuzzlePixels.length; ++y) {
+            for (var x = 0; x < this._solutionPuzzlePixels[0].length; ++x) {
+                if (this._solutionPuzzlePixels[y][x] == this._BACKGROUND_COLOR
                     && puzzlePixels[y][x] == this._NO_COLOR)
                     continue;
 
-                if(this._solutionPuzzlePixels[y][x] != puzzlePixels[y][x])
+                if (this._solutionPuzzlePixels[y][x] != puzzlePixels[y][x])
                     return false;
             }
         }
@@ -267,7 +267,7 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _onPuzzleIncorrectSolution: function() {
-        if(this._incorrectDialogShown)
+        if (this._incorrectDialogShown)
             return;
 
         this._incorrectDialogShown = true;

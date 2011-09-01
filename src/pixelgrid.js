@@ -119,9 +119,9 @@ PixelGrid = new GType(_PixelGrid = {
     _countUnknownPixels: function() {
         this._unknownPixelsCount = 0;
 
-        for(var y = 0; y < this._numRows; ++y) {
-            for(var x = 0; x < this._numColumns; ++x) {
-                if(this._puzzlePixels[y][x] == this._NO_COLOR)
+        for (var y = 0; y < this._numRows; ++y) {
+            for (var x = 0; x < this._numColumns; ++x) {
+                if (this._puzzlePixels[y][x] == this._NO_COLOR)
                     ++this._unknownPixelsCount;
             }
         }
@@ -134,10 +134,10 @@ PixelGrid = new GType(_PixelGrid = {
         cairoContext.scale(size.width / this._numColumns,
                            size.height / this._numRows);
 
-        for(var i = 0; i < this._numRows; ++i) {
-            for(var j = 0; j < this._numColumns; ++j) {
+        for (var i = 0; i < this._numRows; ++i) {
+            for (var j = 0; j < this._numColumns; ++j) {
                 var color = this._puzzlePixels[i][j];
-                if(color == this._NO_COLOR)
+                if (color == this._NO_COLOR)
                     color = this._UNKNOWN_PIXEL_COLOR;
 
                 var r = ((color >> 24) & 0xff) / 255.0;
@@ -154,11 +154,11 @@ PixelGrid = new GType(_PixelGrid = {
 
         // TODO: change the scale to use integer boundaries for line
         // drawing
-        for(var i = 0; i < this._numRows + 1; ++i) {
+        for (i = 0; i < this._numRows + 1; ++i) {
             cairoContext.line_width = 1.0;
-            if(i % 5 == 0)
+            if (i % 5 == 0)
                 cairoContext.line_width = 3.0;
-            if(i == 0 || i == this._numRows)
+            if (i == 0 || i == this._numRows)
                 cairoContext.line_width = 6.0;
 
             cairoContext.move_to(0, i);
@@ -170,11 +170,11 @@ PixelGrid = new GType(_PixelGrid = {
             cairoContext.restore();
         }
 
-        for(i = 0; i < this._numColumns + 1; ++i) {
+        for (i = 0; i < this._numColumns + 1; ++i) {
             cairoContext.line_width = 1.0;
-            if(i % 5 == 0)
+            if (i % 5 == 0)
                 cairoContext.line_width = 2.0;
-            if(i == 0 || i == this._numColumns)
+            if (i == 0 || i == this._numColumns)
                 cairoContext.line_width = 4.0;
 
             cairoContext.move_to(i, 0);
@@ -197,17 +197,17 @@ PixelGrid = new GType(_PixelGrid = {
         row = Math.floor(event.y * this._numRows / widgetSize.height);
         column = Math.floor(event.x * this._numColumns / widgetSize.width);
 
-        if((row < 0) || (row > this._numRows) ||
+        if ((row < 0) || (row > this._numRows) ||
            (column < 0) || (column > this._numColumns)) {
             print("Unexpected row, column from click. Coding error.");
             return false;
         }
 
-        if(event.button == 1)
+        if (event.button == 1)
             this._setPixelColor(row, column, this._drawingColor);
-        else if(event.button == 3)
+        else if (event.button == 3)
             this._setPixelColor(row, column, this._BACKGROUND_COLOR);
-        else if(event.button == 2)
+        else if (event.button == 2)
             this._setPixelColor(row, column, this._NO_COLOR);
 
         return false;
@@ -215,18 +215,18 @@ PixelGrid = new GType(_PixelGrid = {
 
     _setPixelColor: function(row, column, color) {
         var prevColor = this._puzzlePixels[row][column];
-        if(prevColor == color)
+        if (prevColor == color)
             return;
 
         this._puzzlePixels[row][column] = color;
         this.queue_draw();
 
-        if(prevColor == this._NO_COLOR && color != this._NO_COLOR)
+        if (prevColor == this._NO_COLOR && color != this._NO_COLOR)
             --this._unknownPixelsCount;
-        else if(prevColor != this._NO_COLOR && color == this._NO_COLOR)
+        else if (prevColor != this._NO_COLOR && color == this._NO_COLOR)
             ++this._unknownPixelsCount;
 
-        if(this._unknownPixelsCount == 0)
+        if (this._unknownPixelsCount == 0)
             this.signal.puzzle_full.emit();
 
         this.signal.puzzle_changed.emit();

@@ -52,15 +52,15 @@ ClueTable = new GType(_ClueTable = {
 
     _populateData: function() {
         var maxLength = 0;
-        for(var i = 0; i < this.data.length; ++i) {
-            if(maxLength < this.data[i].length)
+        for (var i = 0; i < this.data.length; ++i) {
+            if (maxLength < this.data[i].length)
                 maxLength = this.data[i].length;
         }
 
-        for(i = 0; i < this.data.length; ++i) {
+        for (i = 0; i < this.data.length; ++i) {
             var array = this.data[i];
 
-            for(var j = 0; j < maxLength; ++j) {
+            for (var j = 0; j < maxLength; ++j) {
                 var labelText = " ";
                 var index = j - maxLength + array.length;
                 if (index >= 0) {
@@ -88,7 +88,7 @@ ClueTable = new GType(_ClueTable = {
                 var row = j;
                 var col = i;
 
-                if(this.orientation == "vertical") {
+                if (this.orientation == "vertical") {
                     row = i;
                     col = j;
                 }
