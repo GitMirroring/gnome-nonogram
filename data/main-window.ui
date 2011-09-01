@@ -38,15 +38,12 @@
     </child>
   </object>
   <object class="GtkImage" id="continue_image">
-    <property name="visible">True</property>
     <property name="stock">gtk-jump-to</property>
   </object>
   <object class="GtkImage" id="help_contents_image">
-    <property name="visible">True</property>
     <property name="stock">gtk-help</property>
   </object>
   <object class="GtkImage" id="how_to_play_image">
-    <property name="visible">True</property>
     <property name="stock">gtk-info</property>
   </object>
   <object class="MainWindow" id="mainwindow">
@@ -56,23 +53,18 @@
     <signal name="hide" handler="quit" swapped="no"/>
     <child>
       <object class="GtkVBox" id="main_vbox">
-        <property name="visible">True</property>
         <child>
           <object class="GtkMenuBar" id="menubar">
-            <property name="visible">True</property>
             <child>
               <object class="GtkMenuItem" id="game_menuitem">
-                <property name="visible">True</property>
                 <property name="use_action_appearance">False</property>
                 <property name="label" translatable="yes">_Game</property>
                 <property name="use_underline">True</property>
                 <child type="submenu">
                   <object class="GtkMenu" id="game_menu">
-                    <property name="visible">True</property>
                     <child>
                       <object class="GtkImageMenuItem" id="tutorial_menuitem">
                         <property name="label" translatable="yes">_Tutorial</property>
-                        <property name="visible">True</property>
                         <property name="use_action_appearance">False</property>
                         <property name="use_underline">True</property>
                         <property name="image">tutorial_image</property>
@@ -81,20 +73,17 @@
                     </child>
                     <child>
                       <object class="GtkImageMenuItem" id="new_menuitem">
-                        <property name="visible">True</property>
                         <property name="related_action">new_game_action</property>
                         <property name="use_underline">True</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkSeparatorMenuItem" id="continue_seperator_menuitem">
-                        <property name="visible">True</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkImageMenuItem" id="continue_menuitem">
                         <property name="label" translatable="yes">_Continue</property>
-                        <property name="visible">True</property>
                         <property name="use_action_appearance">False</property>
                         <property name="use_underline">True</property>
                         <property name="image">continue_image</property>
@@ -103,13 +92,11 @@
                     </child>
                     <child>
                       <object class="GtkSeparatorMenuItem" id="quit_separator_menuitem">
-                        <property name="visible">True</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkImageMenuItem" id="quit_menuitem">
                         <property name="label">gtk-quit</property>
-                        <property name="visible">True</property>
                         <property name="use_action_appearance">False</property>
                         <property name="use_underline">True</property>
                         <property name="use_stock">True</property>
@@ -122,17 +109,14 @@
             </child>
             <child>
               <object class="GtkMenuItem" id="settings_menuitem">
-                <property name="visible">True</property>
                 <property name="use_action_appearance">False</property>
                 <property name="label" translatable="yes">_Settings</property>
                 <property name="use_underline">True</property>
                 <child type="submenu">
                   <object class="GtkMenu" id="settings_menu">
-                    <property name="visible">True</property>
                     <child>
                       <object class="GtkImageMenuItem" id="preferences_menuitem">
                         <property name="label">gtk-preferences</property>
-                        <property name="visible">True</property>
                         <property name="use_action_appearance">False</property>
                         <property name="use_underline">True</property>
                         <property name="use_stock">True</property>
@@ -144,17 +128,14 @@
             </child>
             <child>
               <object class="GtkMenuItem" id="help_menuitem">
-                <property name="visible">True</property>
                 <property name="use_action_appearance">False</property>
                 <property name="label" translatable="yes">_Help</property>
                 <property name="use_underline">True</property>
                 <child type="submenu">
                   <object class="GtkMenu" id="help_menu">
-                    <property name="visible">True</property>
                     <child>
                       <object class="GtkImageMenuItem" id="how_to_play_menuitem">
                         <property name="label" translatable="yes">_How to play</property>
-                        <property name="visible">True</property>
                         <property name="use_action_appearance">False</property>
                         <property name="use_underline">True</property>
                         <property name="image">how_to_play_image</property>
@@ -164,7 +145,6 @@
                     <child>
                       <object class="GtkImageMenuItem" id="help_contents_menuitem">
                         <property name="label" translatable="yes">_Contents</property>
-                        <property name="visible">True</property>
                         <property name="use_action_appearance">False</property>
                         <property name="use_underline">True</property>
                         <property name="image">help_contents_image</property>
@@ -173,13 +153,11 @@
                     </child>
                     <child>
                       <object class="GtkSeparatorMenuItem" id="about_separator_menuitem">
-                        <property name="visible">True</property>
                       </object>
                     </child>
                     <child>
                       <object class="GtkImageMenuItem" id="about_menuitem">
                         <property name="label">gtk-about</property>
-                        <property name="visible">True</property>
                         <property name="use_action_appearance">False</property>
                         <property name="use_underline">True</property>
                         <property name="use_stock">True</property>
@@ -199,13 +177,10 @@
         </child>
         <child>
           <object class="GtkVBox" id="game_vbox">
-            <property name="visible">True</property>
             <child>
               <object class="GtkToolbar" id="game_toolbar">
-                <property name="visible">True</property>
                 <child>
                   <object class="GtkToolButton" id="new_game_toolbutton">
-                    <property name="visible">True</property>
                     <property name="related_action">new_game_action</property>
                   </object>
                   <packing>
@@ -215,7 +190,6 @@
                 </child>
                 <child>
                   <object class="GtkToolButton" id="dashboard_toolbutton">
-                    <property name="visible">True</property>
                     <property name="use_action_appearance">False</property>
                     <property name="is_important">True</property>
                     <property name="label" translatable="yes">Dashboard</property>
@@ -229,7 +203,6 @@
                 </child>
                 <child>
                   <object class="GtkToolButton" id="restart_game_toolbutton">
-                    <property name="visible">True</property>
                     <property name="use_action_appearance">False</property>
                     <property name="is_important">True</property>
                     <property name="label" translatable="yes">Restart Game</property>
@@ -250,12 +223,10 @@
             </child>
             <child>
               <object class="GameWidget" id="gamewidget">
-                <property name="visible">True</property>
                 <property name="n_rows">2</property>
                 <property name="n_columns">2</property>
                 <child>
                   <object class="PixelGrid" id="pixelgrid">
-                    <property name="visible">True</property>
                   </object>
                   <packing>
                     <property name="left_attach">1</property>
@@ -266,7 +237,6 @@
                 </child>
                 <child>
                   <object class="GtkLabel" id="top_left_empty_label">
-                    <property name="visible">True</property>
                   </object>
                   <packing>
                     <property name="x_options">GTK_FILL</property>
@@ -275,7 +245,6 @@
                 </child>
                 <child>
                   <object class="ColumnClueTable" id="columncluetable">
-                    <property name="visible">True</property>
                     <property name="n_rows">2</property>
                     <property name="n_columns">2</property>
                     <child>
@@ -299,7 +268,6 @@
                 </child>
                 <child>
                   <object class="RowClueTable" id="rowcluetable">
-                    <property name="visible">True</property>
                     <property name="n_rows">2</property>
                     <property name="n_columns">2</property>
                     <property name="column_spacing">10</property>
@@ -331,12 +299,10 @@
             </child>
             <child>
               <object class="GtkHBox" id="palette_hbox">
-                <property name="visible">True</property>
                 <property name="spacing">8</property>
                 <child>
                   <object class="GtkButton" id="grey_brush">
                     <property name="label" translatable="yes">Grey</property>
-                    <property name="visible">True</property>
                     <property name="receives_default">True</property>
                     <property name="use_action_appearance">False</property>
                   </object>
@@ -349,7 +315,6 @@
                 <child>
                   <object class="GtkButton" id="white_brush">
                     <property name="label" translatable="yes">White</property>
-                    <property name="visible">True</property>
                     <property name="receives_default">True</property>
                     <property name="use_action_appearance">False</property>
                   </object>
@@ -362,7 +327,6 @@
                 <child>
                   <object class="GtkButton" id="black_brush">
                     <property name="label" translatable="yes">Black</property>
-                    <property name="visible">True</property>
                     <property name="receives_default">True</property>
                     <property name="use_action_appearance">False</property>
                   </object>
@@ -391,7 +355,6 @@
     </child>
   </object>
   <object class="GtkImage" id="tutorial_image">
-    <property name="visible">True</property>
     <property name="stock">gtk-info</property>
   </object>
 </interface>
