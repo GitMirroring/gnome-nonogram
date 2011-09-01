@@ -21,6 +21,7 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
+const Lang = imports.lang;
 const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
 
@@ -31,10 +32,16 @@ MainWindow = new GType(_MainWindow = {
     name: "MainWindow",
 
     _aboutDialog: null,
+    _gameWidget: null,
 
     class_init: function(klass, prototype) {
         prototype._aboutDialog = _MainWindow._aboutDialog;
-        prototype.about = _MainWindow.about;
+        prototype._gameWidget = _MainWindow._gameWidget;
+
+        prototype.connect = _MainWindow.connect;
+        prototype._acquireChildren = _MainWindow._acquireChildren;
+        prototype._about = _MainWindow._about;
+        prototype._newGame = _MainWindow._newGame;
     },
 
     init: function() {
@@ -45,8 +52,42 @@ MainWindow = new GType(_MainWindow = {
         this._aboutDialog.transient_for = this;
     },
 
-    about: function() {
+    connect: function(mainBuilder) {
+        var signalHandlers = {
+            quit: Gtk.main_quit,
+            about: Lang.bind(this, this._about),
+            newGame: Lang.bind(this, this._newGame)
+        };
+
+        mainBuilder.connect_signals(signalHandlers);
+
+        this._acquireChildren(mainBuilder);
+    },
+
+    _acquireChildren: function(mainBuilder) {
+        this._gameWidget = mainBuilder.get_object("gamewidget");
+    },
+
+    _about: function() {
         this._aboutDialog.run();
         this._aboutDialog.hide();
+    },
+
+    _newGame: function() {
+        var fileChooserDialog = new Gtk.FileChooserDialog();
+        fileChooserDialog.set_title("Open image file for puzzle");
+        fileChooserDialog.add_button("Cancel", Gtk.ResponseType.CANCEL);
+        fileChooserDialog.add_button("Open", Gtk.ResponseType.ACCEPT);
+        fileChooserDialog.set_action(Gtk.FileChooserAction.OPEN);
+        fileChooserDialog.set_transient_for(this);
+
+        var response = fileChooserDialog.run();
+
+        if(response == Gtk.ResponseType.ACCEPT) {
+            var filename = fileChooserDialog.get_filename();
+            this._gameWidget.puzzleFile = filename;
+        }
+
+        fileChooserDialog.destroy();
     }
 });

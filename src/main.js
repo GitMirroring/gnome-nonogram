@@ -23,10 +23,8 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
-const Lang = imports.lang;
-const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gtk = imports.gi.Gtk;
-const GtkBuilder = imports.gtkbuilder;
+const GtkBuilder = imports.gtkbuilder; // Seed fixes for GtkBuilder
 
 const Config = imports.config;
 
@@ -39,7 +37,6 @@ const ClueTable = imports.cluetable;
 const PixelGrid = imports.pixelgrid;
 
 var builder;
-var aboutDialog;
 var window;
 
 function main() {
@@ -49,37 +46,10 @@ function main() {
     builder.add_from_file(imports.config.datadir + "/main-window.ui");
 
     window = builder.get_object("mainwindow");
-    var signalHandlers = {
-        quit: Gtk.main_quit,
-        about: Lang.bind(window, window.about),
-        newGame: newGame
-    };
-
-    builder.connect_signals(signalHandlers);
-
+    window.connect(builder);
     window.show_all();
 
     Gtk.main();
-}
-
-function newGame() {
-    var fileChooserDialog = new Gtk.FileChooserDialog();
-    fileChooserDialog.set_title("Open image file for puzzle");
-    fileChooserDialog.add_button("Cancel", Gtk.ResponseType.CANCEL);
-    fileChooserDialog.add_button("Open", Gtk.ResponseType.ACCEPT);
-    fileChooserDialog.set_action(Gtk.FileChooserAction.OPEN);
-    fileChooserDialog.set_transient_for(window);
-
-    var response = fileChooserDialog.run();
-
-    if(response == Gtk.ResponseType.ACCEPT) {
-        var filename = fileChooserDialog.get_filename();
-
-        var gameWidget = builder.get_object("gamewidget");
-        gameWidget.puzzleFile = filename;
-    }
-
-    fileChooserDialog.destroy();
 }
 
 main();
