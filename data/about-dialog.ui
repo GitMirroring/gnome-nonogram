@@ -23,7 +23,6 @@
 -->
 <interface>
   <requires lib="gtk+" version="2.16"/>
-  <!-- interface-naming-policy project-wide -->
   <object class="GtkAboutDialog" id="aboutdialog">
     <property name="program_name">GNOME Nonogram</property>
     <property name="copyright" translatable="yes">Copyright © 2011 O S K Chaitanya

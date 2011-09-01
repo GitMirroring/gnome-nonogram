@@ -23,7 +23,6 @@
 -->
 <interface>
   <requires lib="gtk+" version="2.16"/>
-  <!-- interface-naming-policy project-wide -->
   <object class="GtkActionGroup" id="actiongroup">
     <child>
       <object class="GtkAction" id="new_game_action">

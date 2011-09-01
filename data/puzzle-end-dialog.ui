@@ -23,7 +23,6 @@
 -->
 <interface>
   <requires lib="gtk+" version="2.16"/>
-  <!-- interface-naming-policy project-wide -->
   <object class="GtkMessageDialog" id="correct_solution_dialog">
     <property name="title" translatable="yes">Great Job!</property>
     <property name="destroy_with_parent">True</property>
