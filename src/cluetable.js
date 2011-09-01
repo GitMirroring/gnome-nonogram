@@ -29,9 +29,13 @@ ClueTable = new GType(_ClueTable = {
     name: "ClueTable",
 
     _clues: null,
+    _numClueLines: null,
+    _maxClueLineLength: null,
 
     class_init: function(klass, prototype) {
         prototype._clues = _ClueTable._clues;
+        prototype._numClueLines = _ClueTable._numClueLines;
+        prototype._maxClueLineLength = _ClueTable._maxClueLineLength;
 
         prototype.setClues = _ClueTable.setClues;
         prototype._populateClues = _ClueTable._populateClues;
@@ -48,25 +52,32 @@ ClueTable = new GType(_ClueTable = {
                 child.get_parent().remove(child);
             }
         );
-        this.resize(this._clues.length, this._clues[0].length);
+
+        this._numClueLines = this._clues.length;
+        this._maxClueLineLength = 0;
+        for (var i = 0; i < this._numClueLines; ++i) {
+            if (this._maxClueLineLength < this._clues[i].length)
+                this._maxClueLineLength = this._clues[i].length;
+        }
+
+        if (this.orientation == "vertical") {
+            this.resize(this._maxClueLineLength, this._numClueLines);
+        }
+        else {
+            this.resize(this._numClueLines, this._maxClueLineLength);
+        }
 
         this._populateClues();
         this.show_all();
     },
 
     _populateClues: function() {
-        var maxLength = 0;
-        for (var i = 0; i < this._clues.length; ++i) {
-            if (maxLength < this._clues[i].length)
-                maxLength = this._clues[i].length;
-        }
-
-        for (i = 0; i < this._clues.length; ++i) {
+        for (var i = 0; i < this._numClueLines; ++i) {
             var array = this._clues[i];
 
-            for (var j = 0; j < maxLength; ++j) {
+            for (var j = 0; j < this._maxClueLineLength; ++j) {
                 var labelText = " ";
-                var index = j - maxLength + array.length;
+                var index = j - this._maxClueLineLength + array.length;
                 if (index >= 0) {
                     labelText = array[index].count.toString();
 
