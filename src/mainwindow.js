@@ -58,6 +58,8 @@ MainWindow = new GType(_MainWindow = {
         builder.connect_signals(signalHandlers);
 
         this._acquireChildren(builder);
+
+        this._gameWidget.connectSignalsAndChildren(builder);
     },
 
     _acquireChildren: function(builder) {

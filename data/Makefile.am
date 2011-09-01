@@ -30,4 +30,5 @@ SUBDIRS = \
 dist_pkgdata_DATA = \
 	about-dialog.ui \
 	main-window.ui \
+	puzzle-end-dialog.ui \
 	$(NULL)

@@ -25,7 +25,6 @@ const Lang = imports.lang;
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
-const Main = imports.main; // FIXME:
 const NonogramIO = imports.nonogramio;
 
 GameWidget = new GType(_GameWidget = {
@@ -49,6 +48,8 @@ GameWidget = new GType(_GameWidget = {
     _rowClueTable: null,
     _columnClueTable: null,
     _pixelGrid: null,
+    _correctSolutionDialog: null,
+    _incorrectSolutionDialog: null,
 
     class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
@@ -58,13 +59,18 @@ GameWidget = new GType(_GameWidget = {
         prototype._rowClueTable = _GameWidget._rowClueTable;
         prototype._columnClueTable = _GameWidget._columnClueTable;
         prototype._pixelGrid = _GameWidget._pixelGrid;
+        prototype._correctSolutionDialog = _GameWidget._correctSolutionDialog;
+        prototype._incorrectSolutionDialog =
+            _GameWidget._incorrectSolutionDialog;
 
         prototype.__defineGetter__("_puzzleFile", _GameWidget._getPuzzleFile);
         prototype.__defineSetter__("_puzzleFile", _GameWidget._setPuzzleFile);
         prototype.__defineGetter__("puzzleFile", _GameWidget._getPuzzleFile);
         prototype.__defineSetter__("puzzleFile", _GameWidget._setPuzzleFile);
 
-        prototype._onRealize = _GameWidget._onRealize;
+        prototype.connectSignalsAndChildren =
+            _GameWidget.connectSignalsAndChildren;
+        prototype._acquireChildren = _GameWidget._acquireChildren;
         prototype._listColorIndices = _GameWidget._listColorIndices;
         prototype._generateClues = _GameWidget._generateClues;
         prototype._generateRowClues = _GameWidget._generateRowClues;
@@ -82,19 +88,30 @@ GameWidget = new GType(_GameWidget = {
     },
 
     init: function() {
-        this.signal.realize.connect(Lang.bind(this, this._onRealize));
     },
 
-    _onRealize: function() {
-        this._rowClueTable = Main.builder.get_object("rowcluetable");
-        this._columnClueTable = Main.builder.get_object("columncluetable");
-        this._pixelGrid = Main.builder.get_object("pixelgrid");
+    connectSignalsAndChildren: function(builder) {
+        this._acquireChildren(builder);
 
         this._pixelGrid.signal.puzzle_changed.connect(
             Lang.bind(this, this._onPuzzleChanged));
         this._pixelGrid.signal.puzzle_full.connect(
             Lang.bind(this, this._onPuzzleFull));
     },
+
+    _acquireChildren: function(builder) {
+        this._rowClueTable = builder.get_object("rowcluetable");
+        this._columnClueTable = builder.get_object("columncluetable");
+        this._pixelGrid = builder.get_object("pixelgrid");
+
+        builder.add_from_file(imports.config.datadir + "/puzzle-end-dialog.ui");
+        this._correctSolutionDialog =
+            builder.get_object("correct_solution_dialog");
+        this._correctSolutionDialog.transient_for = this.get_parent_window();
+        this._incorrectSolutionDialog =
+            builder.get_object("incorrect_solution_dialog");
+        this._incorrectSolutionDialog.transient_for = this.get_parent_window();
+},
 
     _getPuzzleFile: function() {
         return this.__puzzleFile;
@@ -244,9 +261,8 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _onPuzzleSolved: function() {
-        dialog = Main.builder.get_object("correct_solution_dialog");
-        dialog.run();
-        dialog.hide();
+        this._correctSolutionDialog.run();
+        this._correctSolutionDialog.hide();
         // TODO: disable puzzle interface
     },
 
@@ -256,8 +272,7 @@ GameWidget = new GType(_GameWidget = {
 
         this._incorrectDialogShown = true;
 
-        dialog = Main.builder.get_object("incorrect_solution_dialog");
-        dialog.run();
-        dialog.hide();
+        this._incorrectSolutionDialog.run();
+        this._incorrectSolutionDialog.hide();
     }
 });
