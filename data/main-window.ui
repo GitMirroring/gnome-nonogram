@@ -172,10 +172,6 @@
                   <object class="GtkToolButton" id="new_game_toolbutton">
                     <property name="related_action">new_game_action</property>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkToolButton" id="dashboard_toolbutton">
@@ -183,10 +179,6 @@
                     <property name="label" translatable="yes">Dashboard</property>
                     <property name="stock_id">gtk-go-back</property>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
                 </child>
                 <child>
                   <object class="GtkToolButton" id="restart_game_toolbutton">
@@ -194,10 +186,6 @@
                     <property name="label" translatable="yes">Restart Game</property>
                     <property name="stock_id">gtk-refresh</property>
                   </object>
-                  <packing>
-                    <property name="expand">False</property>
-                    <property name="homogeneous">True</property>
-                  </packing>
                 </child>
               </object>
               <packing>
