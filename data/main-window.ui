@@ -35,6 +35,17 @@
       </object>
       <accelerator key="n" modifiers="GDK_CONTROL_MASK"/>
     </child>
+    <child>
+      <object class="GtkAction" id="restart_game_action">
+        <property name="label" translatable="yes">_Restart</property>
+        <property name="short_label" translatable="yes">Restart</property>
+        <property name="tooltip" translatable="yes">Restart current game</property>
+        <property name="stock_id">gtk-refresh</property>
+        <property name="is_important">True</property>
+        <signal name="activate" handler="restartGame" swapped="no"/>
+      </object>
+      <accelerator key="r" modifiers="GDK_CONTROL_MASK"/>
+    </child>
   </object>
   <object class="GtkImage" id="continue_image">
     <property name="stock">gtk-jump-to</property>
@@ -73,7 +84,6 @@
                     <child>
                       <object class="GtkImageMenuItem" id="new_menuitem">
                         <property name="related_action">new_game_action</property>
-                        <property name="use_underline">True</property>
                       </object>
                     </child>
                     <child>
@@ -85,6 +95,11 @@
                         <property name="label" translatable="yes">_Continue</property>
                         <property name="use_underline">True</property>
                         <property name="image">continue_image</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkImageMenuItem" id="restart_game_menuitem">
+                        <property name="related_action">restart_game_action</property>
                       </object>
                     </child>
                     <child>
@@ -181,9 +196,7 @@
                 </child>
                 <child>
                   <object class="GtkToolButton" id="restart_game_toolbutton">
-                    <property name="is_important">True</property>
-                    <property name="label" translatable="yes">Restart Game</property>
-                    <property name="stock_id">gtk-refresh</property>
+                    <property name="related_action">restart_game_action</property>
                   </object>
                 </child>
               </object>
