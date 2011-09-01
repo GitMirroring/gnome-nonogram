@@ -34,7 +34,9 @@ bin_SCRIPTS = \
 gnome_nonogramdir = $(pkgdatadir)
 
 dist_gnome_nonogram_DATA = \
+	config.js.in \
 	gamewidget.js \
+	gnome-nonogram.in \
 	labeltable.js \
 	main.js \
 	pixelgrid.js \
@@ -42,11 +44,12 @@ dist_gnome_nonogram_DATA = \
 
 gnome_nonogram_DATA = \
 	config.js \
+	gnome-nonogram \
 	$(NULL)
 
 GENERATED_FILES = \
-	gnome-nonogram \
 	config.js \
+	gnome-nonogram \
 	$(NULL)
 
 $(GENERATED_FILES):: % : %.in
