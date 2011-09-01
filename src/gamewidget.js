@@ -107,10 +107,10 @@ GameWidget = new GType(_GameWidget = {
         builder.add_from_file(imports.config.datadir + "/puzzle-end-dialog.ui");
         this._correctSolutionDialog =
             builder.get_object("correct_solution_dialog");
-        this._correctSolutionDialog.transient_for = this.get_parent_window();
+        this._correctSolutionDialog.transient_for = this.get_toplevel();
         this._incorrectSolutionDialog =
             builder.get_object("incorrect_solution_dialog");
-        this._incorrectSolutionDialog.transient_for = this.get_parent_window();
+        this._incorrectSolutionDialog.transient_for = this.get_toplevel();
 },
 
     _getPuzzleFile: function() {
