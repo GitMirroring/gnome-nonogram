@@ -170,21 +170,24 @@ GameWidget = new GType(_GameWidget = {
             var singleRowClues = [];
             var currentColor = this._BACKGROUND_COLOR;
             var currentCount = 0;
+
             for (var x = 0; x < this._numColumns; ++x) {
-                if (this._solutionPuzzlePixels[y][x] == currentColor)
+                if (this._solutionPuzzlePixels[y][x] == currentColor) {
                     currentCount++;
+                }
                 else {
                     if (currentColor != this._BACKGROUND_COLOR)
                         singleRowClues.push({color: currentColor,
-                                            count: currentCount});
+                                             count: currentCount});
 
                     currentColor = this._solutionPuzzlePixels[y][x];
                     currentCount = 1;
                 }
             }
+
             if (currentColor != this._BACKGROUND_COLOR)
                 singleRowClues.push({color: currentColor,
-                                    count: currentCount});
+                                     count: currentCount});
 
             this._rowClues.push(singleRowClues);
         }
@@ -196,21 +199,24 @@ GameWidget = new GType(_GameWidget = {
             var singleColumnClues = [];
             var currentColor = this._BACKGROUND_COLOR;
             var currentCount = 0;
+
             for (var y = 0; y < this._numRows; ++y) {
-                if (this._solutionPuzzlePixels[y][x] == currentColor)
+                if (this._solutionPuzzlePixels[y][x] == currentColor) {
                     currentCount++;
+                }
                 else {
                     if (currentColor != this._BACKGROUND_COLOR)
                         singleColumnClues.push({color: currentColor,
-                                               count: currentCount});
+                                                count: currentCount});
 
                     currentColor = this._solutionPuzzlePixels[y][x];
                     currentCount = 1;
                 }
             }
+
             if (currentColor != this._BACKGROUND_COLOR)
                 singleColumnClues.push({color: currentColor,
-                                       count: currentCount});
+                                        count: currentCount});
 
             this._columnClues.push(singleColumnClues);
         }
