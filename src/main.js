@@ -33,7 +33,7 @@ const Config = imports.config;
 imports.searchPath.unshift(imports.config.libdir);
 
 const GameWidget = imports.gamewidget;
-const LabelTable = imports.labeltable;
+const ClueTable = imports.cluetable;
 const PixelGrid = imports.pixelgrid;
 
 var signalHandlers = {

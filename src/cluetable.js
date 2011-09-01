@@ -24,13 +24,13 @@
 const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
 
-LabelTable = new GType(_LabelTable = {
+ClueTable = new GType(_ClueTable = {
     parent: Gtk.Table.type,
-    name: "LabelTable",
+    name: "ClueTable",
 
     class_init: function(klass, prototype) {
-        prototype._populateData = _LabelTable._populateData;
-        prototype.setData = _LabelTable.setData;
+        prototype._populateData = _ClueTable._populateData;
+        prototype.setData = _ClueTable.setData;
     },
 
     init: function() {
@@ -106,9 +106,9 @@ LabelTable = new GType(_LabelTable = {
 });
 
 
-RowLabelTable = new GType({
-    parent: LabelTable.type,
-    name: "RowLabelTable",
+RowClueTable = new GType({
+    parent: ClueTable.type,
+    name: "RowClueTable",
     class_init: function(klass, prototype) {
         prototype.orientation = "horizontal";
         prototype.labelTextXAlign = 1.0;
@@ -116,9 +116,9 @@ RowLabelTable = new GType({
 });
 
 
-ColumnLabelTable = new GType({
-    parent: LabelTable.type,
-    name: "ColumnLabelTable",
+ColumnClueTable = new GType({
+    parent: ClueTable.type,
+    name: "ColumnClueTable",
     class_init: function(klass, prototype) {
         prototype.orientation = "vertical";
         prototype.labelTextXAlign = 0.5;

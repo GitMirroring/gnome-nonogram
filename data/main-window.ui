@@ -346,7 +346,7 @@ To not get in your way, this message will not be repeated.</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="ColumnLabelTable" id="column_clues_table">
+                  <object class="ColumnClueTable" id="columncluetable">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
                     <property name="n_rows">2</property>
@@ -371,7 +371,7 @@ To not get in your way, this message will not be repeated.</property>
                   </packing>
                 </child>
                 <child>
-                  <object class="RowLabelTable" id="row_clues_table">
+                  <object class="RowClueTable" id="rowcluetable">
                     <property name="visible">True</property>
                     <property name="can_focus">False</property>
                     <property name="n_rows">2</property>

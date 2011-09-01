@@ -46,8 +46,8 @@ GameWidget = new GType(_GameWidget = {
     _NO_COLOR: -1,
 
     _incorrectDialogShown: false,
-    _rowCluesTable: null,
-    _columnCluesTable: null,
+    _rowClueTable: null,
+    _columnClueTable: null,
     _pixelGrid: null,
 
     class_init: function(klass, prototype) {
@@ -55,8 +55,8 @@ GameWidget = new GType(_GameWidget = {
         prototype._NO_COLOR = _GameWidget._NO_COLOR;
 
         prototype._incorrectDialogShown = _GameWidget._incorrectDialogShown;
-        prototype._rowCluesTable = _GameWidget._rowCluesTable;
-        prototype._columnCluesTable = _GameWidget._columnCluesTable;
+        prototype._rowClueTable = _GameWidget._rowClueTable;
+        prototype._columnClueTable = _GameWidget._columnClueTable;
         prototype._pixelGrid = _GameWidget._pixelGrid;
 
         prototype.__defineGetter__("_puzzleFile", _GameWidget._getPuzzleFile);
@@ -86,8 +86,8 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _onRealize: function() {
-        this._rowCluesTable = Main.builder.get_object("row_clues_table");
-        this._columnCluesTable = Main.builder.get_object("column_clues_table");
+        this._rowClueTable = Main.builder.get_object("rowcluetable");
+        this._columnClueTable = Main.builder.get_object("columncluetable");
         this._pixelGrid = Main.builder.get_object("pixelgrid");
 
         this._pixelGrid.signal.puzzle_changed.connect(
@@ -188,8 +188,8 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _updateClueTables: function() {
-        this._rowCluesTable.setData(this._rowClues);
-        this._columnCluesTable.setData(this._columnClues);
+        this._rowClueTable.setData(this._rowClues);
+        this._columnClueTable.setData(this._columnClues);
     },
 
     _updatePixelGrid: function() {
