@@ -65,10 +65,17 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _acquireChildren: function(builder) {
+        var viewNotebook = builder.get_object("view_notebook");
+
+        builder.add_from_file(Config.datadir + "/dashboard-view.ui");
+        var dashboardViewVBox = builder.get_object("dashboard_view_vbox");
+        viewNotebook.append_page(dashboardViewVBox);
+
         builder.add_from_file(Config.datadir + "/game-view.ui");
         var gameViewVBox = builder.get_object("game_view_vbox");
-        var viewNotebook = builder.get_object("view_notebook");
         viewNotebook.append_page(gameViewVBox);
+
+        viewNotebook.set_current_page(0);
 
         this._gameWidget = builder.get_object("gamewidget");
 
