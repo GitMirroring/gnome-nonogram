@@ -65,6 +65,11 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _acquireChildren: function(builder) {
+        builder.add_from_file(imports.config.datadir + "/game-view.ui");
+        var gameViewVBox = builder.get_object("game_view_vbox");
+        var viewNotebook = builder.get_object("view_notebook");
+        viewNotebook.append_page(gameViewVBox);
+
         this._gameWidget = builder.get_object("gamewidget");
 
         builder.add_from_file(imports.config.datadir + "/about-dialog.ui");
