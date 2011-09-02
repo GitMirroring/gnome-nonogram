@@ -23,6 +23,54 @@
 -->
 <interface>
   <requires lib="gtk+" version="2.16"/>
-  <object class="GtkVBox" id="dashboard_view_vbox">
+  <object class="GtkListStore" id="puzzle_sets_liststore">
+    <columns>
+      <column type="gchararray"/>
+    </columns>
+    <data>
+      <row>
+        <col id="0" translatable="yes">Fufo</col>
+      </row>
+      <row>
+        <col id="0" translatable="yes">Mama</col>
+      </row>
+    </data>
+  </object>
+  <object class="GtkListStore" id="puzzles_liststore">
+    <columns>
+      <column type="gchararray"/>
+    </columns>
+    <data>
+      <row>
+        <col id="0" translatable="yes">Mama</col>
+      </row>
+      <row>
+        <col id="0" translatable="yes">Rocks</col>
+      </row>
+    </data>
+  </object>
+  <object class="GtkHPaned" id="dashboard_view_hpaned">
+    <child>
+      <object class="GtkTreeView" id="puzzle_sets_treeview">
+        <property name="model">puzzle_sets_liststore</property>
+        <child>
+          <object class="GtkTreeViewColumn" id="puzzle_sets_name_treeviewcolumn">
+            <property name="title" translatable="yes">Puzzle Set</property>
+            <child>
+              <object class="GtkCellRendererText" id="puzzle_sets_name_cellrenderer"/>
+              <attributes>
+                <attribute name="text">0</attribute>
+              </attributes>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="GtkIconView" id="puzzles_iconview">
+        <property name="model">puzzles_liststore</property>
+        <property name="text_column">0</property>
+      </object>
+    </child>
   </object>
 </interface>

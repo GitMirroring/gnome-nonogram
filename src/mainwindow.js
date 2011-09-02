@@ -84,8 +84,8 @@ MainWindow = new GType(_MainWindow = {
         this._viewNotebook = builder.get_object("view_notebook");
 
         builder.add_from_file(Config.datadir + "/dashboard-view.ui");
-        var dashboardViewVBox = builder.get_object("dashboard_view_vbox");
-        this._viewNotebook.append_page(dashboardViewVBox);
+        var dashboardViewHPaned = builder.get_object("dashboard_view_hpaned");
+        this._viewNotebook.append_page(dashboardViewHPaned);
 
         builder.add_from_file(Config.datadir + "/game-view.ui");
         var gameViewVBox = builder.get_object("game_view_vbox");
