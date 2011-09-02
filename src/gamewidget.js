@@ -25,6 +25,7 @@ const Lang = imports.lang;
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
+const Config = imports.config;
 const NonogramIO = imports.nonogramio;
 
 GameWidget = new GType(_GameWidget = {
@@ -116,7 +117,7 @@ GameWidget = new GType(_GameWidget = {
         this._columnClueTable = builder.get_object("columncluetable");
         this._pixelGrid = builder.get_object("pixelgrid");
 
-        builder.add_from_file(imports.config.datadir + "/puzzle-end-dialog.ui");
+        builder.add_from_file(Config.datadir + "/puzzle-end-dialog.ui");
         this._correctSolutionDialog =
             builder.get_object("correct_solution_dialog");
         this._correctSolutionDialog.transient_for = this.get_toplevel();
