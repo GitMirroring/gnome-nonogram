@@ -113,7 +113,9 @@ PixelGrid = new GType(_PixelGrid = {
                 this.__puzzlePixels[y][x] = this._NO_COLOR;
             }
         }
+
         this.queue_draw();
+        this._unknownPixelsCount = this._numRows * this._numColumns;
     },
 
     _getPuzzlePixels: function() {
