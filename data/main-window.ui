@@ -23,41 +23,6 @@
 -->
 <interface>
   <requires lib="gtk+" version="2.16"/>
-  <object class="GtkActionGroup" id="actiongroup">
-    <child>
-      <object class="GtkAction" id="new_game_action">
-        <property name="label" translatable="yes">_New Game</property>
-        <property name="short_label" translatable="yes">New Game</property>
-        <property name="tooltip" translatable="yes">Start a new game</property>
-        <property name="stock_id">gtk-new</property>
-        <property name="is_important">True</property>
-        <signal name="activate" handler="newGame" swapped="no"/>
-      </object>
-      <accelerator key="n" modifiers="GDK_CONTROL_MASK"/>
-    </child>
-    <child>
-      <object class="GtkAction" id="restart_game_action">
-        <property name="label" translatable="yes">_Restart</property>
-        <property name="short_label" translatable="yes">Restart</property>
-        <property name="tooltip" translatable="yes">Restart current game</property>
-        <property name="stock_id">gtk-refresh</property>
-        <property name="is_important">True</property>
-        <signal name="activate" handler="restartGame" swapped="no"/>
-      </object>
-      <accelerator key="r" modifiers="GDK_CONTROL_MASK"/>
-    </child>
-    <child>
-      <object class="GtkAction" id="switch_to_dashboard_action">
-        <property name="label" translatable="yes">_Dashboard</property>
-        <property name="short_label" translatable="yes">Dashboard</property>
-        <property name="tooltip" translatable="yes">Go to dashboard</property>
-        <property name="stock_id">gtk-go-back</property>
-        <property name="is_important">True</property>
-        <signal name="activate" handler="switchToDashboardView" swapped="no"/>
-      </object>
-      <accelerator key="d" modifiers="GDK_CONTROL_MASK"/>
-    </child>
-  </object>
   <object class="GtkImage" id="continue_image">
     <property name="stock">gtk-jump-to</property>
   </object>

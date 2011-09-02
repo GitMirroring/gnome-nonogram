@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
+ Copyright (C) 2011 O S K Chaitanya <oskchaitanya@gmail.com>.
+
+ Author: Sunil Mohan Adapa <sunil@medhas.org>
+         O S K Chaitanya <oskchaitanya@gmail.com>
+
+ This file is part of GNOME Nonogram.
+
+ GNOME Nonogram is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ GNOME Nonogram is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ GNU General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
+-->
+<interface>
+  <requires lib="gtk+" version="2.16"/>
+  <object class="GtkActionGroup" id="actiongroup">
+    <child>
+      <object class="GtkAction" id="new_game_action">
+        <property name="label" translatable="yes">_New Game</property>
+        <property name="short_label" translatable="yes">New Game</property>
+        <property name="tooltip" translatable="yes">Start a new game</property>
+        <property name="stock_id">gtk-new</property>
+        <property name="is_important">True</property>
+        <signal name="activate" handler="newGame" swapped="no"/>
+      </object>
+      <accelerator key="n" modifiers="GDK_CONTROL_MASK"/>
+    </child>
+    <child>
+      <object class="GtkAction" id="restart_game_action">
+        <property name="label" translatable="yes">_Restart</property>
+        <property name="short_label" translatable="yes">Restart</property>
+        <property name="tooltip" translatable="yes">Restart current game</property>
+        <property name="stock_id">gtk-refresh</property>
+        <property name="is_important">True</property>
+        <signal name="activate" handler="restartGame" swapped="no"/>
+      </object>
+      <accelerator key="r" modifiers="GDK_CONTROL_MASK"/>
+    </child>
+    <child>
+      <object class="GtkAction" id="switch_to_dashboard_action">
+        <property name="label" translatable="yes">_Dashboard</property>
+        <property name="short_label" translatable="yes">Dashboard</property>
+        <property name="tooltip" translatable="yes">Go to dashboard</property>
+        <property name="stock_id">gtk-go-back</property>
+        <property name="is_important">True</property>
+        <signal name="activate" handler="switchToDashboardView" swapped="no"/>
+      </object>
+      <accelerator key="d" modifiers="GDK_CONTROL_MASK"/>
+    </child>
+  </object>
+</interface>
