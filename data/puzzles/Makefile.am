@@ -23,9 +23,7 @@
 
 NULL =
 
-puzzlesdir = $(pkgdatadir)/puzzles
-
-dist_puzzles_DATA = \
-	gnu-alternative.pbm \
-	marvin.pbm \
+SUBDIRS = \
+	__Default \
+	__Tutorial \
 	$(NULL)
