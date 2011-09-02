@@ -31,12 +31,19 @@ MainWindow = new GType(_MainWindow = {
     parent: Gtk.Window.type,
     name: "MainWindow",
 
+    _DASHBOARD_VIEW_PAGE: 0,
+    _GAME_VIEW_PAGE: 1,
+
     _aboutDialog: null,
     _gameWidget: null,
 
     class_init: function(klass, prototype) {
+        prototype._DASHBOARD_VIEW_PAGE = _MainWindow._DASHBOARD_VIEW_PAGE;
+        prototype._GAME_VIEW_PAGE = _MainWindow._GAME_VIEW_PAGE;
+
         prototype._aboutDialog = _MainWindow._aboutDialog;
         prototype._gameWidget = _MainWindow._gameWidget;
+        prototype._viewNotebook = _MainWindow._viewNotebook;
 
         prototype.connectSignalsAndChildren =
             _MainWindow.connectSignalsAndChildren;
@@ -44,6 +51,8 @@ MainWindow = new GType(_MainWindow = {
         prototype._about = _MainWindow._about;
         prototype._newGame = _MainWindow._newGame;
         prototype._restartGame = _MainWindow._restartGame;
+        prototype._switchToDashboardView = _MainWindow._switchToDashboardView;
+        prototype._switchToGameView = _MainWindow._switchToGameView;
     },
 
     init: function() {
@@ -65,17 +74,17 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _acquireChildren: function(builder) {
-        var viewNotebook = builder.get_object("view_notebook");
+        this._viewNotebook = builder.get_object("view_notebook");
 
         builder.add_from_file(Config.datadir + "/dashboard-view.ui");
         var dashboardViewVBox = builder.get_object("dashboard_view_vbox");
-        viewNotebook.append_page(dashboardViewVBox);
+        this._viewNotebook.append_page(dashboardViewVBox);
 
         builder.add_from_file(Config.datadir + "/game-view.ui");
         var gameViewVBox = builder.get_object("game_view_vbox");
-        viewNotebook.append_page(gameViewVBox);
+        this._viewNotebook.append_page(gameViewVBox);
 
-        viewNotebook.set_current_page(0);
+        this._viewNotebook.set_current_page(0);
 
         this._gameWidget = builder.get_object("gamewidget");
 
@@ -103,6 +112,8 @@ MainWindow = new GType(_MainWindow = {
         if (response == Gtk.ResponseType.ACCEPT) {
             var filename = fileChooserDialog.get_filename();
             this._gameWidget.puzzleFile = filename;
+
+            this._switchToGameView();
         }
 
         fileChooserDialog.destroy();
@@ -110,5 +121,13 @@ MainWindow = new GType(_MainWindow = {
 
     _restartGame: function() {
         this._gameWidget.restart();
+    },
+
+    _switchToGameView: function() {
+        this._viewNotebook.set_current_page(this._GAME_VIEW_PAGE);
+    },
+
+    _switchToDashboardView: function() {
+        this._viewNotebook.set_current_page(this._DASHBOARD_VIEW_PAGE);
     }
 });
