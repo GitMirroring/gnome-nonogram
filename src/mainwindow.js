@@ -63,7 +63,9 @@ MainWindow = new GType(_MainWindow = {
             quit: Gtk.main_quit,
             about: Lang.bind(this, this._about),
             newGame: Lang.bind(this, this._newGame),
-            restartGame: Lang.bind(this, this._restartGame)
+            restartGame: Lang.bind(this, this._restartGame),
+            switchToDashboardView: Lang.bind(this,
+                this._switchToDashboardView)
         };
 
         builder.connect_signals(signalHandlers);

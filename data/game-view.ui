@@ -32,10 +32,8 @@
           </object>
         </child>
         <child>
-          <object class="GtkToolButton" id="dashboard_toolbutton">
-            <property name="is_important">True</property>
-            <property name="label" translatable="yes">Dashboard</property>
-            <property name="stock_id">gtk-go-back</property>
+          <object class="GtkToolButton" id="switch_to_dashboard_toolbutton">
+            <property name="related_action">switch_to_dashboard_action</property>
           </object>
         </child>
         <child>

@@ -46,6 +46,17 @@
       </object>
       <accelerator key="r" modifiers="GDK_CONTROL_MASK"/>
     </child>
+    <child>
+      <object class="GtkAction" id="switch_to_dashboard_action">
+        <property name="label" translatable="yes">_Dashboard</property>
+        <property name="short_label" translatable="yes">Dashboard</property>
+        <property name="tooltip" translatable="yes">Go to dashboard</property>
+        <property name="stock_id">gtk-go-back</property>
+        <property name="is_important">True</property>
+        <signal name="activate" handler="switchToDashboardView" swapped="no"/>
+      </object>
+      <accelerator key="d" modifiers="GDK_CONTROL_MASK"/>
+    </child>
   </object>
   <object class="GtkImage" id="continue_image">
     <property name="stock">gtk-jump-to</property>
