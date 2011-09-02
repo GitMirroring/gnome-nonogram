@@ -154,7 +154,7 @@
                   <object class="GtkMenu" id="help_menu">
                     <child>
                       <object class="GtkImageMenuItem" id="how_to_play_menuitem">
-                        <property name="label" translatable="yes">_How to play</property>
+                        <property name="label" translatable="yes">_How to Play</property>
                         <property name="use_underline">True</property>
                         <property name="image">how_to_play_image</property>
                       </object>
