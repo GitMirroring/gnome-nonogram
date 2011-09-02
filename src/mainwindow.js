@@ -76,6 +76,11 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _acquireChildren: function(builder) {
+        builder.add_from_file(Config.datadir + "/toolbar.ui");
+        var toolbar = builder.get_object("toolbar");
+        var mainVBox = builder.get_object("main_vbox");
+        mainVBox.pack_start(toolbar, false, false, 0);
+
         this._viewNotebook = builder.get_object("view_notebook");
 
         builder.add_from_file(Config.datadir + "/dashboard-view.ui");

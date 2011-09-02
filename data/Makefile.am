@@ -34,4 +34,5 @@ dist_pkgdata_DATA = \
 	game-view.ui \
 	main-window.ui \
 	puzzle-end-dialog.ui \
+	toolbar.ui \
 	$(NULL)

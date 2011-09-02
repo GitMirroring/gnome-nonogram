@@ -25,30 +25,6 @@
   <requires lib="gtk+" version="2.16"/>
   <object class="GtkVBox" id="game_view_vbox">
     <child>
-      <object class="GtkToolbar" id="game_toolbar">
-        <child>
-          <object class="GtkToolButton" id="new_game_toolbutton">
-            <property name="related_action">new_game_action</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkToolButton" id="switch_to_dashboard_toolbutton">
-            <property name="related_action">switch_to_dashboard_action</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkToolButton" id="restart_game_toolbutton">
-            <property name="related_action">restart_game_action</property>
-          </object>
-        </child>
-      </object>
-      <packing>
-        <property name="expand">False</property>
-        <property name="fill">True</property>
-        <property name="position">0</property>
-      </packing>
-    </child>
-    <child>
       <object class="GameWidget" id="gamewidget">
         <property name="n_rows">2</property>
         <property name="n_columns">2</property>
