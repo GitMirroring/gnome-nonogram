@@ -49,7 +49,7 @@
       </row>
     </data>
   </object>
-  <object class="GtkHPaned" id="dashboard_view_hpaned">
+  <object class="DashboardWidget" id="dashboardwidget">
     <child>
       <object class="GtkTreeView" id="puzzle_sets_treeview">
         <property name="model">puzzle_sets_liststore</property>

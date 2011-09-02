@@ -36,6 +36,7 @@ gnome_nonogramdir = $(pkgdatadir)
 dist_gnome_nonogram_DATA = \
 	cluetable.js \
 	config.js.in \
+	dashboardwidget.js \
 	gamewidget.js \
 	gnome-nonogram.in \
 	main.js \

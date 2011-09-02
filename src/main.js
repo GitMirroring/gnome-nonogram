@@ -33,6 +33,7 @@ imports.searchPath.unshift(Config.libdir);
 
 const MainWindow = imports.mainwindow;
 const GameWidget = imports.gamewidget;
+const DashboardWidget = imports.dashboardwidget;
 const ClueTable = imports.cluetable;
 const PixelGrid = imports.pixelgrid;
 
