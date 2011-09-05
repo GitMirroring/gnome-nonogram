@@ -40,6 +40,9 @@ static gboolean value_to_gvalue(SeedContext ctx,
                                 GType type,
                                 GValue *gvalue,
                                 SeedException* exception);
+static SeedValue value_from_gvalue(SeedContext ctx,
+                                   GValue *gvalue,
+                                   SeedException* exception);
 
 SeedValue
 load_puzzle(SeedContext ctx,
@@ -268,9 +271,97 @@ value_to_gvalue(SeedContext ctx,
   return FALSE;
 }
 
+SeedValue
+list_store_get_value(SeedContext ctx,
+                     SeedObject function,
+                     SeedObject this_object,
+                     gsize argument_count,
+                     const SeedValue arguments[],
+                     SeedException *exception)
+{
+  // FIXME: Use CHECK_ARG_COUNT macro instead.
+  // Currently, including seed-module.h results in build failure because
+  // of mismatched include path and location of header file.
+  if (argument_count != 3)
+    {
+      seed_make_exception(ctx, exception, "ArgumentError",
+                          "Wrong number of arguments; expected %u, got %lu",
+                          3, (unsigned long) argument_count);
+      return seed_make_undefined(ctx);
+    }
+
+  GtkListStore *list_store;
+  list_store = GTK_LIST_STORE(seed_value_to_object(ctx,
+                                                   arguments[0],
+                                                   exception));
+  if (list_store == NULL)
+    return seed_make_undefined(ctx);
+
+  gchar *iterString;
+  iterString = seed_value_to_string(ctx, arguments[1], exception);
+  if (iterString == NULL)
+    return seed_make_undefined(ctx);
+
+  guint column;
+  column = seed_value_to_uint(ctx, arguments[2], exception);
+
+  GtkTreeIter iter;
+  gboolean success;
+  success = gtk_tree_model_get_iter_from_string(GTK_TREE_MODEL(list_store),
+                                                &iter, iterString);
+  if (success == FALSE)
+    {
+      seed_make_exception(ctx, exception, "ArgumentError",
+                          "Invalid iterator string");
+
+      return seed_make_undefined(ctx);
+    }
+
+  GValue *gvalue = g_slice_alloc0(sizeof(GValue));
+  gtk_tree_model_get_value(GTK_TREE_MODEL(list_store), &iter, column, gvalue);
+
+  SeedValue seed_value = value_from_gvalue(ctx, gvalue, exception);
+  if (seed_value == NULL)
+    return seed_make_undefined(ctx);
+
+  g_value_unset(gvalue);
+  g_slice_free(GValue, gvalue);
+
+  return seed_value;
+}
+
+static SeedValue
+value_from_gvalue(SeedContext ctx,
+                  GValue *gvalue,
+                  SeedException* exception)
+{
+  GType gtype = G_VALUE_TYPE(gvalue);
+
+  switch(gtype)
+    {
+    case G_TYPE_STRING:
+      {
+        const gchar *string = g_value_get_string(gvalue);
+        return seed_value_from_string(ctx, string, exception);
+      }
+    }
+
+  if (g_type_is_a(gtype, G_TYPE_OBJECT))
+    {
+      GObject *object = G_OBJECT(g_value_get_object(gvalue));
+      return seed_value_from_object(ctx, object, exception);
+    }
+
+  seed_make_exception(ctx, exception, "ArgumentError",
+                      "Unsupported GValue type");
+
+  return NULL;
+}
+
 seed_static_function static_functions[] = {
   {"load_puzzle", load_puzzle, 0},
-  {"list_store_set_value", list_store_set_value, 0}
+  {"list_store_set_value", list_store_set_value, 0},
+  {"list_store_get_value", list_store_get_value, 0}
 };
 
 SeedObject

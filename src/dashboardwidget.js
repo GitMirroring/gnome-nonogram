@@ -123,7 +123,13 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _onPuzzleSetSelectionChanged: function(puzzleSetSelection) {
-        print("Selection changed");
+        puzzleSetSelection.selected_foreach(Lang.bind(this,
+            function (model, path, iter) {
+                var value = NonogramIO.list_store_get_value(
+                    this._puzzleSetsListStore, path.to_string(), 1);
+                print(value);
+            })
+        );
     },
 
     _scanForPuzzles: function() {
