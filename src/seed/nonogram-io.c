@@ -170,45 +170,59 @@ puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
 }
 
 SeedValue
-list_store_append_value(SeedContext ctx,
-                        SeedObject function,
-                        SeedObject this_object,
-                        gsize argument_count,
-                        const SeedValue arguments[],
-                        SeedException *exception)
+list_store_set_value(SeedContext ctx,
+                     SeedObject function,
+                     SeedObject this_object,
+                     gsize argument_count,
+                     const SeedValue arguments[],
+                     SeedException *exception)
 {
   // FIXME: Use CHECK_ARG_COUNT macro instead.
   // Currently, including seed-module.h results in build failure because
   // of mismatched include path and location of header file.
-  if (argument_count != 4)
+  if (argument_count != 5)
     {
       seed_make_exception(ctx, exception, "ArgumentError",
                           "Wrong number of arguments; expected %u, got %lu",
-                          4, (unsigned long) argument_count);
+                          5, (unsigned long) argument_count);
       return seed_make_undefined(ctx);
     }
 
   GtkListStore *list_store;
-  list_store = (GtkListStore *)seed_value_to_object(ctx,
-                                                    arguments[0],
-                                                    exception);
+  list_store = GTK_LIST_STORE(seed_value_to_object(ctx,
+                                                   arguments[0],
+                                                   exception));
   if (list_store == NULL)
     return seed_make_undefined(ctx);
 
+  gchar *iterString;
+  iterString = seed_value_to_string(ctx, arguments[1], exception);
+  if (iterString == NULL)
+    return seed_make_undefined(ctx);
+
   guint column;
-  column = seed_value_to_uint(ctx, arguments[1], exception);
+  column = seed_value_to_uint(ctx, arguments[2], exception);
 
   GType gtype;
-  gtype = seed_value_to_int(ctx, arguments[2], exception);
+  gtype = seed_value_to_int(ctx, arguments[3], exception);
 
   GValue *gvalue = g_slice_alloc0(sizeof(GValue));
-  gboolean success = value_to_gvalue(ctx, arguments[3], gtype,
+  gboolean success = value_to_gvalue(ctx, arguments[4], gtype,
                                      gvalue, exception);
   if (success == FALSE)
     return seed_make_undefined(ctx);
 
   GtkTreeIter iter;
-  gtk_list_store_append(list_store, &iter);
+  success = gtk_tree_model_get_iter_from_string(GTK_TREE_MODEL(list_store),
+                                                &iter, iterString);
+  if (success == FALSE)
+    {
+      seed_make_exception(ctx, exception, "ArgumentError",
+                          "Invalid iterator string");
+
+      return seed_make_undefined(ctx);
+    }
+
   gtk_list_store_set_value(list_store, &iter, column, gvalue);
 
   g_slice_free(GValue, gvalue);
@@ -256,7 +270,7 @@ value_to_gvalue(SeedContext ctx,
 
 seed_static_function static_functions[] = {
   {"load_puzzle", load_puzzle, 0},
-  {"list_store_append_value", list_store_append_value, 0}
+  {"list_store_set_value", list_store_set_value, 0}
 };
 
 SeedObject

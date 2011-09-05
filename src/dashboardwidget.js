@@ -65,12 +65,15 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _scanForPuzzleSets: function(directoryPath) {
+        this._puzzleSetsListStore.clear();
+
         var directory = Gio.file_new_for_path(directoryPath);
         var attributes = Gio.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME + ","
                        + Gio.FILE_ATTRIBUTE_STANDARD_NAME + ","
                        + Gio.FILE_ATTRIBUTE_STANDARD_TYPE;
         var enumerator = directory.enumerate_children(attributes, 0);
 
+        var rowNumber = 0;
         while (1) {
             var fileInfo = enumerator.next_file();
             if (fileInfo == null)
@@ -83,10 +86,14 @@ DashboardWidget = new GType(_DashboardWidget = {
             var displayName = fileInfo.get_display_name();
             displayName = this._normalizePuzzleSetName(displayName);
 
-            print("dirname = '" + fileInfo.get_name());
-            NonogramIO.list_store_append_value(this._puzzleSetsListStore,
-                                               0, GObject.TYPE_STRING,
-                                               displayName);
+            var newRow = this._puzzleSetsListStore.append();
+            NonogramIO.list_store_set_value(this._puzzleSetsListStore,
+                                            rowNumber.toString(),
+                                            0,
+                                            GObject.TYPE_STRING,
+                                            displayName);
+
+            ++rowNumber;
         }
     },
 
