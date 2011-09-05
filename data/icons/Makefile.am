@@ -30,5 +30,5 @@ noinst_DATA = \
 	$(NULL)
 
 dist_defaulticons_DATA = \
-	unsolved_puzzle.png \
+	unsolved-puzzle.png \
 	$(NULL)
