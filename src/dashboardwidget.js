@@ -34,9 +34,11 @@ DashboardWidget = new GType(_DashboardWidget = {
     name: "DashboardWidget",
 
     _puzzleSetsListStore: null,
+    _puzzleSetsTreeView: null,
 
     class_init: function(klass, prototype) {
         prototype._puzzleSetsListStore = _DashboardWidget._puzzleSetsListStore;
+        prototype._puzzleSetsTreeView = _DashboardWidget._puzzleSetsTreeView;
 
         prototype.connectSignalsAndChildren =
             _DashboardWidget.connectSignalsAndChildren;
@@ -45,6 +47,8 @@ DashboardWidget = new GType(_DashboardWidget = {
         prototype._scanForPuzzleSets = _DashboardWidget._scanForPuzzleSets;
         prototype._normalizePuzzleSetName =
             _DashboardWidget._normalizePuzzleSetName;
+        prototype._onPuzzleSetSelectionChanged =
+            _DashboardWidget._onPuzzleSetSelectionChanged;
     },
 
     init: function() {
@@ -53,11 +57,18 @@ DashboardWidget = new GType(_DashboardWidget = {
 
     connectSignalsAndChildren: function(builder) {
         this._acquireChildren(builder);
+
+        var puzzleSetsSelection = this._puzzleSetsTreeView.get_selection();
+        puzzleSetsSelection.set_mode(Gtk.SelectionMode.BROWSE);
+        puzzleSetsSelection.signal.changed.connect(
+            Lang.bind(this, this._onPuzzleSetSelectionChanged));
     },
 
     _acquireChildren: function(builder) {
         this._puzzleSetsListStore =
             builder.get_object("puzzle_sets_liststore");
+        this._puzzleSetsTreeView =
+            builder.get_object("puzzle_sets_treeview");
     },
 
     _onRealize: function() {
@@ -99,5 +110,9 @@ DashboardWidget = new GType(_DashboardWidget = {
 
     _normalizePuzzleSetName: function(fileName) {
         return fileName.replace(new RegExp("^__"), "");
+    },
+
+    _onPuzzleSetSelectionChanged: function(puzzleSetSelection) {
+        print("Selection changed");
     }
 });
