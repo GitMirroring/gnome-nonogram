@@ -49,6 +49,8 @@ DashboardWidget = new GType(_DashboardWidget = {
             _DashboardWidget._normalizePuzzleSetName;
         prototype._onPuzzleSetSelectionChanged =
             _DashboardWidget._onPuzzleSetSelectionChanged;
+        prototype._scanForPuzzles =
+            _DashboardWidget._scanForPuzzles;
     },
 
     init: function() {
@@ -104,6 +106,14 @@ DashboardWidget = new GType(_DashboardWidget = {
                                             GObject.TYPE_STRING,
                                             displayName);
 
+            var childPath = directory.resolve_relative_path(
+                fileInfo.get_name()).get_path();
+            NonogramIO.list_store_set_value(this._puzzleSetsListStore,
+                                            rowNumber.toString(),
+                                            1,
+                                            GObject.TYPE_STRING,
+                                            childPath);
+
             ++rowNumber;
         }
     },
@@ -114,5 +124,8 @@ DashboardWidget = new GType(_DashboardWidget = {
 
     _onPuzzleSetSelectionChanged: function(puzzleSetSelection) {
         print("Selection changed");
+    },
+
+    _scanForPuzzles: function() {
     }
 });

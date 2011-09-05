@@ -26,7 +26,7 @@
   <object class="GtkListStore" id="puzzle_sets_liststore">
     <columns>
       <column type="gchararray"/>
-      <column type="GFile"/>
+      <column type="gchararray"/>
     </columns>
   </object>
   <object class="GtkListStore" id="puzzles_liststore">
