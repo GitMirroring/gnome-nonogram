@@ -26,8 +26,7 @@ NULL =
 defaultsetdir = $(pkgdatadir)/puzzles/__Default
 
 dist_defaultset_DATA = \
-	balaji.pbm \
+	balaji.png \
 	evil-octopus.png \
-	gnu-alternative.pbm \
-	marvin.pbm \
+	marvin.png \
 	$(NULL)
