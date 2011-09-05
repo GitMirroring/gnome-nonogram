@@ -29,8 +29,11 @@ dist_defaultset_DATA = \
 	balaji.png \
 	cardio.png \
 	evil-octopus.png \
+	hot-air.png \
+	leisure-and-warmth.png \
 	marvin.png \
 	rookie.png \
 	rosie.png \
+	starship-enterprise.png \
 	strings.png \
 	$(NULL)

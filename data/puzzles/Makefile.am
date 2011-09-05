@@ -31,4 +31,3 @@ SUBDIRS = \
 noinst_DATA = \
 	README \
 	$(NULL)
-

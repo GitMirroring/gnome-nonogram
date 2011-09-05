@@ -15,13 +15,16 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 
 FILES:
     __Default/
-        balaji.pbm
-        cardio.pbm
+        balaji.png
+        cardio.png
         evil-octopus.png
-        marvin.pbm
-        rookie.pbm
-        rosie.pbm
-        strings.pbm
+        hot-air.png
+        leisure-and-warmth.png
+        marvin.png
+        rookie.png
+        rosie.png
+        starship-enterprise.png
+        strings.png
             Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
             Copyright (C) 2011 O S K Chaitanya <oskchaitanya@gmail.com>.
 
