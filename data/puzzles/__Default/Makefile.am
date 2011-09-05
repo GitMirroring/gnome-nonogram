@@ -27,6 +27,10 @@ defaultsetdir = $(pkgdatadir)/puzzles/__Default
 
 dist_defaultset_DATA = \
 	balaji.png \
+	cardio.png \
 	evil-octopus.png \
 	marvin.png \
+	rookie.png \
+	rosie.png \
+	strings.png \
 	$(NULL)
