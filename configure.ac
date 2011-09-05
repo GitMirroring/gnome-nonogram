@@ -41,6 +41,7 @@ AC_SUBST(GTK_LIBS)
 AC_OUTPUT([
     Makefile
     data/Makefile
+    data/icons/Makefile
     data/puzzles/Makefile
     data/puzzles/__Default/Makefile
     data/puzzles/__Tutorial/Makefile

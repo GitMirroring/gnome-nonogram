@@ -24,6 +24,7 @@
 NULL =
 
 SUBDIRS = \
+	icons \
 	puzzles \
 	$(NULL)
 
