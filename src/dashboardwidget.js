@@ -27,6 +27,7 @@ const Gio = imports.gi.Gio;
 const Gtk = imports.gi.Gtk;
 
 const Config = imports.config;
+const NonogramIO = imports.nonogramio;
 
 DashboardWidget = new GType(_DashboardWidget = {
     parent: Gtk.HPaned.type,
@@ -40,8 +41,10 @@ DashboardWidget = new GType(_DashboardWidget = {
         prototype.connectSignalsAndChildren =
             _DashboardWidget.connectSignalsAndChildren;
         prototype._acquireChildren = _DashboardWidget._acquireChildren;
-        prototype._scanForPuzzleSets = _DashboardWidget._scanForPuzzleSets;
         prototype._onRealize = _DashboardWidget._onRealize;
+        prototype._scanForPuzzleSets = _DashboardWidget._scanForPuzzleSets;
+        prototype._normalizePuzzleSetName =
+            _DashboardWidget._normalizePuzzleSetName;
     },
 
     init: function() {
@@ -64,21 +67,30 @@ DashboardWidget = new GType(_DashboardWidget = {
     _scanForPuzzleSets: function(directoryPath) {
         var directory = Gio.file_new_for_path(directoryPath);
         var attributes = Gio.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME + ","
-                       + Gio.FILE_ATTRIBUTE_STANDARD_NAME;
+                       + Gio.FILE_ATTRIBUTE_STANDARD_NAME + ","
+                       + Gio.FILE_ATTRIBUTE_STANDARD_TYPE;
         var enumerator = directory.enumerate_children(attributes, 0);
 
         while (1) {
             var fileInfo = enumerator.next_file();
             if (fileInfo == null)
-               break;
+                break;
+
+            var fileType = fileInfo.get_file_type();
+            if (fileType != Gio.FileType.DIRECTORY)
+                continue;
+
+            var displayName = fileInfo.get_display_name();
+            displayName = this._normalizePuzzleSetName(displayName);
 
             print("dirname = '" + fileInfo.get_name());
-/* TODO: replace this with C interface call since we are unable to set gvalue
- *       like this without crashing seed
-            var newRow = this._puzzleSetsListStore.append();
-            this._puzzleSetsListStore.set_value(newRow.iter,
-                0, [GObject.String.type, fileInfo.get_name()]);
-*/
+            NonogramIO.list_store_append_value(this._puzzleSetsListStore,
+                                               0, GObject.TYPE_STRING,
+                                               displayName);
         }
+    },
+
+    _normalizePuzzleSetName: function(fileName) {
+        return fileName.replace(new RegExp("^__"), "");
     }
 });

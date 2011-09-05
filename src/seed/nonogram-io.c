@@ -23,6 +23,7 @@
 
 #include <glib.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
+#include <gtk/gtk.h>
 #include <seed.h>
 
 #define SUPPORTED_BITS_PER_SAMPLE 8
@@ -34,6 +35,11 @@ static GdkPixbuf * load_puzzle_file(guchar *path,
 static SeedValue puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
                                         SeedContext ctx,
                                         SeedException *exception);
+static gboolean value_to_gvalue(SeedContext ctx,
+                                SeedValue value,
+                                GType type,
+                                GValue *gvalue,
+                                SeedException* exception);
 
 SeedValue
 load_puzzle(SeedContext ctx,
@@ -53,12 +59,14 @@ load_puzzle(SeedContext ctx,
   if (argument_count != 1)
     {
       seed_make_exception(ctx, exception, "ArgumentError",
-                          "wrong number of arguments; expected %u, got %lu",
+                          "Wrong number of arguments; expected %u, got %lu",
                           1, (unsigned long) argument_count);
       return seed_make_undefined(ctx);
     }
 
   path = seed_value_to_string(ctx, arguments[0], exception);
+  if (path == NULL)
+    return seed_make_undefined(ctx);
 
   pixbuf = load_puzzle_file(path, ctx, exception);
   if (pixbuf == NULL)
@@ -161,8 +169,94 @@ puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
   return puzzle_seed_array;
 }
 
+SeedValue
+list_store_append_value(SeedContext ctx,
+                        SeedObject function,
+                        SeedObject this_object,
+                        gsize argument_count,
+                        const SeedValue arguments[],
+                        SeedException *exception)
+{
+  // FIXME: Use CHECK_ARG_COUNT macro instead.
+  // Currently, including seed-module.h results in build failure because
+  // of mismatched include path and location of header file.
+  if (argument_count != 4)
+    {
+      seed_make_exception(ctx, exception, "ArgumentError",
+                          "Wrong number of arguments; expected %u, got %lu",
+                          4, (unsigned long) argument_count);
+      return seed_make_undefined(ctx);
+    }
+
+  GtkListStore *list_store;
+  list_store = (GtkListStore *)seed_value_to_object(ctx,
+                                                    arguments[0],
+                                                    exception);
+  if (list_store == NULL)
+    return seed_make_undefined(ctx);
+
+  guint column;
+  column = seed_value_to_uint(ctx, arguments[1], exception);
+
+  GType gtype;
+  gtype = seed_value_to_int(ctx, arguments[2], exception);
+
+  GValue *gvalue = g_slice_alloc0(sizeof(GValue));
+  gboolean success = value_to_gvalue(ctx, arguments[3], gtype,
+                                     gvalue, exception);
+  if (success == FALSE)
+    return seed_make_undefined(ctx);
+
+  GtkTreeIter iter;
+  gtk_list_store_append(list_store, &iter);
+  gtk_list_store_set_value(list_store, &iter, column, gvalue);
+
+  g_slice_free(GValue, gvalue);
+
+  return seed_make_null(ctx);
+}
+
+static gboolean
+value_to_gvalue(SeedContext ctx,
+                SeedValue value,
+                GType type,
+                GValue *gvalue,
+                SeedException* exception)
+{
+  g_value_init(gvalue, type);
+
+  switch(type)
+    {
+    case G_TYPE_STRING:
+      {
+        gchar *string = seed_value_to_string(ctx, value, exception);
+        if (string == NULL)
+          return FALSE;
+
+        g_value_set_string(gvalue, string);
+        return TRUE;
+      }
+    }
+
+  if (g_type_is_a(type, G_TYPE_OBJECT))
+    {
+      GObject *object = seed_value_to_object(ctx, value, exception);
+      if (object == NULL)
+        return FALSE;
+
+      g_value_set_object(gvalue, object);
+      return TRUE;
+    }
+
+  seed_make_exception(ctx, exception, "ArgumentError",
+                      "Unsupported GValue type");
+
+  return FALSE;
+}
+
 seed_static_function static_functions[] = {
-  {"load_puzzle", load_puzzle, 0}
+  {"load_puzzle", load_puzzle, 0},
+  {"list_store_append_value", list_store_append_value, 0}
 };
 
 SeedObject
