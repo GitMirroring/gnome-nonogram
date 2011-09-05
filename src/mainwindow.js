@@ -53,9 +53,11 @@ MainWindow = new GType(_MainWindow = {
         prototype._acquireChildren = _MainWindow._acquireChildren;
         prototype._about = _MainWindow._about;
         prototype._newGame = _MainWindow._newGame;
+        prototype._startGame = _MainWindow._startGame;
         prototype._restartGame = _MainWindow._restartGame;
         prototype._switchToDashboardView = _MainWindow._switchToDashboardView;
         prototype._switchToGameView = _MainWindow._switchToGameView;
+        prototype._onPuzzleActivated = _MainWindow._onPuzzleActivated;
     },
 
     init: function() {
@@ -77,6 +79,9 @@ MainWindow = new GType(_MainWindow = {
 
         this._dashboardWidget.connectSignalsAndChildren(builder);
         this._gameWidget.connectSignalsAndChildren(builder);
+
+        this._dashboardWidget.signal.puzzle_activated.connect(
+            Lang.bind(this, this._onPuzzleActivated));
     },
 
     _acquireChildren: function(builder) {
@@ -122,12 +127,15 @@ MainWindow = new GType(_MainWindow = {
 
         if (response == Gtk.ResponseType.ACCEPT) {
             var filename = fileChooserDialog.get_filename();
-            this._gameWidget.puzzleFile = filename;
-
-            this._switchToGameView();
+            this._startGame(filename);
         }
 
         fileChooserDialog.destroy();
+    },
+
+    _startGame: function(puzzlePath) {
+        this._gameWidget.puzzleFile = puzzlePath;
+        this._switchToGameView();
     },
 
     _restartGame: function() {
@@ -140,5 +148,9 @@ MainWindow = new GType(_MainWindow = {
 
     _switchToDashboardView: function() {
         this._viewNotebook.set_current_page(this._DASHBOARD_VIEW_PAGE);
+    },
+
+    _onPuzzleActivated: function(object, puzzleFile) {
+        this._startGame(puzzleFile);
     }
 });

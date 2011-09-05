@@ -34,6 +34,11 @@ DashboardWidget = new GType(_DashboardWidget = {
     parent: Gtk.HPaned.type,
     name: "DashboardWidget",
 
+    signals: [{
+        name: "puzzle_activated",
+        parameters: [GObject.TYPE_STRING]
+    }],
+
     _puzzleSetsListStore: null,
     _puzzleSetsTreeView: null,
     _puzzlesListStore: null,
@@ -211,6 +216,6 @@ DashboardWidget = new GType(_DashboardWidget = {
                                                          path.to_string(),
                                                          1);
 
-        print(puzzlePath);
+        this.signal.puzzle_activated.emit(puzzlePath);
     }
 });
