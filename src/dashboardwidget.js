@@ -45,6 +45,7 @@ DashboardWidget = new GType(_DashboardWidget = {
         prototype._acquireChildren = _DashboardWidget._acquireChildren;
         prototype._onRealize = _DashboardWidget._onRealize;
         prototype._scanForPuzzleSets = _DashboardWidget._scanForPuzzleSets;
+        prototype._getFilesInDirectory = _DashboardWidget._getFilesInDirectory;
         prototype._normalizePuzzleSetName =
             _DashboardWidget._normalizePuzzleSetName;
         prototype._onPuzzleSetSelectionChanged =
@@ -80,24 +81,19 @@ DashboardWidget = new GType(_DashboardWidget = {
     _scanForPuzzleSets: function(directoryPath) {
         this._puzzleSetsListStore.clear();
 
-        var directory = Gio.file_new_for_path(directoryPath);
-        var attributes = Gio.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME + ","
-                       + Gio.FILE_ATTRIBUTE_STANDARD_NAME + ","
-                       + Gio.FILE_ATTRIBUTE_STANDARD_TYPE;
-        var enumerator = directory.enumerate_children(attributes, 0);
+        var files = this._getFilesInDirectory(directoryPath,
+            function (directory, fileInfo) {
+                var fileType = fileInfo.get_file_type();
+                var accept = false;
+                if (fileType == Gio.FileType.DIRECTORY)
+                    accept = true;
+                return accept;
+            }
+        );
 
-        var rowNumber = 0;
-        while (1) {
-            var fileInfo = enumerator.next_file();
-            if (fileInfo == null)
-                break;
-
-            var fileType = fileInfo.get_file_type();
-            if (fileType != Gio.FileType.DIRECTORY)
-                continue;
-
-            var displayName = fileInfo.get_display_name();
-            displayName = this._normalizePuzzleSetName(displayName);
+        for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
+            var displayName = this._normalizePuzzleSetName(
+                                  files[rowNumber].displayName);
 
             var newRow = this._puzzleSetsListStore.append();
             NonogramIO.list_store_set_value(this._puzzleSetsListStore,
@@ -106,16 +102,43 @@ DashboardWidget = new GType(_DashboardWidget = {
                                             GObject.TYPE_STRING,
                                             displayName);
 
-            var childPath = directory.resolve_relative_path(
-                fileInfo.get_name()).get_path();
             NonogramIO.list_store_set_value(this._puzzleSetsListStore,
                                             rowNumber.toString(),
                                             1,
                                             GObject.TYPE_STRING,
-                                            childPath);
-
-            ++rowNumber;
+                                            files[rowNumber].absolutePath);
         }
+    },
+
+    _getFilesInDirectory: function (directoryPath, acceptChildCallback) {
+        var directory = Gio.file_new_for_path(directoryPath);
+        var attributes = Gio.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME + ","
+                       + Gio.FILE_ATTRIBUTE_STANDARD_NAME + ","
+                       + Gio.FILE_ATTRIBUTE_STANDARD_TYPE;
+        var enumerator = directory.enumerate_children(attributes, 0);
+
+        var files = [];
+        while (1) {
+            var fileInfo = enumerator.next_file();
+            if (fileInfo == null)
+                break;
+
+            if (typeof(acceptChildCallback) == "function") {
+                if (acceptChildCallback(directory, fileInfo) == false)
+                    continue;
+            }
+
+            var absolutePath = directory.resolve_relative_path(
+                fileInfo.get_name()).get_path();
+            var file = {
+                name: fileInfo.get_name(),
+                displayName: fileInfo.get_display_name(),
+                absolutePath: absolutePath
+            };
+            files.push(file);
+        }
+
+        return files;
     },
 
     _normalizePuzzleSetName: function(fileName) {
@@ -125,13 +148,17 @@ DashboardWidget = new GType(_DashboardWidget = {
     _onPuzzleSetSelectionChanged: function(puzzleSetSelection) {
         puzzleSetSelection.selected_foreach(Lang.bind(this,
             function (model, path, iter) {
-                var value = NonogramIO.list_store_get_value(
+                var puzzleSetPath = NonogramIO.list_store_get_value(
                     this._puzzleSetsListStore, path.to_string(), 1);
-                print(value);
+                this._scanForPuzzles(puzzleSetPath);
             })
         );
     },
 
-    _scanForPuzzles: function() {
+    _scanForPuzzles: function(puzzleSetPath) {
+        var files = this._getFilesInDirectory(puzzleSetPath);
+        for (var i = 0; i < files.length; ++i) {
+            print(files[i].displayName);
+        }
     }
 });
