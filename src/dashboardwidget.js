@@ -25,6 +25,7 @@ const Lang = imports.lang;
 const GLib = imports.gi.GLib;
 const GObject = imports.gi.GObject;
 const Gio = imports.gi.Gio;
+const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gtk = imports.gi.Gtk;
 
 const Config = imports.config;
@@ -188,6 +189,8 @@ DashboardWidget = new GType(_DashboardWidget = {
             }
         );
 
+        var pixbuf = new GdkPixbuf.Pixbuf.from_file(
+            Config.datadir + "/icons/unsolved-puzzle.png");
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
             var displayName = this._normalizePuzzleName(
                                   files[rowNumber].displayName);
@@ -198,12 +201,16 @@ DashboardWidget = new GType(_DashboardWidget = {
                                             0,
                                             GObject.TYPE_STRING,
                                             displayName);
-
             NonogramIO.list_store_set_value(this._puzzlesListStore,
                                             rowNumber.toString(),
                                             1,
                                             GObject.TYPE_STRING,
                                             files[rowNumber].absolutePath);
+            NonogramIO.list_store_set_value(this._puzzlesListStore,
+                                            rowNumber.toString(),
+                                            2,
+                                            GdkPixbuf.Pixbuf.type,
+                                            pixbuf);
         }
     },
 

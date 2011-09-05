@@ -33,6 +33,7 @@
     <columns>
       <column type="gchararray"/>
       <column type="gchararray"/>
+      <column type="GdkPixbuf"/>
     </columns>
   </object>
   <object class="DashboardWidget" id="dashboardwidget">
@@ -56,6 +57,7 @@
       <object class="GtkIconView" id="puzzles_iconview">
         <property name="model">puzzles_liststore</property>
         <property name="text_column">0</property>
+        <property name="pixbuf_column">2</property>
       </object>
     </child>
   </object>
