@@ -25,6 +25,10 @@ NULL =
 
 defaulticonsdir = $(pkgdatadir)/icons
 
+noinst_DATA = \
+	README \
+	$(NULL)
+
 dist_defaulticons_DATA = \
 	unsolved_puzzle.png \
 	$(NULL)
