@@ -33,8 +33,10 @@ libseed_nonogramio_la_SOURCES = \
 
 libseed_nonogramio_la_CFLAGS = \
 	$(SEED_CFLAGS) \
+	$(GTK_CFLAGS) \
 	$(NULL)
 
 libseed_nonogramio_la_LIBS = \
 	$(SEED_LIBS) \
+	$(GTK_LIBS) \
 	$(NULL)
