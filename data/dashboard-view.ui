@@ -26,15 +26,8 @@
   <object class="GtkListStore" id="puzzle_sets_liststore">
     <columns>
       <column type="gchararray"/>
+      <column type="GFile"/>
     </columns>
-    <data>
-      <row>
-        <col id="0" translatable="yes">Fufo</col>
-      </row>
-      <row>
-        <col id="0" translatable="yes">Mama</col>
-      </row>
-    </data>
   </object>
   <object class="GtkListStore" id="puzzles_liststore">
     <columns>

@@ -35,13 +35,16 @@ MainWindow = new GType(_MainWindow = {
     _GAME_VIEW_PAGE: 1,
 
     _aboutDialog: null,
+    _dashboardWidget: null,
     _gameWidget: null,
+    _viewNotebook: null,
 
     class_init: function(klass, prototype) {
         prototype._DASHBOARD_VIEW_PAGE = _MainWindow._DASHBOARD_VIEW_PAGE;
         prototype._GAME_VIEW_PAGE = _MainWindow._GAME_VIEW_PAGE;
 
         prototype._aboutDialog = _MainWindow._aboutDialog;
+        prototype._dashboardWidget = _MainWindow._dashboardWidget;
         prototype._gameWidget = _MainWindow._gameWidget;
         prototype._viewNotebook = _MainWindow._viewNotebook;
 
@@ -72,6 +75,7 @@ MainWindow = new GType(_MainWindow = {
 
         this._acquireChildren(builder);
 
+        this._dashboardWidget.connectSignalsAndChildren(builder);
         this._gameWidget.connectSignalsAndChildren(builder);
     },
 
@@ -84,8 +88,8 @@ MainWindow = new GType(_MainWindow = {
         this._viewNotebook = builder.get_object("view_notebook");
 
         builder.add_from_file(Config.datadir + "/dashboard-view.ui");
-        var dashboardWidget = builder.get_object("dashboardwidget");
-        this._viewNotebook.append_page(dashboardWidget);
+        this._dashboardWidget = builder.get_object("dashboardwidget");
+        this._viewNotebook.append_page(this._dashboardWidget);
 
         builder.add_from_file(Config.datadir + "/game-view.ui");
         var gameViewVBox = builder.get_object("game_view_vbox");
