@@ -37,13 +37,13 @@ DashboardWidget = new GType(_DashboardWidget = {
     _puzzleSetsListStore: null,
     _puzzleSetsTreeView: null,
     _puzzlesListStore: null,
-    _puzzlesTreeView: null,
+    _puzzlesIconView: null,
 
     class_init: function(klass, prototype) {
         prototype._puzzleSetsListStore = _DashboardWidget._puzzleSetsListStore;
         prototype._puzzleSetsTreeView = _DashboardWidget._puzzleSetsTreeView;
         prototype._puzzlesListStore = _DashboardWidget._puzzlesListStore;
-        prototype._puzzlesTreeView = _DashboardWidget._puzzlesTreeView;
+        prototype._puzzlesIconView = _DashboardWidget._puzzlesIconView;
 
         prototype.connectSignalsAndChildren =
             _DashboardWidget.connectSignalsAndChildren;
@@ -59,6 +59,7 @@ DashboardWidget = new GType(_DashboardWidget = {
             _DashboardWidget._scanForPuzzles;
         prototype._normalizePuzzleName =
             _DashboardWidget._normalizePuzzleName;
+        prototype._onPuzzleActivated = _DashboardWidget._onPuzzleActivated;
     },
 
     init: function() {
@@ -72,6 +73,9 @@ DashboardWidget = new GType(_DashboardWidget = {
         puzzleSetsSelection.set_mode(Gtk.SelectionMode.BROWSE);
         puzzleSetsSelection.signal.changed.connect(
             Lang.bind(this, this._onPuzzleSetSelectionChanged));
+
+        this._puzzlesIconView.signal.item_activated.connect(
+            Lang.bind(this, this._onPuzzleActivated));
     },
 
     _acquireChildren: function(builder) {
@@ -82,8 +86,8 @@ DashboardWidget = new GType(_DashboardWidget = {
 
         this._puzzlesListStore =
             builder.get_object("puzzles_liststore");
-        this._puzzlesTreeView =
-            builder.get_object("puzzles_treeview");
+        this._puzzlesIconView =
+            builder.get_object("puzzles_iconview");
     },
 
     _onRealize: function() {
@@ -200,5 +204,13 @@ DashboardWidget = new GType(_DashboardWidget = {
 
     _normalizePuzzleName: function(puzzleName) {
         return puzzleName.replace(new RegExp("\\.[^.]*$"), "");
+    },
+
+    _onPuzzleActivated: function(iconview, path) {
+        var puzzlePath = NonogramIO.list_store_get_value(this._puzzlesListStore,
+                                                         path.to_string(),
+                                                         1);
+
+        print(puzzlePath);
     }
 });
