@@ -32,15 +32,8 @@
   <object class="GtkListStore" id="puzzles_liststore">
     <columns>
       <column type="gchararray"/>
+      <column type="gchararray"/>
     </columns>
-    <data>
-      <row>
-        <col id="0" translatable="yes">Mama</col>
-      </row>
-      <row>
-        <col id="0" translatable="yes">Rocks</col>
-      </row>
-    </data>
   </object>
   <object class="DashboardWidget" id="dashboardwidget">
     <child>

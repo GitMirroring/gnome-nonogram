@@ -22,6 +22,7 @@
 */
 
 const Lang = imports.lang;
+const GLib = imports.gi.GLib;
 const GObject = imports.gi.GObject;
 const Gio = imports.gi.Gio;
 const Gtk = imports.gi.Gtk;
@@ -35,10 +36,14 @@ DashboardWidget = new GType(_DashboardWidget = {
 
     _puzzleSetsListStore: null,
     _puzzleSetsTreeView: null,
+    _puzzlesListStore: null,
+    _puzzlesTreeView: null,
 
     class_init: function(klass, prototype) {
         prototype._puzzleSetsListStore = _DashboardWidget._puzzleSetsListStore;
         prototype._puzzleSetsTreeView = _DashboardWidget._puzzleSetsTreeView;
+        prototype._puzzlesListStore = _DashboardWidget._puzzlesListStore;
+        prototype._puzzlesTreeView = _DashboardWidget._puzzlesTreeView;
 
         prototype.connectSignalsAndChildren =
             _DashboardWidget.connectSignalsAndChildren;
@@ -52,6 +57,8 @@ DashboardWidget = new GType(_DashboardWidget = {
             _DashboardWidget._onPuzzleSetSelectionChanged;
         prototype._scanForPuzzles =
             _DashboardWidget._scanForPuzzles;
+        prototype._normalizePuzzleName =
+            _DashboardWidget._normalizePuzzleName;
     },
 
     init: function() {
@@ -72,6 +79,11 @@ DashboardWidget = new GType(_DashboardWidget = {
             builder.get_object("puzzle_sets_liststore");
         this._puzzleSetsTreeView =
             builder.get_object("puzzle_sets_treeview");
+
+        this._puzzlesListStore =
+            builder.get_object("puzzles_liststore");
+        this._puzzlesTreeView =
+            builder.get_object("puzzles_treeview");
     },
 
     _onRealize: function() {
@@ -157,6 +169,8 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _scanForPuzzles: function(puzzleSetPath) {
+        this._puzzlesListStore.clear();
+
         var files = this._getFilesInDirectory(puzzleSetPath,
             function (directoryPath, fileInfo) {
                 var accept = Gio.content_type_is_a(fileInfo.get_content_type(),
@@ -164,8 +178,27 @@ DashboardWidget = new GType(_DashboardWidget = {
                 return accept;
             }
         );
-        for (var i = 0; i < files.length; ++i) {
-            print(files[i].displayName);
+
+        for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
+            var displayName = this._normalizePuzzleName(
+                                  files[rowNumber].displayName);
+
+            var newRow = this._puzzlesListStore.append();
+            NonogramIO.list_store_set_value(this._puzzlesListStore,
+                                            rowNumber.toString(),
+                                            0,
+                                            GObject.TYPE_STRING,
+                                            displayName);
+
+            NonogramIO.list_store_set_value(this._puzzlesListStore,
+                                            rowNumber.toString(),
+                                            1,
+                                            GObject.TYPE_STRING,
+                                            files[rowNumber].absolutePath);
         }
+    },
+
+    _normalizePuzzleName: function(puzzleName) {
+        return puzzleName.replace(new RegExp("\\.[^.]*$"), "");
     }
 });
