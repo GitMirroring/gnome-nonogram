@@ -114,7 +114,8 @@ DashboardWidget = new GType(_DashboardWidget = {
         var directory = Gio.file_new_for_path(directoryPath);
         var attributes = Gio.FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME + ","
                        + Gio.FILE_ATTRIBUTE_STANDARD_NAME + ","
-                       + Gio.FILE_ATTRIBUTE_STANDARD_TYPE;
+                       + Gio.FILE_ATTRIBUTE_STANDARD_TYPE + ","
+                       + Gio.FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE;
         var enumerator = directory.enumerate_children(attributes, 0);
 
         var files = [];
@@ -156,7 +157,13 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _scanForPuzzles: function(puzzleSetPath) {
-        var files = this._getFilesInDirectory(puzzleSetPath);
+        var files = this._getFilesInDirectory(puzzleSetPath,
+            function (directoryPath, fileInfo) {
+                var accept = Gio.content_type_is_a(fileInfo.get_content_type(),
+                                                   "image/*");
+                return accept;
+            }
+        );
         for (var i = 0; i < files.length; ++i) {
             print(files[i].displayName);
         }
