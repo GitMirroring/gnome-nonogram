@@ -27,3 +27,8 @@ SUBDIRS = \
 	__Default \
 	__Tutorial \
 	$(NULL)
+
+noinst_DATA = \
+	README \
+	$(NULL)
+
