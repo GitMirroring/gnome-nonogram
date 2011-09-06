@@ -146,11 +146,11 @@ ClueTable = new GType(_ClueTable = {
 
             for (var clueIndex = 0; clueIndex < this._maxClueLineLength; ++clueIndex) {
                 var labelText = " ";
-                var index = clueIndex - this._maxClueLineLength + array.length;
-                if (index >= 0) {
-                    labelText = array[index].count.toString();
+                var arrayIndex = clueIndex - this._maxClueLineLength + array.length;
+                if (arrayIndex >= 0) {
+                    labelText = array[arrayIndex].count.toString();
 
-                    var labelColor = array[index].color.toString(16);
+                    var labelColor = array[arrayIndex].color.toString(16);
                     labelColor = "00000000".slice(0, -labelColor.length)
                                     + labelColor;
                     labelColor = labelColor.slice(0, -2);
