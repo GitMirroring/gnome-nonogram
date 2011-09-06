@@ -44,8 +44,8 @@ function main() {
     Gtk.init(Seed.argv);
 
     builder = new Gtk.Builder();
-    builder.add_from_file(Config.datadir + "/actions.ui");
-    builder.add_from_file(Config.datadir + "/main-window.ui");
+    builder.add_from_file(Config.uidatadir + "/actions.ui");
+    builder.add_from_file(Config.uidatadir + "/main-window.ui");
 
     window = builder.get_object("mainwindow");
     window.connectSignalsAndChildren(builder);

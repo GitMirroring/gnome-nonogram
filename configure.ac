@@ -45,6 +45,7 @@ AC_OUTPUT([
     data/puzzles/Makefile
     data/puzzles/__Default/Makefile
     data/puzzles/__Tutorial/Makefile
+    data/ui/Makefile
     src/seed/Makefile
     src/Makefile
 ])

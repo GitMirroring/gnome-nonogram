@@ -26,14 +26,5 @@ NULL =
 SUBDIRS = \
 	icons \
 	puzzles \
-	$(NULL)
-
-dist_pkgdata_DATA = \
-	about-dialog.ui \
-	actions.ui \
-	dashboard-view.ui \
-	game-view.ui \
-	main-window.ui \
-	puzzle-end-dialog.ui \
-	toolbar.ui \
+	ui \
 	$(NULL)
