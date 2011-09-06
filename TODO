@@ -2,7 +2,6 @@
 - Change puzzle solved condition to use clues instead of loaded image
 - Compile with -Wall and -Werror
 - See if we can make a macro for seed exceptions
-- Cleanup UI files and remove needless entries
 - Move file chooser dialog into ui file
 - Fix GTK warning
 - Fix error when clicking on empty drawing area
