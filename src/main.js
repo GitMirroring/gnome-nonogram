@@ -29,7 +29,7 @@ const GtkBuilder = imports.gtkbuilder; // Seed fixes for GtkBuilder
 const Config = imports.config;
 
 // Adding path to enable loading nonogram io seed module
-imports.searchPath.unshift(Config.libdir);
+imports.searchPath.unshift(Config.libDir);
 
 const MainWindow = imports.mainwindow;
 const GameWidget = imports.gamewidget;
@@ -44,8 +44,8 @@ function main() {
     Gtk.init(Seed.argv);
 
     builder = new Gtk.Builder();
-    builder.add_from_file(Config.uidatadir + "/actions.ui");
-    builder.add_from_file(Config.uidatadir + "/main-window.ui");
+    builder.add_from_file(Config.uiDataDir + "/actions.ui");
+    builder.add_from_file(Config.uiDataDir + "/main-window.ui");
 
     window = builder.get_object("mainwindow");
     window.connectSignalsAndChildren(builder);

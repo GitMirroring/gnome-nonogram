@@ -85,18 +85,18 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _acquireChildren: function(builder) {
-        builder.add_from_file(Config.uidatadir + "/toolbar.ui");
+        builder.add_from_file(Config.uiDataDir + "/toolbar.ui");
         var toolbar = builder.get_object("toolbar");
         var mainVBox = builder.get_object("main_vbox");
         mainVBox.pack_start(toolbar, false, false, 0);
 
         this._viewNotebook = builder.get_object("view_notebook");
 
-        builder.add_from_file(Config.uidatadir + "/dashboard-view.ui");
+        builder.add_from_file(Config.uiDataDir + "/dashboard-view.ui");
         this._dashboardWidget = builder.get_object("dashboardwidget");
         this._viewNotebook.append_page(this._dashboardWidget);
 
-        builder.add_from_file(Config.uidatadir + "/game-view.ui");
+        builder.add_from_file(Config.uiDataDir + "/game-view.ui");
         var gameViewVBox = builder.get_object("game_view_vbox");
         this._viewNotebook.append_page(gameViewVBox);
 
@@ -104,7 +104,7 @@ MainWindow = new GType(_MainWindow = {
 
         this._gameWidget = builder.get_object("gamewidget");
 
-        builder.add_from_file(Config.uidatadir + "/about-dialog.ui");
+        builder.add_from_file(Config.uiDataDir + "/about-dialog.ui");
         this._aboutDialog = builder.get_object("aboutdialog");
         this._aboutDialog.version = Config.version;
         this._aboutDialog.transient_for = this;

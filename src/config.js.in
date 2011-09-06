@@ -23,8 +23,8 @@
 
 // %GENERATED_FILE_WARNING% // To put a warning in the output file
 
-const datadir = "%pkgdatadir%";
-const uidatadir = datadir + "/ui";
+const dataDir = "%pkgdatadir%";
+const uiDataDir = dataDir + "/ui";
 
-const libdir = "%pkglibdir%";
+const libDir = "%pkglibdir%";
 const version = "%VERSION%";
