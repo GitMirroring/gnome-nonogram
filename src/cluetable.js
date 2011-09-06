@@ -53,6 +53,7 @@ ClueTable = new GType(_ClueTable = {
 
         prototype.setSolutionPuzzlePixels = _ClueTable.setSolutionPuzzlePixels;
         prototype._resize = _ClueTable._resize;
+        prototype._addLabel = _ClueTable._addLabel;
         prototype._generateClues = _ClueTable._generateClues;
         prototype._generateSingleLineClues = _ClueTable._generateSingleLineClues;
         prototype._populateClues = _ClueTable._populateClues;
@@ -96,6 +97,10 @@ ClueTable = new GType(_ClueTable = {
         // Virtual function: override in derived class
     },
 
+    _addLabel: function(label, clueLineIndex, clueIndex) {
+        // Virtual function: override in derived class
+    },
+
     _generateClues: function() {
         // Virtual function: override in derived class
         this._clues = null;
@@ -136,12 +141,12 @@ ClueTable = new GType(_ClueTable = {
     },
 
     _populateClues: function() {
-        for (var i = 0; i < this._numClueLines; ++i) {
-            var array = this._clues[i];
+        for (var clueLineIndex = 0; clueLineIndex < this._numClueLines; ++clueLineIndex) {
+            var array = this._clues[clueLineIndex];
 
-            for (var j = 0; j < this._maxClueLineLength; ++j) {
+            for (var clueIndex = 0; clueIndex < this._maxClueLineLength; ++clueIndex) {
                 var labelText = " ";
-                var index = j - this._maxClueLineLength + array.length;
+                var index = clueIndex - this._maxClueLineLength + array.length;
                 if (index >= 0) {
                     labelText = array[index].count.toString();
 
@@ -163,22 +168,7 @@ ClueTable = new GType(_ClueTable = {
                                               use_markup: true
                                           });
 
-                // Assuming orientation == "horizontal" by default
-                var row = j;
-                var col = i;
-
-                if (this.orientation == "vertical") {
-                    row = i;
-                    col = j;
-                }
-
-                this.attach(label,
-                            row, row+1, col, col+1,
-                            Gtk.AttachOptions.EXPAND |
-                            Gtk.AttachOptions.FILL,
-                            Gtk.AttachOptions.EXPAND |
-                            Gtk.AttachOptions.FILL,
-                            0, 0);
+                this._addLabel(label, clueLineIndex, clueIndex);
             }
         }
     }
@@ -188,15 +178,29 @@ RowClueTable = new GType(_RowClueTable = {
     parent: ClueTable.type,
     name: "RowClueTable",
     class_init: function(klass, prototype) {
-        prototype.orientation = "horizontal";
         prototype.labelTextXAlign = 1.0;
 
         prototype._resize = _RowClueTable._resize;
+        prototype._addLabel = _RowClueTable._addLabel;
         prototype._generateClues = _RowClueTable._generateClues;
     },
 
     _resize: function() {
         this.resize(this._numClueLines, this._maxClueLineLength);
+    },
+
+    _addLabel: function(label, clueLineIndex, clueIndex) {
+        var x = clueIndex;
+        var y = clueLineIndex;
+
+        this.attach(label,
+                    x, x + 1,
+                    y, y + 1,
+                    Gtk.AttachOptions.EXPAND |
+                    Gtk.AttachOptions.FILL,
+                    Gtk.AttachOptions.EXPAND |
+                    Gtk.AttachOptions.FILL,
+                    0, 0);
     },
 
     _generateClues: function() {
@@ -215,15 +219,29 @@ ColumnClueTable = new GType(_ColumnClueTable = {
     parent: ClueTable.type,
     name: "ColumnClueTable",
     class_init: function(klass, prototype) {
-        prototype.orientation = "vertical";
         prototype.labelTextXAlign = 0.5;
 
         prototype._resize = _ColumnClueTable._resize;
+        prototype._addLabel = _ColumnClueTable._addLabel;
         prototype._generateClues = _ColumnClueTable._generateClues;
     },
 
     _resize: function() {
         this.resize(this._maxClueLineLength, this._numClueLines);
+    },
+
+    _addLabel: function(label, clueLineIndex, clueIndex) {
+        var x = clueLineIndex;
+        var y = clueIndex;
+
+        this.attach(label,
+                    x, x + 1,
+                    y, y + 1,
+                    Gtk.AttachOptions.EXPAND |
+                    Gtk.AttachOptions.FILL,
+                    Gtk.AttachOptions.EXPAND |
+                    Gtk.AttachOptions.FILL,
+                    0, 0);
     },
 
     _generateClues: function() {
