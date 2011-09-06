@@ -86,6 +86,7 @@ GameWidget = new GType(_GameWidget = {
         prototype._generateClues = _GameWidget._generateClues;
         prototype._generateRowClues = _GameWidget._generateRowClues;
         prototype._generateColumnClues = _GameWidget._generateColumnClues;
+        prototype._generateSingleLineClues = _GameWidget._generateSingleLineClues;
         prototype._updateClueTables = _GameWidget._updateClueTables;
         prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
         prototype._onPuzzleChanged = _GameWidget._onPuzzleChanged;
@@ -172,31 +173,8 @@ GameWidget = new GType(_GameWidget = {
     _generateRowClues: function(puzzlePixels) {
         var rowClues = [];
         for (var y = 0; y < this._numRows; ++y) {
-            var singleRowClues = [];
-            var currentColor = this._BACKGROUND_COLOR;
-            var currentCount = 0;
-
-            for (var x = 0; x < this._numColumns; ++x) {
-                if (puzzlePixels[y][x] == currentColor) {
-                    currentCount++;
-                }
-                else {
-                    if (currentColor != this._BACKGROUND_COLOR
-                        && currentColor != this._NO_COLOR) {
-                        singleRowClues.push({color: currentColor,
-                                             count: currentCount});
-                    }
-
-                    currentColor = puzzlePixels[y][x];
-                    currentCount = 1;
-                }
-            }
-
-            if (currentColor != this._BACKGROUND_COLOR
-                && currentColor != this._NO_COLOR) {
-                singleRowClues.push({color: currentColor,
-                                     count: currentCount});
-            }
+            var singleRowClues =
+                this._generateSingleLineClues(puzzlePixels, y, 0, 0, 1);
 
             rowClues.push(singleRowClues);
         }
@@ -207,36 +185,47 @@ GameWidget = new GType(_GameWidget = {
     _generateColumnClues: function(puzzlePixels) {
         var columnClues = [];
         for (var x = 0; x < this._numColumns; ++x) {
-            var singleColumnClues = [];
-            var currentColor = this._BACKGROUND_COLOR;
-            var currentCount = 0;
-
-            for (var y = 0; y < this._numRows; ++y) {
-                if (puzzlePixels[y][x] == currentColor) {
-                    currentCount++;
-                }
-                else {
-                    if (currentColor != this._BACKGROUND_COLOR
-                        && currentColor != this._NO_COLOR) {
-                        singleColumnClues.push({color: currentColor,
-                                                count: currentCount});
-                    }
-
-                    currentColor = puzzlePixels[y][x];
-                    currentCount = 1;
-                }
-            }
-
-            if (currentColor != this._BACKGROUND_COLOR
-                && currentColor != this._NO_COLOR) {
-                singleColumnClues.push({color: currentColor,
-                                        count: currentCount});
-            }
+            var singleColumnClues =
+                this._generateSingleLineClues(puzzlePixels, 0, x, 1, 0);
 
             columnClues.push(singleColumnClues);
         }
 
         return columnClues;
+    },
+
+    _generateSingleLineClues: function(puzzlePixels,
+                                       rowStart, columnStart,
+                                       rowIncrement, columnIncrement) {
+        var singleLineClues = [];
+        var currentColor = this._BACKGROUND_COLOR;
+        var currentCount = 0;
+
+        for (var x = columnStart, y = rowStart;
+            x < this._numColumns && y < this._numRows;
+            x += columnIncrement, y += rowIncrement) {
+            if (puzzlePixels[y][x] == currentColor) {
+                currentCount++;
+            }
+            else {
+                if (currentColor != this._BACKGROUND_COLOR
+                    && currentColor != this._NO_COLOR) {
+                    singleLineClues.push({color: currentColor,
+                                          count: currentCount});
+                }
+
+                currentColor = puzzlePixels[y][x];
+                currentCount = 1;
+            }
+        }
+
+        if (currentColor != this._BACKGROUND_COLOR
+            && currentColor != this._NO_COLOR) {
+            singleLineClues.push({color: currentColor,
+                                  count: currentCount});
+        }
+
+        return singleLineClues;
     },
 
     _updateClueTables: function() {
