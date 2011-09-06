@@ -48,6 +48,7 @@
         </child>
         <child>
           <object class="ColumnClueTable" id="columncluetable">
+            <property name="homogeneous">True</property>
           </object>
           <packing>
             <property name="left_attach">1</property>
@@ -58,6 +59,7 @@
         <child>
           <object class="RowClueTable" id="rowcluetable">
             <property name="column_spacing">10</property>
+            <property name="homogeneous">True</property>
           </object>
           <packing>
             <property name="top_attach">1</property>
