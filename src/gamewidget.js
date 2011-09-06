@@ -181,18 +181,22 @@ GameWidget = new GType(_GameWidget = {
                     currentCount++;
                 }
                 else {
-                    if (currentColor != this._BACKGROUND_COLOR)
+                    if (currentColor != this._BACKGROUND_COLOR
+                        && currentColor != this._NO_COLOR) {
                         singleRowClues.push({color: currentColor,
                                              count: currentCount});
+                    }
 
                     currentColor = puzzlePixels[y][x];
                     currentCount = 1;
                 }
             }
 
-            if (currentColor != this._BACKGROUND_COLOR)
+            if (currentColor != this._BACKGROUND_COLOR
+                && currentColor != this._NO_COLOR) {
                 singleRowClues.push({color: currentColor,
                                      count: currentCount});
+            }
 
             rowClues.push(singleRowClues);
         }
@@ -212,18 +216,22 @@ GameWidget = new GType(_GameWidget = {
                     currentCount++;
                 }
                 else {
-                    if (currentColor != this._BACKGROUND_COLOR)
+                    if (currentColor != this._BACKGROUND_COLOR
+                        && currentColor != this._NO_COLOR) {
                         singleColumnClues.push({color: currentColor,
                                                 count: currentCount});
+                    }
 
                     currentColor = puzzlePixels[y][x];
                     currentCount = 1;
                 }
             }
 
-            if (currentColor != this._BACKGROUND_COLOR)
+            if (currentColor != this._BACKGROUND_COLOR
+                && currentColor != this._NO_COLOR) {
                 singleColumnClues.push({color: currentColor,
                                         count: currentCount});
+            }
 
             columnClues.push(singleColumnClues);
         }
