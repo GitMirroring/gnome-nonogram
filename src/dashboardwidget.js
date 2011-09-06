@@ -97,7 +97,7 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _onRealize: function() {
-        this._scanForPuzzleSets(Config.dataDir + "/puzzles/");
+        this._scanForPuzzleSets(Config.puzzlesDataDir);
     },
 
     _scanForPuzzleSets: function(directoryPath) {
@@ -190,7 +190,7 @@ DashboardWidget = new GType(_DashboardWidget = {
         );
 
         var pixbuf = new GdkPixbuf.Pixbuf.from_file(
-            Config.dataDir + "/icons/unsolved-puzzle.png");
+            Config.iconsDataDir + "/unsolved-puzzle.png");
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
             var displayName = this._normalizePuzzleName(
                                   files[rowNumber].displayName);

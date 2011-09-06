@@ -25,6 +25,8 @@
 
 const dataDir = "%pkgdatadir%";
 const uiDataDir = dataDir + "/ui";
+const puzzlesDataDir = dataDir + "/puzzles";
+const iconsDataDir = dataDir + "/icons";
 
 const libDir = "%pkglibdir%";
 const version = "%VERSION%";
