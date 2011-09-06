@@ -52,6 +52,7 @@ ClueTable = new GType(_ClueTable = {
         prototype._maxClueLineLength = _ClueTable._maxClueLineLength;
 
         prototype.setSolutionPuzzlePixels = _ClueTable.setSolutionPuzzlePixels;
+        prototype._resize = _ClueTable._resize;
         prototype._generateClues = _ClueTable._generateClues;
         prototype._generateSingleLineClues = _ClueTable._generateSingleLineClues;
         prototype._populateClues = _ClueTable._populateClues;
@@ -82,13 +83,7 @@ ClueTable = new GType(_ClueTable = {
                 this._maxClueLineLength = this._clues[i].length;
         }
 
-        // Resize
-        if (this.orientation == "vertical") {
-            this.resize(this._maxClueLineLength, this._numClueLines);
-        }
-        else {
-            this.resize(this._numClueLines, this._maxClueLineLength);
-        }
+        this._resize();
 
         // Create new children
         this._populateClues();
@@ -97,8 +92,12 @@ ClueTable = new GType(_ClueTable = {
         this.show_all();
     },
 
+    _resize: function() {
+        // Virtual function: override in derived class
+    },
+
     _generateClues: function() {
-        // Virtual function: override in child class
+        // Virtual function: override in derived class
         this._clues = null;
     },
 
@@ -192,7 +191,12 @@ RowClueTable = new GType(_RowClueTable = {
         prototype.orientation = "horizontal";
         prototype.labelTextXAlign = 1.0;
 
+        prototype._resize = _RowClueTable._resize;
         prototype._generateClues = _RowClueTable._generateClues;
+    },
+
+    _resize: function() {
+        this.resize(this._numClueLines, this._maxClueLineLength);
     },
 
     _generateClues: function() {
@@ -214,7 +218,12 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         prototype.orientation = "vertical";
         prototype.labelTextXAlign = 0.5;
 
+        prototype._resize = _ColumnClueTable._resize;
         prototype._generateClues = _ColumnClueTable._generateClues;
+    },
+
+    _resize: function() {
+        this.resize(this._maxClueLineLength, this._numClueLines);
     },
 
     _generateClues: function() {
