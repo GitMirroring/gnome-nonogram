@@ -54,10 +54,16 @@
       </object>
     </child>
     <child>
-      <object class="GtkIconView" id="puzzles_iconview">
-        <property name="model">puzzles_liststore</property>
-        <property name="text_column">0</property>
-        <property name="pixbuf_column">2</property>
+      <object class="GtkScrolledWindow" id="puzzles_scrolledwindow">
+        <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+        <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+        <child>
+          <object class="GtkIconView" id="puzzles_iconview">
+            <property name="model">puzzles_liststore</property>
+            <property name="text_column">0</property>
+            <property name="pixbuf_column">2</property>
+          </object>
+        </child>
       </object>
     </child>
   </object>
