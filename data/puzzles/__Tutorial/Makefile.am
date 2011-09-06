@@ -26,4 +26,5 @@ NULL =
 tutorialsetdir = $(pkgdatadir)/puzzles/__Tutorial
 
 dist_tutorialset_DATA = \
+	pale-blue-dot.png \
 	$(NULL)

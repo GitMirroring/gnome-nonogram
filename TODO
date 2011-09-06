@@ -5,3 +5,4 @@
 - Move file chooser dialog into ui file
 - Fix GTK warning
 - Fix error when clicking on empty drawing area
+- Re-evaluate having Makefiles under the puzzles sub-directories
