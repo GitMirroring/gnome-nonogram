@@ -83,10 +83,6 @@ GameWidget = new GType(_GameWidget = {
         prototype.restart = _GameWidget.restart;
         prototype._acquireChildren = _GameWidget._acquireChildren;
         prototype._listColorIndices = _GameWidget._listColorIndices;
-        prototype._generateClues = _GameWidget._generateClues;
-        prototype._generateRowClues = _GameWidget._generateRowClues;
-        prototype._generateColumnClues = _GameWidget._generateColumnClues;
-        prototype._generateSingleLineClues = _GameWidget._generateSingleLineClues;
         prototype._updateClueTables = _GameWidget._updateClueTables;
         prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
         prototype._onPuzzleChanged = _GameWidget._onPuzzleChanged;
@@ -147,7 +143,6 @@ GameWidget = new GType(_GameWidget = {
         this._numColumns = this._solutionPuzzlePixels[0].length;
 
         this._listColorIndices();
-        this._generateClues();
 
         this._updateClueTables();
         this._updatePixelGrid();
@@ -164,73 +159,11 @@ GameWidget = new GType(_GameWidget = {
         }
     },
 
-    _generateClues: function() {
-        this._rowClues = this._generateRowClues(this._solutionPuzzlePixels);
-        this._columnClues =
-            this._generateColumnClues(this._solutionPuzzlePixels);
-    },
-
-    _generateRowClues: function(puzzlePixels) {
-        var rowClues = [];
-        for (var y = 0; y < this._numRows; ++y) {
-            var singleRowClues =
-                this._generateSingleLineClues(puzzlePixels, y, 0, 0, 1);
-
-            rowClues.push(singleRowClues);
-        }
-
-        return rowClues;
-    },
-
-    _generateColumnClues: function(puzzlePixels) {
-        var columnClues = [];
-        for (var x = 0; x < this._numColumns; ++x) {
-            var singleColumnClues =
-                this._generateSingleLineClues(puzzlePixels, 0, x, 1, 0);
-
-            columnClues.push(singleColumnClues);
-        }
-
-        return columnClues;
-    },
-
-    _generateSingleLineClues: function(puzzlePixels,
-                                       rowStart, columnStart,
-                                       rowIncrement, columnIncrement) {
-        var singleLineClues = [];
-        var currentColor = this._BACKGROUND_COLOR;
-        var currentCount = 0;
-
-        for (var x = columnStart, y = rowStart;
-            x < this._numColumns && y < this._numRows;
-            x += columnIncrement, y += rowIncrement) {
-            if (puzzlePixels[y][x] == currentColor) {
-                currentCount++;
-            }
-            else {
-                if (currentColor != this._BACKGROUND_COLOR
-                    && currentColor != this._NO_COLOR) {
-                    singleLineClues.push({color: currentColor,
-                                          count: currentCount});
-                }
-
-                currentColor = puzzlePixels[y][x];
-                currentCount = 1;
-            }
-        }
-
-        if (currentColor != this._BACKGROUND_COLOR
-            && currentColor != this._NO_COLOR) {
-            singleLineClues.push({color: currentColor,
-                                  count: currentCount});
-        }
-
-        return singleLineClues;
-    },
-
     _updateClueTables: function() {
-        this._rowClueTable.setClues(this._rowClues);
-        this._columnClueTable.setClues(this._columnClues);
+        this._rowClueTable.setSolutionPuzzlePixels(
+            this._solutionPuzzlePixels);
+        this._columnClueTable.setSolutionPuzzlePixels(
+            this._solutionPuzzlePixels);
     },
 
     _updatePixelGrid: function() {
