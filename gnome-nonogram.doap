@@ -26,7 +26,7 @@
     <maintainer>
         <foaf:Person>
             <foaf:name>O S K Chaitanya</foaf:name>
-            <foaf:mbox rdf:resource="mailto:oskchaitanya@gmail.com" />
+            <foaf:mbox rdf:resource="mailto:osk@medhas.org" />
         </foaf:Person>
     </maintainer>
     <developer>
@@ -38,7 +38,7 @@
     <developer>
         <foaf:Person>
             <foaf:name>O S K Chaitanya</foaf:name>
-            <foaf:mbox rdf:resource="mailto:oskchaitanya@gmail.com" />
+            <foaf:mbox rdf:resource="mailto:osk@medhas.org" />
         </foaf:Person>
     </developer>
     <programming-language>JavaScript</programming-language>

@@ -2,10 +2,10 @@
 
 /*
 * Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
-* Copyright (C) 2011 O S K Chaitanya <oskchaitanya@gmail.com>.
+* Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
 *
 * Author: Sunil Mohan Adapa <sunil@medhas.org>
-*         O S K Chaitanya <oskchaitanya@gmail.com>
+*         O S K Chaitanya <osk@medhas.org>
 *
 * This file is part of GNOME Nonogram.
 *

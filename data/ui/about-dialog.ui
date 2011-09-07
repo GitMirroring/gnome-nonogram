@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
  Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
- Copyright (C) 2011 O S K Chaitanya <oskchaitanya@gmail.com>.
+ Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
 
  Author: Sunil Mohan Adapa <sunil@medhas.org>
-         O S K Chaitanya <oskchaitanya@gmail.com>
+         O S K Chaitanya <osk@medhas.org>
 
  This file is part of GNOME Nonogram.
 
@@ -35,7 +35,7 @@ GNOME Nonogram is distributed in the hope that it will be useful, but WITHOUT AN
 
 You should have received a copy of the GNU General Public License along with GNOME Nonogram. If not, see &lt;http://www.gnu.org/licenses/&gt;.
 </property>
-    <property name="authors">O S K Chaitanya &lt;oskchaitanya@gmail.com&gt;
+    <property name="authors">O S K Chaitanya &lt;osk@medhas.org&gt;
 Sunil Mohan Adapa &lt;sunil@medhas.org&gt;
 </property>
     <property name="wrap_license">True</property>
