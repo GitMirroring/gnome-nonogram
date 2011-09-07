@@ -95,6 +95,7 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._onDraw = _PixelGrid._onDraw;
         prototype._onButtonPress = _PixelGrid._onButtonPress;
         prototype._setPixelColor = _PixelGrid._setPixelColor;
+        prototype.revealRemaining = _PixelGrid.revealRemaining;
     },
 
     init: function() {
@@ -267,6 +268,17 @@ PixelGrid = new GType(_PixelGrid = {
                                       newColor: color}];
         pixelChanges.puzzlePixels = this._puzzlePixels;
         this.signal.puzzle_changed.emit(pixelChanges);
+    },
+
+    revealRemaining: function() {
+        for (var y = 0; y < this._numRows; ++y) {
+            for (var x = 0; x < this._numColumns; ++x) {
+                if (this._puzzlePixels[y][x] == this._NO_COLOR)
+                    this._puzzlePixels[y][x] = this._BACKGROUND_COLOR;
+            }
+        }
+
+        this.queue_draw();
     }
 });
 
