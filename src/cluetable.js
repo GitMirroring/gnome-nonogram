@@ -59,6 +59,7 @@ ClueTable = new GType(_ClueTable = {
             _ClueTable.allClueLinesAreSatisfied;
 
         prototype.setSolutionPuzzlePixels = _ClueTable.setSolutionPuzzlePixels;
+        prototype.reset = _ClueTable.reset;
         prototype._resize = _ClueTable._resize;
         prototype._addLabel = _ClueTable._addLabel;
         prototype._generateClues = _ClueTable._generateClues;
@@ -98,16 +99,7 @@ ClueTable = new GType(_ClueTable = {
         }
 
         // Reset satisfied flags
-        this.allClueLinesAreSatisfied = false;
-        this._clueLineIsSatisfied = [];
-        for (i = 0; i < this._numClueLines; ++i) {
-            // Rows and columns which are empty should are marked as
-            // satisfied by default
-            if (this._clues[i].length == 0)
-                this._clueLineIsSatisfied.push(true);
-            else
-                this._clueLineIsSatisfied.push(false);
-        }
+        this.reset();
 
         // Resize
         this._resize();
@@ -117,6 +109,19 @@ ClueTable = new GType(_ClueTable = {
 
         // Show the new children
         this.show_all();
+    },
+
+    reset: function() {
+        this.allClueLinesAreSatisfied = false;
+        this._clueLineIsSatisfied = [];
+        for (var i = 0; i < this._numClueLines; ++i) {
+            // Rows and columns which are empty should be marked as
+            // satisfied by default
+            if (this._clues[i].length == 0)
+                this._clueLineIsSatisfied.push(true);
+            else
+                this._clueLineIsSatisfied.push(false);
+        }
     },
 
     _resize: function() {

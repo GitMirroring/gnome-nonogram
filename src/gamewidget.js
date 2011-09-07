@@ -116,6 +116,9 @@ GameWidget = new GType(_GameWidget = {
 
     restart: function() {
         this._pixelGrid.reset();
+        this._pixelGrid.set_sensitive(true);
+        this._rowClueTable.reset();
+        this._columnClueTable.reset();
     },
 
     _acquireChildren: function(builder) {
