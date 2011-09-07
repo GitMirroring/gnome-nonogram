@@ -127,10 +127,23 @@ GameWidget = new GType(_GameWidget = {
         this._correctSolutionDialog =
             builder.get_object("correct_solution_dialog");
         this._correctSolutionDialog.transient_for = this.get_toplevel();
+        // TODO: Clean up this mess
+        var dashboardButton = this._correctSolutionDialog.add_button(
+            "Go to Dashboard", 0);
+        var dashboardAction = builder.get_object("switch_to_dashboard_action");
+        dashboardButton.set_use_action_appearance(false);
+        dashboardButton.set_related_action(dashboardAction);
+        var dashboardStockId = dashboardAction.get_stock_id();
+        var dashboardImage = new Gtk.Image.from_stock(dashboardStockId,
+                                                      Gtk.IconSize.BUTTON);
+        dashboardButton.set_image(dashboardImage);
+        this._correctSolutionDialog.add_button("gtk-close",
+                                               Gtk.ResponseType.CLOSE);
+
         this._incorrectSolutionDialog =
             builder.get_object("incorrect_solution_dialog");
         this._incorrectSolutionDialog.transient_for = this.get_toplevel();
-},
+    },
 
     _getPuzzleFile: function() {
         return this.__puzzleFile;
@@ -207,7 +220,6 @@ GameWidget = new GType(_GameWidget = {
 
         this._correctSolutionDialog.run();
         this._correctSolutionDialog.hide();
-        // TODO: disable puzzle interface
     },
 
     _onPuzzleIncorrectSolution: function() {

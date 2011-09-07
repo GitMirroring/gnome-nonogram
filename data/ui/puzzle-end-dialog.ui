@@ -28,7 +28,6 @@
     <property name="destroy_with_parent">True</property>
     <property name="type_hint">dialog</property>
     <property name="skip_taskbar_hint">True</property>
-    <property name="buttons">ok</property>
     <property name="text" translatable="yes">Congratulations!</property>
     <property name="secondary_text" translatable="yes">You have solved the puzzle!</property>
   </object>
