@@ -38,6 +38,7 @@ ClueTable = new GType(_ClueTable = {
     _clues: null,
     _numClueLines: null,
     _maxClueLineLength: null,
+    _clueLineIsSatisfied: [],
 
     class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _ClueTable._BACKGROUND_COLOR;
@@ -55,8 +56,13 @@ ClueTable = new GType(_ClueTable = {
         prototype._resize = _ClueTable._resize;
         prototype._addLabel = _ClueTable._addLabel;
         prototype._generateClues = _ClueTable._generateClues;
-        prototype._generateSingleLineClues = _ClueTable._generateSingleLineClues;
+        prototype._generateSingleLineClues =
+            _ClueTable._generateSingleLineClues;
+        prototype._generateSingleLineCluesOriented =
+            _ClueTable._generateSingleLineCluesOriented;
         prototype._populateClues = _ClueTable._populateClues;
+        prototype.onPuzzleChanged = _ClueTable.onPuzzleChanged;
+        prototype._onPuzzleLinesChanged = _ClueTable._onPuzzleLinesChanged;
     },
 
     init: function() {
@@ -68,6 +74,11 @@ ClueTable = new GType(_ClueTable = {
         this._numPixelColumns = this._solutionPuzzlePixels[0].length;
 
         this._generateClues();
+
+        this._clueLineIsSatisfied = [];
+        for (var i = 0; i < this._numClueLines; ++i) {
+            this._clueLineIsSatisfied.push(false);
+        }
 
         // Remove existing children
         this.foreach(
@@ -104,6 +115,10 @@ ClueTable = new GType(_ClueTable = {
     _generateClues: function() {
         // Virtual function: override in derived class
         this._clues = null;
+    },
+
+    _generateSingleLineCluesOriented: function () {
+        // Virtual function: override in derived class
     },
 
     _generateSingleLineClues: function(puzzlePixels,
@@ -171,6 +186,33 @@ ClueTable = new GType(_ClueTable = {
                 this._addLabel(label, clueLineIndex, clueIndex);
             }
         }
+    },
+
+    onPuzzleChanged: function(pixelGrid, pixelChanges) {
+        // Virtual function: override in derived class
+    },
+
+    _onPuzzleLinesChanged: function(puzzlePixels, changedLines) {
+        for (line in changedLines) {
+            // Keys of the hash are strings, we need integers
+            line = parseInt(line);
+            var singleLineClues =
+                this._generateSingleLineCluesOriented(puzzlePixels, line);
+
+            this._clueLineIsSatisfied[line] = true;
+            if (singleLineClues.length != this._clues[line].length) {
+                this._clueLineIsSatisfied[line] = false;
+                continue;
+            }
+
+            for (var i = 0; i < this._clues[line].length; ++i) {
+                if (this._clues[line][i].color != singleLineClues[i].color
+                    || this._clues[line][i].count != singleLineClues[i].count) {
+                    this._clueLineIsSatisfied[line] = false;
+                    break;
+                }
+            }
+        }
     }
 });
 
@@ -183,6 +225,9 @@ RowClueTable = new GType(_RowClueTable = {
         prototype._resize = _RowClueTable._resize;
         prototype._addLabel = _RowClueTable._addLabel;
         prototype._generateClues = _RowClueTable._generateClues;
+        prototype._generateSingleLineCluesOriented =
+            _RowClueTable._generateSingleLineCluesOriented;
+        prototype.onPuzzleChanged = _RowClueTable.onPuzzleChanged;
     },
 
     _resize: function() {
@@ -207,11 +252,28 @@ RowClueTable = new GType(_RowClueTable = {
         this._clues = [];
         for (var y = 0; y < this._numPixelRows; ++y) {
             var singleRowClues =
-                this._generateSingleLineClues(this._solutionPuzzlePixels,
-                                              y, 0, 0, 1);
+                this._generateSingleLineCluesOriented(
+                    this._solutionPuzzlePixels, y);
 
             this._clues.push(singleRowClues);
         }
+    },
+
+    _generateSingleLineCluesOriented: function(puzzlePixels, line) {
+        return this._generateSingleLineClues(puzzlePixels, line, 0, 0, 1);
+    },
+
+    onPuzzleChanged: function(pixelGrid, pixelChanges) {
+        var changeArray = pixelChanges.changeArray;
+
+        var changedLines = {};
+        changeArray.forEach(
+            function (change) {
+                changedLines[change.y] = true;
+            }
+        );
+
+        this._onPuzzleLinesChanged(pixelChanges.puzzlePixels, changedLines);
     }
 });
 
@@ -224,6 +286,9 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         prototype._resize = _ColumnClueTable._resize;
         prototype._addLabel = _ColumnClueTable._addLabel;
         prototype._generateClues = _ColumnClueTable._generateClues;
+        prototype._generateSingleLineCluesOriented =
+            _ColumnClueTable._generateSingleLineCluesOriented;
+        prototype.onPuzzleChanged = _ColumnClueTable.onPuzzleChanged;
     },
 
     _resize: function() {
@@ -248,10 +313,27 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         this._clues = [];
         for (var x = 0; x < this._numPixelColumns; ++x) {
             var singleColumnClues =
-                this._generateSingleLineClues(this._solutionPuzzlePixels,
-                                              0, x, 1, 0);
+                this._generateSingleLineCluesOriented(
+                    this._solutionPuzzlePixels, x);
 
             this._clues.push(singleColumnClues);
         }
+    },
+
+    _generateSingleLineCluesOriented: function(puzzlePixels, line) {
+        return this._generateSingleLineClues(puzzlePixels, 0, line, 1, 0);
+    },
+
+    onPuzzleChanged: function(pixelGrid, pixelChanges) {
+        var changeArray = pixelChanges.changeArray;
+
+        var changedLines = {};
+        changeArray.forEach(
+            function (change) {
+                changedLines[change.x] = true;
+            }
+        );
+
+        this._onPuzzleLinesChanged(pixelChanges.puzzlePixels, changedLines);
     }
 });

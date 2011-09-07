@@ -85,7 +85,6 @@ GameWidget = new GType(_GameWidget = {
         prototype._listColorIndices = _GameWidget._listColorIndices;
         prototype._updateClueTables = _GameWidget._updateClueTables;
         prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
-        prototype._onPuzzleChanged = _GameWidget._onPuzzleChanged;
         prototype._onPuzzleFull = _GameWidget._onPuzzleFull;
         prototype._isPuzzleSolved = _GameWidget._isPuzzleSolved;
         prototype._onPuzzleSolved = _GameWidget._onPuzzleSolved;
@@ -100,7 +99,10 @@ GameWidget = new GType(_GameWidget = {
         this._acquireChildren(builder);
 
         this._pixelGrid.signal.puzzle_changed.connect(
-            Lang.bind(this, this._onPuzzleChanged));
+            Lang.bind(this._rowClueTable, this._rowClueTable.onPuzzleChanged));
+        this._pixelGrid.signal.puzzle_changed.connect(
+            Lang.bind(this._columnClueTable,
+                      this._columnClueTable.onPuzzleChanged));
         this._pixelGrid.signal.puzzle_full.connect(
             Lang.bind(this, this._onPuzzleFull));
     },
@@ -174,13 +176,6 @@ GameWidget = new GType(_GameWidget = {
                 break;
             }
         }
-    },
-
-    _onPuzzleChanged: function() {
-        var isPuzzleSolved = this._isPuzzleSolved();
-
-        if (isPuzzleSolved)
-            this._onPuzzleSolved();
     },
 
     _onPuzzleFull: function() {

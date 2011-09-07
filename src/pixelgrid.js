@@ -51,8 +51,13 @@ PixelGrid = new GType(_PixelGrid = {
     ],
 
     signals: [
-        {name: "puzzle_changed"},
-        {name: "puzzle_full"}
+        {
+            name: "puzzle_changed",
+            parameters: [GObject.TYPE_OBJECT]
+        },
+        {
+            name: "puzzle_full"
+        }
     ],
 
     _UNKNOWN_PIXEL_COLOR: 0x7f7f7fff,
@@ -254,6 +259,17 @@ PixelGrid = new GType(_PixelGrid = {
         if (this._unknownPixelsCount == 0)
             this.signal.puzzle_full.emit();
 
-        this.signal.puzzle_changed.emit();
+        var pixelChanges = new PixelChanges();
+        pixelChanges.changeArray = [{ x: column,
+                                      y: row,
+                                      prevColor: prevColor,
+                                      newColor: color}];
+        pixelChanges.puzzlePixels = this._puzzlePixels;
+        this.signal.puzzle_changed.emit(pixelChanges);
     }
+});
+
+PixelChanges = new GType(_PixelChanges = {
+    parent: GObject.TYPE_OBJECT,
+    name: "PixelChanges"
 });
