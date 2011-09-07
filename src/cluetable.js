@@ -82,12 +82,6 @@ ClueTable = new GType(_ClueTable = {
 
         this._generateClues();
 
-        this._allClueLinesAreSatisfied = false;
-        this._clueLineIsSatisfied = [];
-        for (var i = 0; i < this._numClueLines; ++i) {
-            this._clueLineIsSatisfied.push(false);
-        }
-
         // Remove existing children
         this.foreach(
             function(child) {
@@ -103,6 +97,19 @@ ClueTable = new GType(_ClueTable = {
                 this._maxClueLineLength = this._clues[i].length;
         }
 
+        // Reset satisfied flags
+        this.allClueLinesAreSatisfied = false;
+        this._clueLineIsSatisfied = [];
+        for (i = 0; i < this._numClueLines; ++i) {
+            // Rows and columns which are empty should are marked as
+            // satisfied by default
+            if (this._clues[i].length == 0)
+                this._clueLineIsSatisfied.push(true);
+            else
+                this._clueLineIsSatisfied.push(false);
+        }
+
+        // Resize
         this._resize();
 
         // Create new children
