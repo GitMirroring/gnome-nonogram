@@ -38,6 +38,8 @@ MainWindow = new GType(_MainWindow = {
     _dashboardWidget: null,
     _gameWidget: null,
     _viewNotebook: null,
+    _switchToDashboardAction: null,
+    _restartGameAction: null,
 
     class_init: function(klass, prototype) {
         prototype._DASHBOARD_VIEW_PAGE = _MainWindow._DASHBOARD_VIEW_PAGE;
@@ -47,6 +49,9 @@ MainWindow = new GType(_MainWindow = {
         prototype._dashboardWidget = _MainWindow._dashboardWidget;
         prototype._gameWidget = _MainWindow._gameWidget;
         prototype._viewNotebook = _MainWindow._viewNotebook;
+        prototype._switchToDashboardAction =
+            _MainWindow._switchToDashboardAction;
+        prototype._restartGameAction = _MainWindow._restartGameAction;
 
         prototype.connectSignalsAndChildren =
             _MainWindow.connectSignalsAndChildren;
@@ -100,14 +105,18 @@ MainWindow = new GType(_MainWindow = {
         var gameViewVBox = builder.get_object("game_view_vbox");
         this._viewNotebook.append_page(gameViewVBox);
 
-        this._viewNotebook.set_current_page(0);
-
         this._gameWidget = builder.get_object("gamewidget");
 
         builder.add_from_file(Config.uiDataDir + "/about-dialog.ui");
         this._aboutDialog = builder.get_object("aboutdialog");
         this._aboutDialog.version = Config.version;
         this._aboutDialog.transient_for = this;
+
+        this._switchToDashboardAction =
+            builder.get_object("switch_to_dashboard_action");
+        this._restartGameAction = builder.get_object("restart_game_action");
+
+        this._switchToDashboardView();
     },
 
     _about: function() {
@@ -144,10 +153,14 @@ MainWindow = new GType(_MainWindow = {
 
     _switchToGameView: function() {
         this._viewNotebook.set_current_page(this._GAME_VIEW_PAGE);
+        this._switchToDashboardAction.set_visible(true);
+        this._restartGameAction.set_visible(true);
     },
 
     _switchToDashboardView: function() {
         this._viewNotebook.set_current_page(this._DASHBOARD_VIEW_PAGE);
+        this._switchToDashboardAction.set_visible(false);
+        this._restartGameAction.set_visible(false);
     },
 
     _onPuzzleActivated: function(object, puzzleFile) {
