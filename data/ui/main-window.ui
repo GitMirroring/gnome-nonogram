@@ -71,6 +71,8 @@
                         <property name="label" translatable="yes">_Continue</property>
                         <property name="use_underline">True</property>
                         <property name="image">continue_image</property>
+                        <property name="visible">False</property>
+                        <property name="no_show_all">True</property>
                       </object>
                     </child>
                     <child>
@@ -98,6 +100,8 @@
               <object class="GtkMenuItem" id="settings_menuitem">
                 <property name="label" translatable="yes">_Settings</property>
                 <property name="use_underline">True</property>
+                <property name="visible">False</property>
+                <property name="no_show_all">True</property>
                 <child type="submenu">
                   <object class="GtkMenu" id="settings_menu">
                     <child>
