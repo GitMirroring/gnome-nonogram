@@ -90,6 +90,8 @@ GameWidget = new GType(_GameWidget = {
         prototype._onPuzzleSolved = _GameWidget._onPuzzleSolved;
         prototype._onPuzzleIncorrectSolution =
             _GameWidget._onPuzzleIncorrectSolution;
+        prototype._onClueTableAllCluesSatisfied =
+            _GameWidget._onClueTableAllCluesSatisfied;
     },
 
     init: function() {
@@ -105,6 +107,11 @@ GameWidget = new GType(_GameWidget = {
                       this._columnClueTable.onPuzzleChanged));
         this._pixelGrid.signal.puzzle_full.connect(
             Lang.bind(this, this._onPuzzleFull));
+
+        this._rowClueTable.signal.all_clues_satisfied.connect(
+            Lang.bind(this, this._onClueTableAllCluesSatisfied));
+        this._columnClueTable.signal.all_clues_satisfied.connect(
+            Lang.bind(this, this._onClueTableAllCluesSatisfied));
     },
 
     restart: function() {
@@ -184,20 +191,12 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _isPuzzleSolved: function() {
-        var puzzlePixels = this._pixelGrid.puzzlePixels;
-
-        for (var y = 0; y < this._numRows; ++y) {
-            for (var x = 0; x < this._numColumns; ++x) {
-                if (this._solutionPuzzlePixels[y][x] == this._BACKGROUND_COLOR
-                    && puzzlePixels[y][x] == this._NO_COLOR)
-                    continue;
-
-                if (this._solutionPuzzlePixels[y][x] != puzzlePixels[y][x])
-                    return false;
-            }
+        if (this._rowClueTable.allClueLinesAreSatisfied &&
+            this._columnClueTable.allClueLinesAreSatisfied) {
+            return true;
         }
 
-        return true;
+        return false;
     },
 
     _onPuzzleSolved: function() {
@@ -214,5 +213,10 @@ GameWidget = new GType(_GameWidget = {
 
         this._incorrectSolutionDialog.run();
         this._incorrectSolutionDialog.hide();
+    },
+
+    _onClueTableAllCluesSatisfied: function() {
+        if (this._isPuzzleSolved())
+            this._onPuzzleSolved();
     }
 });

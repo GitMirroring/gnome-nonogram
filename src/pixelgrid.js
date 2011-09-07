@@ -51,12 +51,13 @@ PixelGrid = new GType(_PixelGrid = {
     ],
 
     signals: [
+        // Maintain this order to work around argument count bug in seed
+        {
+            name: "puzzle_full"
+        },
         {
             name: "puzzle_changed",
             parameters: [GObject.TYPE_OBJECT]
-        },
-        {
-            name: "puzzle_full"
         }
     ],
 

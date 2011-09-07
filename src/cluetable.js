@@ -28,6 +28,8 @@ ClueTable = new GType(_ClueTable = {
     parent: Gtk.Table.type,
     name: "ClueTable",
 
+    signals: [{name: "all_clues_satisfied"}],
+
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: -1,
 
@@ -39,6 +41,7 @@ ClueTable = new GType(_ClueTable = {
     _numClueLines: null,
     _maxClueLineLength: null,
     _clueLineIsSatisfied: [],
+    allClueLinesAreSatisfied: false,
 
     class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _ClueTable._BACKGROUND_COLOR;
@@ -51,6 +54,9 @@ ClueTable = new GType(_ClueTable = {
         prototype._clues = _ClueTable._clues;
         prototype._numClueLines = _ClueTable._numClueLines;
         prototype._maxClueLineLength = _ClueTable._maxClueLineLength;
+        prototype._clueLineIsSatisfied = _ClueTable._clueLineIsSatisfied;
+        prototype.allClueLinesAreSatisfied =
+            _ClueTable.allClueLinesAreSatisfied;
 
         prototype.setSolutionPuzzlePixels = _ClueTable.setSolutionPuzzlePixels;
         prototype._resize = _ClueTable._resize;
@@ -63,6 +69,7 @@ ClueTable = new GType(_ClueTable = {
         prototype._populateClues = _ClueTable._populateClues;
         prototype.onPuzzleChanged = _ClueTable.onPuzzleChanged;
         prototype._onPuzzleLinesChanged = _ClueTable._onPuzzleLinesChanged;
+        prototype._checkFinish = _ClueTable._checkFinish;
     },
 
     init: function() {
@@ -75,6 +82,7 @@ ClueTable = new GType(_ClueTable = {
 
         this._generateClues();
 
+        this._allClueLinesAreSatisfied = false;
         this._clueLineIsSatisfied = [];
         for (var i = 0; i < this._numClueLines; ++i) {
             this._clueLineIsSatisfied.push(false);
@@ -193,7 +201,7 @@ ClueTable = new GType(_ClueTable = {
     },
 
     _onPuzzleLinesChanged: function(puzzlePixels, changedLines) {
-        for (line in changedLines) {
+        for (var line in changedLines) {
             // Keys of the hash are strings, we need integers
             line = parseInt(line);
             var singleLineClues =
@@ -213,6 +221,19 @@ ClueTable = new GType(_ClueTable = {
                 }
             }
         }
+    },
+
+    _checkFinish: function() {
+        this.allClueLinesAreSatisfied = true;
+        for (var i = 0; i < this._clueLineIsSatisfied.length; ++i) {
+            if (this._clueLineIsSatisfied[i] == false) {
+                this.allClueLinesAreSatisfied = false;
+                break;
+            }
+        }
+
+        if (this.allClueLinesAreSatisfied)
+            this.signal.all_clues_satisfied.emit();
     }
 });
 
@@ -274,6 +295,8 @@ RowClueTable = new GType(_RowClueTable = {
         );
 
         this._onPuzzleLinesChanged(pixelChanges.puzzlePixels, changedLines);
+
+        this._checkFinish();
     }
 });
 
@@ -335,5 +358,7 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         );
 
         this._onPuzzleLinesChanged(pixelChanges.puzzlePixels, changedLines);
+
+        this._checkFinish();
     }
 });
