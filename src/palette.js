@@ -48,7 +48,7 @@ Palette = new GType(_Palette = {
         // add button for "unknown" pixel color
         button = new PaletteButton();
         button.set_label("unknown");
-        button.color = 0x7f7f7fff;
+        button.setColor(0x7f7f7fff);
         button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
         this.pack_start(button, true, true);
 
@@ -56,7 +56,7 @@ Palette = new GType(_Palette = {
         for(color in colorIndices) {
             button = new PaletteButton();
             button.set_label(color);
-            button.color = parseInt(color);
+            button.setColor(parseInt(color));
             button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
             this.pack_start(button, true, true);
             this.show_all();
@@ -64,45 +64,33 @@ Palette = new GType(_Palette = {
     },
 
     _onButtonClicked: function(button) {
-        print("color clicked: " + button.color.toString(16))
+        print("color clicked: " + button.getColor().toString(16))
     }
 });
 
+// TODO: See if we can make a property called "color" with a setter and getter.
+//       Attempting to do this has caused mysterious crashes at the moment.
 PaletteButton = new GType(_PaletteButton = {
     parent: Gtk.Button.type,
     name: "PaletteButton",
-    properties: [
-        {
-            name: "color",
-            type: GObject.TYPE_UINT,
-            default_value: 0xffffffff,
-            minimum_value: 0xff,
-            maximum_value: 0xffffffff,
-            flags: GObject.ParamFlags.READABLE
-                 | GObject.ParamFlags.WRITABLE
-                 | GObject.ParamFlags.CONSTRUCT
-        }
-    ],
 
     __color: null,
 
     class_init: function(klass, prototype) {
-        prototype.__color = _PaletteButton.__color;
+        prototype._color = _PaletteButton.__color;
 
-        prototype.__defineGetter__("_color", _PaletteButton._getColor);
-        prototype.__defineSetter__("_color", _PaletteButton._setColor);
-        prototype.__defineGetter__("color", _PaletteButton._getColor);
-        prototype.__defineSetter__("color", _PaletteButton._setColor);
+        prototype.getColor = _PaletteButton.getColor;
+        prototype.setColor = _PaletteButton.setColor;
     },
 
     init: function() {
     },
 
-    _getColor: function() {
+    getColor: function() {
         return this.__color;
     },
 
-    _setColor: function(value) {
+    setColor: function(value) {
         this.__color = value;
     }
 });
