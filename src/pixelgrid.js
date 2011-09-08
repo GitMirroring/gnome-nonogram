@@ -256,14 +256,6 @@ PixelGrid = new GType(_PixelGrid = {
         this._puzzlePixels[row][column] = color;
         this.queue_draw();
 
-        if (prevColor == this._NO_COLOR && color != this._NO_COLOR)
-            --this._unknownPixelsCount;
-        else if (prevColor != this._NO_COLOR && color == this._NO_COLOR)
-            ++this._unknownPixelsCount;
-
-        if (this._unknownPixelsCount == 0)
-            this.signal.puzzle_full.emit();
-
         var pixelChanges = new PixelChanges();
         pixelChanges.changeArray = [{ x: column,
                                       y: row,
@@ -271,6 +263,14 @@ PixelGrid = new GType(_PixelGrid = {
                                       newColor: color}];
         pixelChanges.puzzlePixels = this._puzzlePixels;
         this.signal.puzzle_changed.emit(pixelChanges);
+
+        if (prevColor == this._NO_COLOR && color != this._NO_COLOR)
+            --this._unknownPixelsCount;
+        else if (prevColor != this._NO_COLOR && color == this._NO_COLOR)
+            ++this._unknownPixelsCount;
+
+        if (this._unknownPixelsCount == 0)
+            this.signal.puzzle_full.emit();
     },
 
     revealRemaining: function() {
