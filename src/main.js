@@ -36,6 +36,7 @@ const GameWidget = imports.gamewidget;
 const DashboardWidget = imports.dashboardwidget;
 const ClueTable = imports.cluetable;
 const PixelGrid = imports.pixelgrid;
+const Palette = imports.palette;
 
 var builder;
 var window;

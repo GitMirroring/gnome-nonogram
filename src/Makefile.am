@@ -41,6 +41,7 @@ dist_gnome_nonogram_DATA = \
 	gnome-nonogram.in \
 	main.js \
 	mainwindow.js \
+	palette.js \
 	pixelgrid.js \
 	$(NULL)
 

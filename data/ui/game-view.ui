@@ -75,12 +75,10 @@
       </packing>
     </child>
     <child>
-      <object class="GtkHBox" id="palette_hbox">
+      <object class="Palette" id="palette">
         <property name="spacing">8</property>
         <child>
-          <object class="GtkButton" id="grey_brush">
-            <property name="label" translatable="yes">Grey</property>
-          </object>
+          <object class="GtkButton" id="background_pen_button"/>
           <packing>
             <property name="expand">True</property>
             <property name="fill">True</property>
@@ -88,23 +86,11 @@
           </packing>
         </child>
         <child>
-          <object class="GtkButton" id="white_brush">
-            <property name="label" translatable="yes">White</property>
-          </object>
+          <object class="GtkButton" id="unknown_color_pen_button"/>
           <packing>
             <property name="expand">True</property>
             <property name="fill">True</property>
             <property name="position">1</property>
-          </packing>
-        </child>
-        <child>
-          <object class="GtkButton" id="black_brush">
-            <property name="label" translatable="yes">Black</property>
-          </object>
-          <packing>
-            <property name="expand">True</property>
-            <property name="fill">True</property>
-            <property name="position">2</property>
           </packing>
         </child>
       </object>
