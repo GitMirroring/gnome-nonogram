@@ -66,6 +66,7 @@ PixelGrid = new GType(_PixelGrid = {
     _NO_COLOR: -1,
 
     __puzzlePixels: null,
+    __drawingColor: null,
     _unknownPixelsCount: 0,
 
     class_init: function(klass, prototype) {
@@ -73,6 +74,8 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._UNKNOWN_PIXEL_COLOR = _PixelGrid._UNKNOWN_PIXEL_COLOR;
         prototype._NO_COLOR = _PixelGrid._NO_COLOR;
 
+        prototype.__puzzlePixels = _PixelGrid.__puzzlePixels;
+        prototype.__drawingColor = _PixelGrid.__drawingColor;
         prototype._unknownPixelsCount = _PixelGrid._unknownPixelsCount;
 
         prototype.__defineGetter__("_puzzlePixels",

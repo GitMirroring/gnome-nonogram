@@ -45,6 +45,7 @@ GameWidget = new GType(_GameWidget = {
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: -1,
 
+    __puzzleFile: null,
     _solutionPuzzlePixels: null,
     _numRows: 0,
     _numColumns: 0,
@@ -61,6 +62,7 @@ GameWidget = new GType(_GameWidget = {
         prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
         prototype._NO_COLOR = _GameWidget._NO_COLOR;
 
+        prototype.__puzzleFile = _GameWidget.__puzzleFile;
         prototype._solutionPuzzlePixels = _GameWidget._solutionPuzzlePixels;
         prototype._numRows = _GameWidget._numRows;
         prototype._numColumns = _GameWidget._numColumns;
