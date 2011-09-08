@@ -52,6 +52,7 @@ GameWidget = new GType(_GameWidget = {
     _rowClueTable: null,
     _columnClueTable: null,
     _pixelGrid: null,
+    _palette: null,
     _correctSolutionDialog: null,
     _incorrectSolutionDialog: null,
     _incorrectSolutionDialogShown: false,
@@ -67,6 +68,7 @@ GameWidget = new GType(_GameWidget = {
         prototype._rowClueTable = _GameWidget._rowClueTable;
         prototype._columnClueTable = _GameWidget._columnClueTable;
         prototype._pixelGrid = _GameWidget._pixelGrid;
+        prototype._palette = _GameWidget._palette;
         prototype._correctSolutionDialog = _GameWidget._correctSolutionDialog;
         prototype._incorrectSolutionDialog =
             _GameWidget._incorrectSolutionDialog;
@@ -85,6 +87,7 @@ GameWidget = new GType(_GameWidget = {
         prototype._listColorIndices = _GameWidget._listColorIndices;
         prototype._updateClueTables = _GameWidget._updateClueTables;
         prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
+        prototype._updatePalette = _GameWidget._updatePalette;
         prototype._onPuzzleFull = _GameWidget._onPuzzleFull;
         prototype._isPuzzleSolved = _GameWidget._isPuzzleSolved;
         prototype._onPuzzleSolved = _GameWidget._onPuzzleSolved;
@@ -125,6 +128,7 @@ GameWidget = new GType(_GameWidget = {
         this._rowClueTable = builder.get_object("rowcluetable");
         this._columnClueTable = builder.get_object("columncluetable");
         this._pixelGrid = builder.get_object("pixelgrid");
+        this._palette = builder.get_object("palette");
 
         builder.add_from_file(Config.uiDataDir + "/puzzle-end-dialog.ui");
         this._correctSolutionDialog =
@@ -171,6 +175,7 @@ GameWidget = new GType(_GameWidget = {
 
         this._updateClueTables();
         this._updatePixelGrid();
+        this._updatePalette();
 
         this._incorrectSolutionDialogShown = false;
     },
@@ -201,6 +206,10 @@ GameWidget = new GType(_GameWidget = {
         }
 
         this._pixelGrid.set_sensitive(true);
+    },
+
+    _updatePalette: function() {
+        this._palette.populateFromColorIndices(this._colorIndices);
     },
 
     _onPuzzleFull: function() {
