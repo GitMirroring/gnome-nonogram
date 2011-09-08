@@ -31,6 +31,7 @@ Palette = new GType(_Palette = {
 
     class_init: function(klass, prototype) {
         prototype.populateFromColorIndices = _Palette.populateFromColorIndices;
+        prototype._addButton = _Palette._addButton;
         prototype._onButtonClicked = _Palette._onButtonClicked;
     },
 
@@ -46,21 +47,25 @@ Palette = new GType(_Palette = {
         );
 
         // add button for "unknown" pixel color
-        button = new PaletteButton();
-        button.set_label("unknown");
-        button.setColor(0x7f7f7fff);
-        button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
-        this.pack_start(button, true, true);
+        this._addButton("uknown");
 
         // add new ones with color (one for each color in the puzzle)
         for(color in colorIndices) {
-            button = new PaletteButton();
-            button.set_label(color);
-            button.setColor(parseInt(color));
-            button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
-            this.pack_start(button, true, true);
-            this.show_all();
+            this._addButton(color);
         }
+
+        this.show_all();
+    },
+
+    _addButton: function(color) {
+        if(color == "unknown")
+            color = "0x7f7f7fff";
+
+        button = new PaletteButton();
+        button.set_label(color);
+        button.setColor(0x7f7f7fff);
+        button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
+        this.pack_start(button, true, true);
     },
 
     _onButtonClicked: function(button) {
