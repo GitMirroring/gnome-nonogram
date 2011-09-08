@@ -21,6 +21,8 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
+const Lang = imports.lang;
+const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
 Palette = new GType(_Palette = {
@@ -29,6 +31,7 @@ Palette = new GType(_Palette = {
 
     class_init: function(klass, prototype) {
         prototype.populateFromColorIndices = _Palette.populateFromColorIndices;
+        prototype._onButtonClicked = _Palette._onButtonClicked;
     },
 
     init: function() {
@@ -43,16 +46,63 @@ Palette = new GType(_Palette = {
         );
 
         // add button for "unknown" pixel color
-        button = new Gtk.Button();
+        button = new PaletteButton();
         button.set_label("unknown");
+        button.color = 0x7f7f7fff;
+        button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
         this.pack_start(button, true, true);
 
         // add new ones with color (one for each color in the puzzle)
         for(color in colorIndices) {
-            button = new Gtk.Button();
+            button = new PaletteButton();
             button.set_label(color);
+            button.color = parseInt(color);
+            button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
             this.pack_start(button, true, true);
             this.show_all();
         }
+    },
+
+    _onButtonClicked: function(button) {
+        print("color clicked: " + button.color.toString(16))
+    }
+});
+
+PaletteButton = new GType(_PaletteButton = {
+    parent: Gtk.Button.type,
+    name: "PaletteButton",
+    properties: [
+        {
+            name: "color",
+            type: GObject.TYPE_UINT,
+            default_value: 0xffffffff,
+            minimum_value: 0xff,
+            maximum_value: 0xffffffff,
+            flags: GObject.ParamFlags.READABLE
+                 | GObject.ParamFlags.WRITABLE
+                 | GObject.ParamFlags.CONSTRUCT
+        }
+    ],
+
+    __color: null,
+
+    class_init: function(klass, prototype) {
+        prototype.__color = _PaletteButton.__color;
+
+        prototype.__defineGetter__("_color", _PaletteButton._getColor);
+        prototype.__defineSetter__("_color", _PaletteButton._setColor);
+        prototype.__defineGetter__("color", _PaletteButton._getColor);
+        prototype.__defineSetter__("color", _PaletteButton._setColor);
+    },
+
+    init: function() {
+    },
+
+    _getColor: function() {
+        return this.__color;
+    },
+
+    _setColor: function(value) {
+        this.__color = value;
     }
 });
