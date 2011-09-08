@@ -29,7 +29,18 @@ Palette = new GType(_Palette = {
     parent:Gtk.HButtonBox.type,
     name: "Palette",
 
+    signals: [
+        {
+            name: "color_selected",
+            parameters: [GObject.TYPE_UINT]
+        }
+    ],
+
+    _NO_COLOR: 0,
+
     class_init: function(klass, prototype) {
+        prototype._NO_COLOR = _Palette._NO_COLOR;
+
         prototype.populateFromColorIndices = _Palette.populateFromColorIndices;
         prototype._addButton = _Palette._addButton;
         prototype._onButtonClicked = _Palette._onButtonClicked;
@@ -47,7 +58,7 @@ Palette = new GType(_Palette = {
         );
 
         // add button for "unknown" pixel color
-        this._addButton("uknown");
+        this._addButton(this._NO_COLOR);
 
         // add new ones with color (one for each color in the puzzle)
         for(color in colorIndices) {
@@ -58,18 +69,15 @@ Palette = new GType(_Palette = {
     },
 
     _addButton: function(color) {
-        if(color == "unknown")
-            color = "0x7f7f7fff";
-
         button = new PaletteButton();
         button.set_label(color);
-        button.setColor(0x7f7f7fff);
+        button.setColor(parseInt(color));
         button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
         this.pack_start(button, true, true);
     },
 
     _onButtonClicked: function(button) {
-        print("color clicked: " + button.getColor().toString(16))
+        this.signal.color_selected.emit(button.getColor());
     }
 });
 

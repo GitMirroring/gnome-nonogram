@@ -43,7 +43,7 @@ GameWidget = new GType(_GameWidget = {
     ],
 
     _BACKGROUND_COLOR: 0xffffffff,
-    _NO_COLOR: -1,
+    _NO_COLOR: 0,
 
     __puzzleFile: null,
     _solutionPuzzlePixels: null,
@@ -117,6 +117,14 @@ GameWidget = new GType(_GameWidget = {
             Lang.bind(this, this._onClueTableAllCluesSatisfied));
         this._columnClueTable.signal.all_clues_satisfied.connect(
             Lang.bind(this, this._onClueTableAllCluesSatisfied));
+
+        this._palette.signal.color_selected.connect(
+            Lang.bind(this,
+                function(palette, color) {
+                    this._pixelGrid.drawingColor = color;
+                }
+            )
+        );
     },
 
     restart: function() {

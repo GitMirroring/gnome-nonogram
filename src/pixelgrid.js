@@ -63,7 +63,7 @@ PixelGrid = new GType(_PixelGrid = {
 
     _UNKNOWN_PIXEL_COLOR: 0x7f7f7fff,
     _BACKGROUND_COLOR: 0xffffffff,
-    _NO_COLOR: -1,
+    _NO_COLOR: 0,
 
     __puzzlePixels: null,
     __drawingColor: null,

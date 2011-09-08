@@ -31,7 +31,7 @@ ClueTable = new GType(_ClueTable = {
     signals: [{name: "all_clues_satisfied"}],
 
     _BACKGROUND_COLOR: 0xffffffff,
-    _NO_COLOR: -1,
+    _NO_COLOR: 0,
 
     _solutionPuzzlePixels: null,
     _numPixelRows: null,
