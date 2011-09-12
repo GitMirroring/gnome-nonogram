@@ -192,9 +192,9 @@ ClueTable = new GType(_ClueTable = {
 
                     labelText = "<span color='#"
                                     + labelColor
-                                    + "'><big>"
+                                    + "'>"
                                     + labelText
-                                    + "</big></span>";
+                                    + "</span>";
                 }
 
                 var label = new Gtk.Label({
