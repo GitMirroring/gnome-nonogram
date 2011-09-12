@@ -94,6 +94,7 @@ PixelGrid = new GType(_PixelGrid = {
 
         prototype.createBlank = _PixelGrid.createBlank;
         prototype.reset = _PixelGrid.reset;
+        prototype._setSizeRequest = _PixelGrid._setSizeRequest;
         prototype._countUnknownPixels = _PixelGrid._countUnknownPixels;
         prototype._onDraw = _PixelGrid._onDraw;
         prototype._onButtonPress = _PixelGrid._onButtonPress;
@@ -124,8 +125,14 @@ PixelGrid = new GType(_PixelGrid = {
             }
         }
 
+        this._setSizeRequest();
+
         this.queue_draw();
         this._unknownPixelsCount = this._numRows * this._numColumns;
+    },
+
+    _setSizeRequest: function() {
+        this.set_size_request(this._numColumns * 20, this._numRows * 20);
     },
 
     _getPuzzlePixels: function() {
@@ -139,6 +146,8 @@ PixelGrid = new GType(_PixelGrid = {
         this._numColumns = this._puzzlePixels[0].length;
 
         this._countUnknownPixels();
+
+        this._setSizeRequest();
 
         this.queue_draw();
     },
