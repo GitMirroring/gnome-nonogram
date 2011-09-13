@@ -86,6 +86,7 @@
     <child>
       <object class="Palette" id="palette">
         <property name="spacing">8</property>
+        <property name="layout_style">GTK_BUTTONBOX_CENTER</property>
       </object>
       <packing>
         <property name="expand">False</property>
