@@ -143,8 +143,8 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _startGame: function(puzzlePath) {
-        this._gameWidget.puzzleFile = puzzlePath;
         this._switchToGameView();
+        this._gameWidget.puzzleFile = puzzlePath;
     },
 
     _restartGame: function() {
