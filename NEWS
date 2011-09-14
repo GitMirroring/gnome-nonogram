@@ -1,3 +1,12 @@
+Version 0.5 - 2011-09-14
+========================
+
+New in this release:
+- Working palette (multicolor puzzles work)
+- All valid solutions are accepted
+- Lot of minor UI improvements
+- Lot of code reorganization and cleanup
+
 Version 0.4 - 2011-09-06
 ========================
 
