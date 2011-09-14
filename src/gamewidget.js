@@ -290,8 +290,6 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _onClueTableSizeRequest: function() {
-        print("fufo");
-
         if (this._rowClueTableSizeRequest == null ||
             this._columnClueTableSizeRequest == null) {
             return;
@@ -300,8 +298,6 @@ GameWidget = new GType(_GameWidget = {
         if (this._numRows == 0 || this._numColumns == 0) {
             return;
         }
-
-        print("mama");
 
         var columnClueLineWidth = this._columnClueTableSizeRequest.width
                                       / this._numColumns;
