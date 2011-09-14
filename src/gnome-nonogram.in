@@ -25,4 +25,5 @@
 
 # %GENERATED_FILE_WARNING% # To put a warning in the output file
 
+export XDG_DATA_DIRS="%datadir%:${XDG_DATA_DIRS}"
 /usr/bin/env seed %pkgdatadir%/main.js $@
