@@ -38,7 +38,7 @@ PKG_CHECK_MODULES(GTK, gtk+-2.0)
 AC_SUBST(GTK_CFLAGS)
 AC_SUBST(GTK_LIBS)
 
-AC_OUTPUT([
+AC_CONFIG_FILES([
     Makefile
     data/Makefile
     data/icons/Makefile
@@ -49,3 +49,4 @@ AC_OUTPUT([
     src/seed/Makefile
     src/Makefile
 ])
+AC_OUTPUT
