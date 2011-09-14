@@ -56,6 +56,9 @@ MainWindow = new GType(_MainWindow = {
         prototype.connectSignalsAndChildren =
             _MainWindow.connectSignalsAndChildren;
         prototype._acquireChildren = _MainWindow._acquireChildren;
+        prototype._helpContents = _MainWindow._helpContents;
+        prototype._howToPlay = _MainWindow._howToPlay;
+        prototype._openHelp = _MainWindow._openHelp;
         prototype._about = _MainWindow._about;
         prototype._newGame = _MainWindow._newGame;
         prototype._startGame = _MainWindow._startGame;
@@ -71,6 +74,8 @@ MainWindow = new GType(_MainWindow = {
     connectSignalsAndChildren: function(builder) {
         var signalHandlers = {
             quit: Gtk.main_quit,
+            helpContents: Lang.bind(this, this._helpContents),
+            howToPlay: Lang.bind(this, this._howToPlay),
             about: Lang.bind(this, this._about),
             newGame: Lang.bind(this, this._newGame),
             restartGame: Lang.bind(this, this._restartGame),
@@ -117,6 +122,28 @@ MainWindow = new GType(_MainWindow = {
         this._restartGameAction = builder.get_object("restart_game_action");
 
         this._switchToDashboardView();
+    },
+
+    _helpContents: function() {
+        this._openHelp();
+    },
+
+    _howToPlay: function() {
+        this._openHelp("how_to_play");
+    },
+
+    _openHelp: function(section) {
+        url = "ghelp:gnome-nonogram";
+
+        if (section != null)
+            url += "?" + section;
+
+        try {
+            Gtk.show_uri(this.get_screen(), url, Gtk.get_current_event_time());
+        } catch (e) {
+            print("Unable to open help: " + url);
+            print(e.message);
+        }
     },
 
     _about: function() {

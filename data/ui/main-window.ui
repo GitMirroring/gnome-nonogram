@@ -26,12 +26,6 @@
   <object class="GtkImage" id="continue_image">
     <property name="stock">gtk-jump-to</property>
   </object>
-  <object class="GtkImage" id="help_contents_image">
-    <property name="stock">gtk-help</property>
-  </object>
-  <object class="GtkImage" id="how_to_play_image">
-    <property name="stock">gtk-info</property>
-  </object>
   <object class="GtkImage" id="tutorial_image">
     <property name="stock">gtk-info</property>
   </object>
@@ -129,17 +123,13 @@
                 <child type="submenu">
                   <object class="GtkMenu" id="help_menu">
                     <child>
-                      <object class="GtkImageMenuItem" id="how_to_play_menuitem">
-                        <property name="label" translatable="yes">_How to Play</property>
-                        <property name="use_underline">True</property>
-                        <property name="image">how_to_play_image</property>
+                      <object class="GtkImageMenuItem" id="help_contents_menuitem">
+                        <property name="related_action">help_contents_action</property>
                       </object>
                     </child>
                     <child>
-                      <object class="GtkImageMenuItem" id="help_contents_menuitem">
-                        <property name="label" translatable="yes">_Contents</property>
-                        <property name="use_underline">True</property>
-                        <property name="image">help_contents_image</property>
+                      <object class="GtkImageMenuItem" id="how_to_play_menuitem">
+                        <property name="related_action">how_to_play_action</property>
                       </object>
                     </child>
                     <child>

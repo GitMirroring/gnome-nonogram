@@ -57,5 +57,23 @@
       </object>
       <accelerator key="d" modifiers="GDK_CONTROL_MASK"/>
     </child>
+    <child>
+      <object class="GtkAction" id="help_contents_action">
+        <property name="label" translatable="yes">_Contents</property>
+        <property name="short_label" translatable="yes">Contents</property>
+        <property name="stock_id">gtk-help</property>
+        <signal name="activate" handler="helpContents" swapped="no"/>
+      </object>
+      <accelerator key="F1"/>
+    </child>
+    <child>
+      <object class="GtkAction" id="how_to_play_action">
+        <property name="label" translatable="yes">_How to Play</property>
+        <property name="short_label" translatable="yes">How to Play</property>
+        <property name="tooltip" translatable="yes">Get help on how the game is played</property>
+        <property name="stock_id">gtk-info</property>
+        <signal name="activate" handler="howToPlay" swapped="no"/>
+      </object>
+    </child>
   </object>
 </interface>

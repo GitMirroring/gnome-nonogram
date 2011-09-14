@@ -38,6 +38,9 @@ PKG_CHECK_MODULES(GTK, gtk+-2.0)
 AC_SUBST(GTK_CFLAGS)
 AC_SUBST(GTK_LIBS)
 
+# Documentation
+GNOME_DOC_INIT([0.17.2])
+
 AC_CONFIG_FILES([
     Makefile
     data/Makefile
@@ -46,6 +49,7 @@ AC_CONFIG_FILES([
     data/puzzles/__Default/Makefile
     data/puzzles/__Tutorial/Makefile
     data/ui/Makefile
+    help/Makefile
     src/seed/Makefile
     src/Makefile
 ])

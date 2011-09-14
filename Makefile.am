@@ -25,7 +25,20 @@ NULL =
 
 SUBDIRS = \
 	data \
+	help \
 	src \
+	$(NULL)
+
+EXTRA_DIST = \
+	gnome-doc-utils.make \
+	$(NULL)
+
+DISTCLEANFILES = \
+	gnome-doc-utils.make \
+	$(NULL)
+
+DISTCHECK_CONFIGURE_FLAGS = \
+	--disable-scrollkeeper \
 	$(NULL)
 
 ChangeLog:
