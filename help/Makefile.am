@@ -29,6 +29,8 @@ DOC_ID = gnome-nonogram
 
 DOC_PAGES = \
 	index.page \
+	introduction.page \
+	starting.page \
 	$(NULL)
 
 DOC_LINGUAS = \
