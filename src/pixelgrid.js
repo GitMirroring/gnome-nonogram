@@ -200,7 +200,7 @@ PixelGrid = new GType(_PixelGrid = {
             cairoContext.line_to(this._numColumns, i);
             cairoContext.save();
             cairoContext.scale(this._numColumns / size.width,
-                               this._numColumns / size.height);
+                               this._numRows / size.height);
             cairoContext.stroke();
             cairoContext.restore();
         }
@@ -208,14 +208,14 @@ PixelGrid = new GType(_PixelGrid = {
         for (i = 0; i < this._numColumns + 1; ++i) {
             cairoContext.line_width = 1.0;
             if (i % 5 == 0)
-                cairoContext.line_width = 2.0;
+                cairoContext.line_width = 3.0;
             if (i == 0 || i == this._numColumns)
-                cairoContext.line_width = 4.0;
+                cairoContext.line_width = 6.0;
 
             cairoContext.move_to(i, 0);
             cairoContext.line_to(i, this._numRows);
             cairoContext.save();
-            cairoContext.scale(this._numRows / size.width,
+            cairoContext.scale(this._numColumns / size.width,
                                this._numRows / size.height);
             cairoContext.stroke();
             cairoContext.restore();
