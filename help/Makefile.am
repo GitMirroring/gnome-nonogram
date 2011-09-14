@@ -31,6 +31,11 @@ DOC_PAGES = \
 	index.page \
 	introduction.page \
 	starting.page \
+	when_you_start.page \
+	$(NULL)
+
+DOC_FIGURES = \
+	figures/main-window-dashboard.png \
 	$(NULL)
 
 DOC_LINGUAS = \

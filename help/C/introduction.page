@@ -26,10 +26,23 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       id="introduction">
   <info>
     <link type="guide" xref="index"/>
+    <credit type="author copyright">
+      <name>Sunil Mohan Adapa</name>
+      <email>sunil@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <credit type="author copyright">
+      <name>O S K Chaitanya</name>
+      <email>osk@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <license>
+      <p>GNU General Public License 3.0 or any later version</p>
+    </license>
   </info>
   <title>Introduction</title>
   <p>
-    GNOME Nonogram is a Free Software picture logic puzzle game for the
+    <em>GNOME Nonogram</em> is a Free Software picture logic puzzle game for the
     GNOME desktop environment. It is a digitized version of a
     <link href="http://en.wikipedia.org/wiki/Nonogram">popular
     puzzle</link> involving coloring a grid based on number clues to reveal a

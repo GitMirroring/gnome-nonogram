@@ -26,6 +26,19 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       id="starting">
   <info>
     <link type="guide" xref="index"/>
+    <credit type="author copyright">
+      <name>Sunil Mohan Adapa</name>
+      <email>sunil@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <credit type="author copyright">
+      <name>O S K Chaitanya</name>
+      <email>osk@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <license>
+      <p>GNU General Public License 3.0 or any later version</p>
+    </license>
   </info>
   <title>Starting GNOME Nonogram</title>
   <p>

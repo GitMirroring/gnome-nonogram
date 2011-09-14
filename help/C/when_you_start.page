@@ -1,0 +1,95 @@
+<!--
+Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
+Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
+
+Author: Sunil Mohan Adapa <sunil@medhas.org>
+         O S K Chaitanya <osk@medhas.org>
+
+This file is part of GNOME Nonogram.
+
+GNOME Nonogram is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+GNOME Nonogram is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
+-->
+
+<page xmlns="http://projectmallard.org/1.0/"
+      type="topic"
+      id="when_you_start">
+  <info>
+    <link type="guide" xref="index"/>
+    <credit type="author copyright">
+      <name>Sunil Mohan Adapa</name>
+      <email>sunil@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <credit type="author copyright">
+      <name>O S K Chaitanya</name>
+      <email>osk@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <license>
+      <p>GNU General Public License 3.0 or any later version</p>
+    </license>
+  </info>
+  <title>When you start GNOME Nonogram</title>
+  <p>
+    When you start <em>GNOME Nonogram</em>, the following window is displayed:
+  </p>
+
+  <figure>
+    <title>GNOME Nonogram Window</title>
+    <media type="image" src="figures/main-window-dashboard.png">
+      <p>
+        The window that appears when you start GNOME Nonogram
+      </p>
+    </media>
+  </figure>
+
+  <p>
+    The <em>GNOME Nonogram</em> window contains the following elements:
+  </p>
+  <terms>
+    <item>
+      <title>Menubar</title>
+      <p>
+        The menus on the menubar contain most of the commands that you need to solve nonograms.
+      </p>
+    </item>
+    <item>
+      <title>Toolbar</title>
+      <p>
+        The toolbar contains a commands to start a new game when the display area is showing the dashboard. When the display area is showing the game it contains commands to start a new game, switch to dashboard view and restart a game.
+      </p>
+    </item>
+    <item>
+      <title>Display Area</title>
+      <p>
+        The display area either shows either the dashboard or the game.
+      </p>
+    </item>
+    <item>
+      <title>Dashboard Side Pane</title>
+      <p>
+        The side pane in the dashboard displays a list of puzzle sets. All the puzzles available in <em>GNOME Nonogram</em> are origanised into named puzzle sets.
+      </p>
+    </item>
+    <item>
+      <title>Dashboard</title>
+      <p>
+        The dashboard displays the list of puzzles available in the currently selected puzzle set. The current selected puzzle set is shown in the dashboard side pane. To show puzzles from a different puzzle set, choose the desired puzzle set from the dashboard side pane.  
+      </p>
+      <p>
+        To start solving a desired puzzle, double click on it.
+      </p>
+    </item>
+  </terms>
+</page>
