@@ -97,7 +97,7 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._countUnknownPixels = _PixelGrid._countUnknownPixels;
         prototype._onDraw = _PixelGrid._onDraw;
         prototype._onButtonPress = _PixelGrid._onButtonPress;
-        prototype._setPixelColor = _PixelGrid._setPixelColor;
+        prototype._setPixelsColor = _PixelGrid._setPixelsColor;
         prototype.revealRemaining = _PixelGrid.revealRemaining;
     },
 
@@ -238,36 +238,54 @@ PixelGrid = new GType(_PixelGrid = {
             return false;
         }
 
+        var newColor = this._drawingColor;
         if (event.button == 1)
-            this._setPixelColor(row, column, this._drawingColor);
+            newColor = this._drawingColor;
         else if (event.button == 3)
-            this._setPixelColor(row, column, this._BACKGROUND_COLOR);
+            newColor = this._BACKGROUND_COLOR;
         else if (event.button == 2)
-            this._setPixelColor(row, column, this._NO_COLOR);
-
-        return false;
-    },
-
-    _setPixelColor: function(row, column, color) {
-        var prevColor = this._puzzlePixels[row][column];
-        if (prevColor == color)
-            return;
-
-        this._puzzlePixels[row][column] = color;
-        this.queue_draw();
+            newColor = this._NO_COLOR;
+        else
+            return false;
 
         var pixelChanges = new PixelChanges();
         pixelChanges.changeArray = [{ x: column,
                                       y: row,
-                                      prevColor: prevColor,
-                                      newColor: color}];
+                                      newColor: newColor}];
         pixelChanges.puzzlePixels = this._puzzlePixels;
-        this.signal.puzzle_changed.emit(pixelChanges);
 
-        if (prevColor == this._NO_COLOR && color != this._NO_COLOR)
-            --this._unknownPixelsCount;
-        else if (prevColor != this._NO_COLOR && color == this._NO_COLOR)
-            ++this._unknownPixelsCount;
+        this._setPixelsColor(pixelChanges);
+        return false;
+    },
+
+    _setPixelsColor: function(pixelChanges) {
+        var emitPixelChanges = new PixelChanges();
+        emitPixelChanges.puzzlePixels = pixelChanges.puzzlePixels;
+        emitPixelChanges.changeArray = [];
+
+        for (var i = 0; i < pixelChanges.changeArray.length; ++i) {
+            var change = pixelChanges.changeArray[i];
+            change.prevColor = this._puzzlePixels[change.y][change.x];
+
+            if (change.prevColor == change.newColor)
+                continue;
+
+            emitPixelChanges.changeArray.push(change);
+
+            this._puzzlePixels[change.y][change.x] = change.newColor;
+
+            if (change.prevColor == this._NO_COLOR)
+                --this._unknownPixelsCount;
+            else if (change.newColor == this._NO_COLOR)
+                ++this._unknownPixelsCount;
+        }
+
+        if(emitPixelChanges.changeArray.length == 0)
+            return;
+
+        this.queue_draw();
+
+        this.signal.puzzle_changed.emit(emitPixelChanges);
 
         if (this._unknownPixelsCount == 0)
             this.signal.puzzle_full.emit();
