@@ -63,8 +63,9 @@ DashboardWidget = new GType(_DashboardWidget = {
             _DashboardWidget._onPuzzleSetSelectionChanged;
         prototype._scanForPuzzles =
             _DashboardWidget._scanForPuzzles;
-        prototype._normalizePuzzleName =
-            _DashboardWidget._normalizePuzzleName;
+        prototype._normalizePuzzleName = _DashboardWidget._normalizePuzzleName;
+        prototype._getPuzzleIndexFromPuzzleName =
+            _DashboardWidget._getPuzzleIndexFromPuzzleName;
         prototype._onPuzzleActivated = _DashboardWidget._onPuzzleActivated;
     },
 
@@ -153,6 +154,10 @@ DashboardWidget = new GType(_DashboardWidget = {
 
             var absolutePath = directory.resolve_relative_path(
                 fileInfo.get_name()).get_path();
+
+            var puzzleIndex =
+                this._getPuzzleIndexFromPuzzleName(fileInfo.get_display_name());
+
             var file = {
                 name: fileInfo.get_name(),
                 displayName: fileInfo.get_display_name(),
@@ -215,7 +220,12 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _normalizePuzzleName: function(puzzleName) {
-        return puzzleName.replace(new RegExp("\\.[^.]*$"), "");
+        return puzzleName.replace(new RegExp("\\.[^.]*$"), "")
+                         .replace(new RegExp("^[0-9]*[_-]+"), "")
+                         .replace(new RegExp("[-_]+", "g"), " ");
+    },
+
+    _getPuzzleIndexFromPuzzleName: function(fileName) {
     },
 
     _onPuzzleActivated: function(iconview, path) {
