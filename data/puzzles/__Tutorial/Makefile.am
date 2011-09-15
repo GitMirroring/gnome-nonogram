@@ -26,5 +26,15 @@ NULL =
 tutorialsetdir = $(pkgdatadir)/puzzles/__Tutorial
 
 dist_tutorialset_DATA = \
-	pale-blue-dot.png \
+	010_pale-blue-dot.png \
+	020_full-lines.png \
+	030_full-lines-with-spaces.png \
+	040_multi-color-nospacing.png \
+	050_multi-color-spaces.png \
+	060_partial-line-filling.png \
+	070_multi-color-spaces-inbetween.png \
+	080_partial-line-filling-with-spaces.png \
+	090_permute.png \
+	100_multiple-solutions.png \
+	110_multiple-solutions-nontrivial.png \
 	$(NULL)
