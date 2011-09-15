@@ -237,7 +237,8 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _updatePalette: function() {
-        this._palette.populateFromColorIndices(this._colorIndices);
+        this._palette.populateFromColorIndices(this._colorIndices,
+            this._BACKGROUND_COLOR);
     },
 
     _onPuzzleFull: function() {

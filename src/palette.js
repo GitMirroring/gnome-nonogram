@@ -50,7 +50,7 @@ Palette = new GType(_Palette = {
     init: function() {
     },
 
-    populateFromColorIndices: function(colorIndices) {
+    populateFromColorIndices: function(colorIndices, backgroundColor) {
         // Remove existing children
         this.foreach(
             function(child) {
@@ -60,9 +60,13 @@ Palette = new GType(_Palette = {
 
         // add button for "unknown" pixel color
         this._addButton(this._NO_COLOR);
+        this._addButton(backgroundColor);
 
         // add new ones with color (one for each color in the puzzle)
         for(color in colorIndices) {
+            if(color == backgroundColor)
+                continue;
+
             this._addButton(color);
         }
 
