@@ -39,8 +39,38 @@ Palette = new GType(_Palette = {
 
     _NO_COLOR: 0,
 
+    _GDK_KEY_0: 0x030,
+    _GDK_KEY_1: 0x031,
+    _GDK_KEY_2: 0x032,
+    _GDK_KEY_3: 0x033,
+    _GDK_KEY_4: 0x034,
+    _GDK_KEY_5: 0x035,
+    _GDK_KEY_6: 0x036,
+    _GDK_KEY_7: 0x037,
+    _GDK_KEY_8: 0x038,
+    _GDK_KEY_9: 0x039,
+
+    _accelGroup: null,
+
     class_init: function(klass, prototype) {
         prototype._NO_COLOR = _Palette._NO_COLOR;
+
+        prototype._GDK_KEY_0 = _Palette._GDK_KEY_0;
+        prototype._GDK_KEY_1 = _Palette._GDK_KEY_1;
+        prototype._GDK_KEY_2 = _Palette._GDK_KEY_2;
+        prototype._GDK_KEY_3 = _Palette._GDK_KEY_3;
+        prototype._GDK_KEY_4 = _Palette._GDK_KEY_4;
+        prototype._GDK_KEY_5 = _Palette._GDK_KEY_5;
+        prototype._GDK_KEY_6 = _Palette._GDK_KEY_6;
+        prototype._GDK_KEY_7 = _Palette._GDK_KEY_7;
+        prototype._GDK_KEY_8 = _Palette._GDK_KEY_8;
+        prototype._GDK_KEY_9 = _Palette._GDK_KEY_9;
+
+        prototype._accelGroup = _Palette._accelGroup;
+
+        prototype.connectSignalsAndChildren =
+            _Palette.connectSignalsAndChildren;
+        prototype._acquireChildren = _Palette._acquireChildren;
 
         prototype.populateFromColorIndices = _Palette.populateFromColorIndices;
         prototype._addButton = _Palette._addButton;
@@ -48,6 +78,14 @@ Palette = new GType(_Palette = {
     },
 
     init: function() {
+    },
+
+    connectSignalsAndChildren: function(builder) {
+        this._acquireChildren(builder);
+    },
+
+    _acquireChildren: function(builder) {
+        this._accelGroup = builder.get_object("palette_accelgroup");
     },
 
     populateFromColorIndices: function(colorIndices, backgroundColor) {
@@ -58,26 +96,78 @@ Palette = new GType(_Palette = {
             }
         );
 
+        var keyIndex = 0;
         // add button for "unknown" pixel color
-        this._addButton(this._NO_COLOR);
-        this._addButton(backgroundColor);
+        this._addButton(this._NO_COLOR, keyIndex);
+        ++keyIndex;
+        this._addButton(backgroundColor, keyIndex);
+        ++keyIndex;
 
         // add new ones with color (one for each color in the puzzle)
-        for(color in colorIndices) {
-            if(color == backgroundColor)
+        for (color in colorIndices) {
+            if (color == backgroundColor)
                 continue;
 
-            this._addButton(color);
+            this._addButton(color, keyIndex);
+            ++keyIndex;
         }
 
         this.show_all();
     },
 
-    _addButton: function(color) {
+    _addButton: function(color, keyIndex) {
         button = new PaletteButton();
         button.setColor(parseInt(color));
         button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
         this.pack_start(button, true, true);
+
+        if (keyIndex < 0 || keyIndex > 9)
+            return;
+
+        var gdkKeyVal;
+        switch (keyIndex) {
+            case 0:
+                gdkKeyVal = this._GDK_KEY_1;
+                break;
+
+            case 1:
+                gdkKeyVal = this._GDK_KEY_2;
+                break;
+
+            case 2:
+                gdkKeyVal = this._GDK_KEY_3;
+                break;
+
+            case 3:
+                gdkKeyVal = this._GDK_KEY_4;
+                break;
+
+            case 4:
+                gdkKeyVal = this._GDK_KEY_5;
+                break;
+
+            case 5:
+                gdkKeyVal = this._GDK_KEY_6;
+                break;
+
+            case 6:
+                gdkKeyVal = this._GDK_KEY_7;
+                break;
+
+            case 7:
+                gdkKeyVal = this._GDK_KEY_8;
+                break;
+
+            case 8:
+                gdkKeyVal = this._GDK_KEY_9;
+                break;
+
+            case 9:
+                gdkKeyVal = this._GDK_KEY_0;
+                break;
+        }
+
+        button.add_accelerator("clicked", this._accelGroup, gdkKeyVal, 0, 0);
     },
 
     _onButtonClicked: function(button) {

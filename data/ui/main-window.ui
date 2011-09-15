@@ -29,11 +29,15 @@
   <object class="GtkImage" id="tutorial_image">
     <property name="stock">gtk-info</property>
   </object>
+  <object class="GtkAccelGroup" id="palette_accelgroup"/>
   <object class="MainWindow" id="mainwindow">
     <property name="title" translatable="yes">GNOME Nonogram</property>
     <property name="default_width">640</property>
     <property name="default_height">480</property>
     <signal name="hide" handler="quit" swapped="no"/>
+    <accel-groups>
+      <group name="palette_accelgroup"/>
+    </accel-groups>
     <child>
       <object class="GtkVBox" id="main_vbox">
         <child>

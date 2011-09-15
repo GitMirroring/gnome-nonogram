@@ -136,6 +136,7 @@ GameWidget = new GType(_GameWidget = {
         this._columnClueTable.signal.all_clues_satisfied.connect(
             Lang.bind(this, this._onClueTableAllCluesSatisfied));
 
+        this._palette.connectSignalsAndChildren(builder);
         this._palette.signal.color_selected.connect(
             Lang.bind(this,
                 function(palette, color) {
