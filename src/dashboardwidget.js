@@ -62,13 +62,11 @@ DashboardWidget = new GType(_DashboardWidget = {
         prototype._onRealize = _DashboardWidget._onRealize;
         prototype._scanForPuzzleSets = _DashboardWidget._scanForPuzzleSets;
         prototype._getFilesInDirectory = _DashboardWidget._getFilesInDirectory;
-        prototype._normalizePuzzleSetName =
-            _DashboardWidget._normalizePuzzleSetName;
         prototype._onPuzzleSetSelectionChanged =
             _DashboardWidget._onPuzzleSetSelectionChanged;
         prototype._scanForPuzzles =
             _DashboardWidget._scanForPuzzles;
-        prototype._normalizePuzzleName = _DashboardWidget._normalizePuzzleName;
+        prototype._normalizeName = _DashboardWidget._normalizeName;
         prototype._getIndexFromFileName =
             _DashboardWidget._getIndexFromFileName;
         prototype._onPuzzleActivated = _DashboardWidget._onPuzzleActivated;
@@ -123,8 +121,7 @@ DashboardWidget = new GType(_DashboardWidget = {
             this._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID);
 
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
-            var displayName = this._normalizePuzzleSetName(
-                                  files[rowNumber].displayName);
+            var displayName = this._normalizeName(files[rowNumber].displayName);
 
             var newRow = this._puzzleSetsListStore.append();
             NonogramIO.list_store_set_value(this._puzzleSetsListStore,
@@ -186,10 +183,6 @@ DashboardWidget = new GType(_DashboardWidget = {
         return files;
     },
 
-    _normalizePuzzleSetName: function(fileName) {
-        return fileName.replace(new RegExp("^__"), "");
-    },
-
     _onPuzzleSetSelectionChanged: function(puzzleSetSelection) {
         puzzleSetSelection.selected_foreach(Lang.bind(this,
             function (model, path, iter) {
@@ -217,8 +210,7 @@ DashboardWidget = new GType(_DashboardWidget = {
         var pixbuf = new GdkPixbuf.Pixbuf.from_file(
             Config.iconsDataDir + "/unsolved-puzzle.png");
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
-            var displayName = this._normalizePuzzleName(
-                                  files[rowNumber].displayName);
+            var displayName = this._normalizeName(files[rowNumber].displayName);
 
             var newRow = this._puzzlesListStore.append();
             NonogramIO.list_store_set_value(this._puzzlesListStore,
@@ -246,7 +238,7 @@ DashboardWidget = new GType(_DashboardWidget = {
         this._puzzlesListStore.set_sort_column_id(3, Gtk.SortType.ASCENDING);
     },
 
-    _normalizePuzzleName: function(puzzleName) {
+    _normalizeName: function(puzzleName) {
         return puzzleName.replace(new RegExp("\\.[^.]*$"), "")
                          .replace(new RegExp("^[0-9]*[_-]+"), "")
                          .replace(new RegExp("[-_]+", "g"), " ")

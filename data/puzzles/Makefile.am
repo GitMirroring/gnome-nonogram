@@ -24,8 +24,8 @@
 NULL =
 
 SUBDIRS = \
-	__Default \
-	__Tutorial \
+	0010_Tutorial \
+	0020_Default \
 	$(NULL)
 
 noinst_DATA = \

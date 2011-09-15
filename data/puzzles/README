@@ -14,7 +14,14 @@ You should have received a copy of the GNU General Public License
 along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 
 FILES:
-    __Default/
+    0010_Tutorial/
+        pale-blue-dot.png
+            Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
+            Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
+
+            Creator: Sunil Mohan Adapa <sunil@medhas.org>
+                     O S K Chaitanya <osk@medhas.org>
+    0020_Default/
         balaji.png
         cardio.png
         evil-octopus.png
@@ -31,10 +38,3 @@ FILES:
             Creator: Sunil Mohan Adapa <sunil@medhas.org>
                      O S K Chaitanya <osk@medhas.org>
 
-    __Tutorial/
-        pale-blue-dot.png
-            Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
-            Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
-
-            Creator: Sunil Mohan Adapa <sunil@medhas.org>
-                     O S K Chaitanya <osk@medhas.org>

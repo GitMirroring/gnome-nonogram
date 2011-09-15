@@ -46,8 +46,8 @@ AC_CONFIG_FILES([
     data/Makefile
     data/icons/Makefile
     data/puzzles/Makefile
-    data/puzzles/__Default/Makefile
-    data/puzzles/__Tutorial/Makefile
+    data/puzzles/0010_Tutorial/Makefile
+    data/puzzles/0020_Default/Makefile
     data/ui/Makefile
     help/Makefile
     src/seed/Makefile
