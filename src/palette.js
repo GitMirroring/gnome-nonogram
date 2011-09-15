@@ -98,9 +98,9 @@ Palette = new GType(_Palette = {
 
         var keyIndex = 0;
         // add button for "unknown" pixel color
-        this._addButton(this._NO_COLOR, keyIndex);
+        this._addButton(this._NO_COLOR, keyIndex, "Eraser");
         ++keyIndex;
-        this._addButton(backgroundColor, keyIndex);
+        this._addButton(backgroundColor, keyIndex, "Background Pen");
         ++keyIndex;
 
         // add new ones with color (one for each color in the puzzle)
@@ -108,14 +108,14 @@ Palette = new GType(_Palette = {
             if (color == backgroundColor)
                 continue;
 
-            this._addButton(color, keyIndex);
+            this._addButton(color, keyIndex, "Foreground Pen");
             ++keyIndex;
         }
 
         this.show_all();
     },
 
-    _addButton: function(color, keyIndex) {
+    _addButton: function(color, keyIndex, tooltipText) {
         button = new PaletteButton();
         button.setColor(parseInt(color));
         button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
@@ -168,6 +168,16 @@ Palette = new GType(_Palette = {
         }
 
         button.add_accelerator("clicked", this._accelGroup, gdkKeyVal, 0, 0);
+
+        if (tooltipText == null)
+            tooltipText = "";
+        else
+            tooltipText += "\n"
+
+        tooltipText += "<i>Shortcut key: "
+                    + Gtk.accelerator_name(gdkKeyVal, 0)
+                    + "</i>";
+        button.set_tooltip_markup(tooltipText);
     },
 
     _onButtonClicked: function(button) {
