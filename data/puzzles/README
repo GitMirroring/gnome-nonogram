@@ -15,7 +15,17 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 
 FILES:
     0010_Tutorial/
-        pale-blue-dot.png
+        010_single-dot.png
+        020_full-lines.png
+        030_full-lines-with-spaces.png
+        040_multiple-colors-with-no-spacing.png
+        050_multiple-colors-with-spaces.png
+        060_partial-line-filling.png
+        070_multiple-colors-separated-by-spaces.png
+        080_partial-line-filling-with-spaces.png
+        090_permutations.png
+        100_multiple-solutions.png
+        110_multiple-solutions-not-trivial.png
             Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
             Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
 
