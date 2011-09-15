@@ -253,6 +253,12 @@ value_to_gvalue(SeedContext ctx,
         g_value_set_string(gvalue, string);
         return TRUE;
       }
+    case G_TYPE_UINT:
+      {
+        guint ret = seed_value_to_uint(ctx, value, exception);
+        g_value_set_uint(gvalue, ret);
+        return TRUE;
+      }
     }
 
   if (g_type_is_a(type, G_TYPE_OBJECT))
@@ -343,6 +349,11 @@ value_from_gvalue(SeedContext ctx,
       {
         const gchar *string = g_value_get_string(gvalue);
         return seed_value_from_string(ctx, string, exception);
+      }
+    case G_TYPE_UINT:
+      {
+        const guint ret = g_value_get_uint(gvalue);
+        return seed_value_from_uint(ctx, ret, exception);
       }
     }
 

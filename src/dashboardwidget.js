@@ -40,12 +40,17 @@ DashboardWidget = new GType(_DashboardWidget = {
         parameters: [GObject.TYPE_STRING]
     }],
 
+    _GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID: -2,
+
     _puzzleSetsListStore: null,
     _puzzleSetsTreeView: null,
     _puzzlesListStore: null,
     _puzzlesIconView: null,
 
     class_init: function(klass, prototype) {
+        prototype._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID =
+            _DashboardWidget._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID;
+
         prototype._puzzleSetsListStore = _DashboardWidget._puzzleSetsListStore;
         prototype._puzzleSetsTreeView = _DashboardWidget._puzzleSetsTreeView;
         prototype._puzzlesListStore = _DashboardWidget._puzzlesListStore;
@@ -64,8 +69,8 @@ DashboardWidget = new GType(_DashboardWidget = {
         prototype._scanForPuzzles =
             _DashboardWidget._scanForPuzzles;
         prototype._normalizePuzzleName = _DashboardWidget._normalizePuzzleName;
-        prototype._getPuzzleIndexFromPuzzleName =
-            _DashboardWidget._getPuzzleIndexFromPuzzleName;
+        prototype._getIndexFromFileName =
+            _DashboardWidget._getIndexFromFileName;
         prototype._onPuzzleActivated = _DashboardWidget._onPuzzleActivated;
     },
 
@@ -114,6 +119,9 @@ DashboardWidget = new GType(_DashboardWidget = {
             }
         );
 
+        this._puzzleSetsListStore.set_sort_column_id(
+            this._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID);
+
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
             var displayName = this._normalizePuzzleSetName(
                                   files[rowNumber].displayName);
@@ -130,7 +138,15 @@ DashboardWidget = new GType(_DashboardWidget = {
                                             1,
                                             GObject.TYPE_STRING,
                                             files[rowNumber].absolutePath);
+            NonogramIO.list_store_set_value(this._puzzleSetsListStore,
+                                            rowNumber.toString(),
+                                            2,
+                                            GObject.TYPE_UINT,
+                                            files[rowNumber].index);
         }
+
+        this._puzzleSetsListStore.set_sort_column_id(2,
+            Gtk.SortType.ASCENDING);
     },
 
     _getFilesInDirectory: function (directoryPath, acceptChildCallback) {
@@ -155,13 +171,14 @@ DashboardWidget = new GType(_DashboardWidget = {
             var absolutePath = directory.resolve_relative_path(
                 fileInfo.get_name()).get_path();
 
-            var puzzleIndex =
-                this._getPuzzleIndexFromPuzzleName(fileInfo.get_display_name());
+            var index =
+                this._getIndexFromFileName(fileInfo.get_display_name());
 
             var file = {
                 name: fileInfo.get_name(),
                 displayName: fileInfo.get_display_name(),
-                absolutePath: absolutePath
+                absolutePath: absolutePath,
+                index: index
             };
             files.push(file);
         }
@@ -194,6 +211,9 @@ DashboardWidget = new GType(_DashboardWidget = {
             }
         );
 
+        this._puzzlesListStore.set_sort_column_id(
+            this._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID);
+
         var pixbuf = new GdkPixbuf.Pixbuf.from_file(
             Config.iconsDataDir + "/unsolved-puzzle.png");
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
@@ -216,7 +236,14 @@ DashboardWidget = new GType(_DashboardWidget = {
                                             2,
                                             GdkPixbuf.Pixbuf.type,
                                             pixbuf);
+            NonogramIO.list_store_set_value(this._puzzlesListStore,
+                                            rowNumber.toString(),
+                                            3,
+                                            GObject.TYPE_UINT,
+                                            files[rowNumber].index);
         }
+
+        this._puzzlesListStore.set_sort_column_id(3, Gtk.SortType.ASCENDING);
     },
 
     _normalizePuzzleName: function(puzzleName) {
@@ -230,7 +257,12 @@ DashboardWidget = new GType(_DashboardWidget = {
                           );
     },
 
-    _getPuzzleIndexFromPuzzleName: function(fileName) {
+    _getIndexFromFileName: function(fileName) {
+        var match = fileName.match(new RegExp("^(\\d+)"));
+        if (match == null)
+            return 0;
+
+        return parseInt(match[0], 10);
     },
 
     _onPuzzleActivated: function(iconview, path) {

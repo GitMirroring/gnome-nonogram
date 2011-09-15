@@ -27,6 +27,7 @@
     <columns>
       <column type="gchararray"/>
       <column type="gchararray"/>
+      <column type="guint"/>
     </columns>
   </object>
   <object class="GtkListStore" id="puzzles_liststore">
@@ -34,6 +35,7 @@
       <column type="gchararray"/>
       <column type="gchararray"/>
       <column type="GdkPixbuf"/>
+      <column type="guint"/>
     </columns>
   </object>
   <object class="DashboardWidget" id="dashboardwidget">
