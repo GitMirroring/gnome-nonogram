@@ -222,7 +222,12 @@ DashboardWidget = new GType(_DashboardWidget = {
     _normalizePuzzleName: function(puzzleName) {
         return puzzleName.replace(new RegExp("\\.[^.]*$"), "")
                          .replace(new RegExp("^[0-9]*[_-]+"), "")
-                         .replace(new RegExp("[-_]+", "g"), " ");
+                         .replace(new RegExp("[-_]+", "g"), " ")
+                         .replace(new RegExp("(\\b)(\\w)", "g"),
+                            function(fullMatch, boundaryMatch, letterMatch) {
+                                return boundaryMatch + letterMatch.toUpperCase();
+                            }
+                          );
     },
 
     _getPuzzleIndexFromPuzzleName: function(fileName) {
