@@ -23,7 +23,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 
 <page xmlns="http://projectmallard.org/1.0/"
       type="topic"
-      id="tutorial-multiple-clors-separated-by-spaces">
+      id="tutorial-multiple-colors-separated-by-spaces">
   <info>
     <link type="guide" xref="tutorial#section7"/>
     <credit type="author copyright">

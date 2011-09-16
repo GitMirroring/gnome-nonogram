@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-partial-line-filling">
   <info>
+    <title type="sort">60</title>
     <link type="guide" xref="tutorial#section6"/>
+    <link type="next" xref="tutorial-multiple-colors-separated-by-spaces"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,38 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Rows with a single strip which is longer than half the width of the row</title>
+  <list>
+    <item>
+      <p>
+        If a row has only one clue number and it is more than half the number
+        of squares in that row, then some pixels in the middle of the row can
+        be filled.
+      </p>
+      <p>
+        How to fill: Let us suppose that the clue number is 7 and the row has
+        10 squares. Squares which occur while counting 7 from the beginning of
+        the row are noted. Similarly, squares which occur while counting 7 from
+        the end of the row are also noted. The squares which have been noted
+        twice can now be marked.
+      </p>
+    </item>
+  </list>
+  <p>
+    Applying the above logic to the <em>Partial Line Filling</em> tutorial
+    puzzle:
+  </p>
+  <media type="image" src="figures/tutorial6-1.png">
+    <p>An image of the <em>Partial Line Filling</em> tutorial puzzle at the
+    beginning</p>
+  </media>
+  <p>
+    the first row can be partially filled like this:
+  </p>
+  <media type="image" src="figures/tutorial6-2.png">
+    <p>An image of the <em>Partial Line Filling</em> tutorial puzzle after
+    applying the above logic</p>
+  </media>
+  <p>
+    The same logic can be applied to the first column as well.
+  </p>
 </page>
