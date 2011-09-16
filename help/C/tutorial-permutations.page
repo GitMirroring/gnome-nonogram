@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-permutations">
   <info>
+    <title type="sort">90</title>
     <link type="guide" xref="tutorial#section9"/>
+    <link type="next" xref="tutorial-multiple-solutions"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,44 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Eliminating squares which lead to an unsolvable state</title>
+  <list>
+    <item>
+      <p>
+        It can be determined that some squares are background squares. This can
+        be done if filling them with foreground color and trying to fill the
+        rest of the puzzle leads to a situation where it is impossible to
+        satisfy all the number clues.
+      </p>
+    </item>
+  </list>
+  <p>
+    Applying logic from earlier puzzles to <em>Permutations</em> tutorial
+    puzzle:
+  </p>
+  <media type="image" src="figures/tutorial9-1.png">
+    <p>An image of the <em>Permutations</em> tutorial puzzle at the
+    beginning</p>
+  </media>
+  <p>
+  the puzzle gets partially filled like this:
+  </p>
+  <media type="image" src="figures/tutorial9-2.png">
+    <p>An image of the <em>Permutations</em> tutorial puzzle after applying
+    logic from earlier puzzles</p>
+  </media>
+  <p>
+    Filling the top left square of the puzzle leads to an impossible to solve
+    configuration like this:
+  </p>
+  <media type="image" src="figures/tutorial9-3.png">
+    <p>An image of the <em>Permutations</em> tutorial puzzle after filling the
+    top left square and the subsequent unsolvable state of the puzzle</p>
+  </media>
+  <p>
+    Only one possibility remains for the top left square:
+  </p>
+  <media type="image" src="figures/tutorial9-4.png">
+    <p>An image of the <em>Permutations</em> tutorial puzzle after filling the
+    top left square with background color</p>
+  </media>
 </page>
