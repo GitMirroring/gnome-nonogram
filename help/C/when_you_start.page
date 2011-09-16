@@ -43,65 +43,140 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>When you start GNOME Nonogram</title>
-  <p>
-    When you start <app>GNOME Nonogram</app>, the following window is
-    displayed:
-  </p>
 
-  <figure>
-    <title>GNOME Nonogram Window</title>
-    <media type="image" src="figures/main-window-dashboard.png">
-      <p>
-        The window that appears when you start GNOME Nonogram
-      </p>
-    </media>
-  </figure>
+  <section>
+    <title>GNOME Nonogram Window - Dashboard</title>
+    <p>
+      When you start <app>GNOME Nonogram</app>, the following window is
+      displayed:
+    </p>
 
-  <p>
-    The <app>GNOME Nonogram</app> window contains the following elements:
-  </p>
-  <terms>
-    <item>
-      <title>Menubar</title>
-      <p>
-        The menus on the menubar contain most of the commands that you need to
-        solve nonograms.
-      </p>
-    </item>
-    <item>
-      <title>Toolbar</title>
-      <p>
-        The toolbar contains a commands to start a new game when the display
-        area is showing the dashboard. When the display area is showing the
-        game it contains commands to start a new game, switch to dashboard view
-        and restart a game.
-      </p>
-    </item>
-    <item>
-      <title>Display Area</title>
-      <p>
-        The display area either shows either the dashboard or the game.
-      </p>
-    </item>
-    <item>
-      <title>Dashboard Side Pane</title>
-      <p>
-        The side pane in the dashboard displays a list of puzzle sets. All the
-        puzzles available in <app>GNOME Nonogram</app> are origanised into
-        named puzzle sets.
-      </p>
-    </item>
-    <item>
-      <title>Dashboard</title>
-      <p>
-        The dashboard displays the list of puzzles available in the currently
-        selected puzzle set. The current selected puzzle set is shown in the
-        dashboard side pane. To show puzzles from a different puzzle set,
-        choose the desired puzzle set from the dashboard side pane.
-      </p>
-      <p>
-        To start solving a desired puzzle, double click on it.
-      </p>
-    </item>
-  </terms>
+    <figure>
+      <title>GNOME Nonogram Window - Dashboard</title>
+      <media type="image" src="figures/main-window-dashboard.png">
+        <p>
+          The window that appears when you start GNOME Nonogram
+        </p>
+      </media>
+    </figure>
+
+    <p>
+      The <app>GNOME Nonogram</app> window in dashboard view contains the
+      following elements:
+    </p>
+    <terms>
+      <item>
+        <title>Menubar</title>
+        <p>
+          The menus on the menubar contain most of the commands that you need to
+          solve nonograms.
+        </p>
+      </item>
+      <item>
+        <title>Toolbar</title>
+        <p>
+          The toolbar contains a commands to start a new game when the display
+          area is showing the dashboard. When the display area is showing the
+          game it contains commands to start a new game, switch to dashboard view
+          and restart a game.
+        </p>
+      </item>
+      <item>
+        <title>Display Area</title>
+        <p>
+          The display area either shows either the dashboard or the game.
+        </p>
+      </item>
+      <item>
+        <title>Dashboard Side Pane</title>
+        <p>
+          The side pane in the dashboard displays a list of puzzle sets. All the
+          puzzles available in <app>GNOME Nonogram</app> are origanised into
+          named puzzle sets.
+        </p>
+      </item>
+      <item>
+        <title>Dashboard</title>
+        <p>
+          The dashboard displays the list of puzzles available in the currently
+          selected puzzle set. The current selected puzzle set is shown in the
+          dashboard side pane. To show puzzles from a different puzzle set,
+          choose the desired puzzle set from the dashboard side pane.
+        </p>
+        <p>
+          To start solving a desired puzzle, double click on it.
+        </p>
+      </item>
+    </terms>
+  </section>
+
+  <section>
+    <title>GNOME Nonogram Window - Game</title>
+    <p>
+      After you start a game, the view changes to resemble the following:
+    </p>
+
+    <figure>
+      <title>GNOME Nonogram Window - Game</title>
+      <media type="image" src="figures/main-window-game-view.png">
+        <p>
+          The window that appears when you start a game
+        </p>
+      </media>
+    </figure>
+
+    <p>
+      The <app>GNOME Nonogram</app> window in game view contains the
+      following elements:
+    </p>
+    <terms>
+      <item>
+        <title>Game Grid</title>
+        <p>
+          The game grid displays a table of squares that need to be filled to
+          solve a puzzle. To the left of each row are numbers that form the
+          clue for that row. At the top of each column are numbers that form
+          the clue for that column.
+        </p>
+      </item>
+      <item>
+        <title>Palette</title>
+        <p>
+          The color palette contains various colors to choose from while
+          drawing on the grid.
+        </p>
+      </item>
+      <item>
+        <title>Eraser</title>
+        <p>
+          The first button in the palette is an eraser. You may press
+          <key>Q</key> to select the eraser. You may also press the <key>Middle
+          Mouse Button</key> to directly use the eraser without selecting it
+          first.
+        </p>
+      </item>
+      <item>
+        <title>Background Color </title>
+        <p>
+          The second button in the palette is the background color. You may
+          press <key>SPACE</key> to select the background color for
+          drawing. You may also press the <key>Right Mouse Button</key> on a
+          right handed mouse to directly draw with background color without
+          selecting it first. On a left handed mouse, press the <key>Left Mouse
+          Button</key> instead.
+        </p>
+      </item>
+      <item>
+        <title>Foreground Color </title>
+        <p>
+          The rest of the buttons in the palette are foreground colors. You
+          may press <key>1</key> to select the first foreground color,
+          <key>2</key> to select the second foreground color and so on. After
+          you select a foreground color press the <key>Left Mouse Button</key>
+          on a right handed mouse to draw on the grid. On a left handed mouse,
+          press the <key>Right Mouse Button</key> instead.
+        </p>
+      </item>
+    </terms>
+  </section>
 </page>

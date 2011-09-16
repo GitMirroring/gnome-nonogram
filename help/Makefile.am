@@ -50,6 +50,7 @@ DOC_PAGES = \
 
 DOC_FIGURES = \
 	figures/main-window-dashboard.png \
+	figures/main-window-game-view.png \
 	figures/rules1.png \
 	figures/rules2.png \
 	figures/rules3.png \
