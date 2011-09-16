@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-multiple-colors-with-spaces">
   <info>
+    <title type="sort">40</title>
     <link type="guide" xref="tutorial#section4"/>
+    <link type="next" xref="tutorial-single-dot"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,16 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Multiple color strips with spaces which are not between the strips</title>
+  <list>
+    <item>
+      <p>
+        There can be spaces in multiple color puzzles too. An example can be
+        seen by solving <em>Multiple Colors With Spaces</em> tutorial puzzle by
+        applying logic from the earlier tutorials.
+      </p>
+    </item>
+  </list>
+  <media type="image" src="figures/tutorial4-1.png">
+    <p>An image of the <em>Multiple Colors With With Spaces</em> tutorial puzzle at the beginning</p>
+  </media>
 </page>
