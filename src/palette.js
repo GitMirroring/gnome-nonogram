@@ -39,6 +39,7 @@ Palette = new GType(_Palette = {
 
     _NO_COLOR: 0,
 
+    _GDK_KEY_space: 0x020,
     _GDK_KEY_0: 0x030,
     _GDK_KEY_1: 0x031,
     _GDK_KEY_2: 0x032,
@@ -49,12 +50,14 @@ Palette = new GType(_Palette = {
     _GDK_KEY_7: 0x037,
     _GDK_KEY_8: 0x038,
     _GDK_KEY_9: 0x039,
+    _GDK_KEY_Q: 0x051,
 
     _accelGroup: null,
 
     class_init: function(klass, prototype) {
         prototype._NO_COLOR = _Palette._NO_COLOR;
 
+        prototype._GDK_KEY_space = _Palette._GDK_KEY_space;
         prototype._GDK_KEY_0 = _Palette._GDK_KEY_0;
         prototype._GDK_KEY_1 = _Palette._GDK_KEY_1;
         prototype._GDK_KEY_2 = _Palette._GDK_KEY_2;
@@ -65,6 +68,7 @@ Palette = new GType(_Palette = {
         prototype._GDK_KEY_7 = _Palette._GDK_KEY_7;
         prototype._GDK_KEY_8 = _Palette._GDK_KEY_8;
         prototype._GDK_KEY_9 = _Palette._GDK_KEY_9;
+        prototype._GDK_KEY_Q = _Palette._GDK_KEY_Q;
 
         prototype._accelGroup = _Palette._accelGroup;
 
@@ -116,53 +120,61 @@ Palette = new GType(_Palette = {
     },
 
     _addButton: function(color, keyIndex, tooltipText) {
-        button = new PaletteButton();
+        var button = new PaletteButton();
         button.setColor(parseInt(color));
         button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
         this.pack_start(button, true, true);
 
-        if (keyIndex < 0 || keyIndex > 9)
+        if (keyIndex < 0 || keyIndex > 11)
             return;
 
         var gdkKeyVal;
         switch (keyIndex) {
             case 0:
-                gdkKeyVal = this._GDK_KEY_1;
+                gdkKeyVal = this._GDK_KEY_Q;
                 break;
 
             case 1:
-                gdkKeyVal = this._GDK_KEY_2;
+                gdkKeyVal = this._GDK_KEY_space;
                 break;
 
             case 2:
-                gdkKeyVal = this._GDK_KEY_3;
+                gdkKeyVal = this._GDK_KEY_1;
                 break;
 
             case 3:
-                gdkKeyVal = this._GDK_KEY_4;
+                gdkKeyVal = this._GDK_KEY_2;
                 break;
 
             case 4:
-                gdkKeyVal = this._GDK_KEY_5;
+                gdkKeyVal = this._GDK_KEY_3;
                 break;
 
             case 5:
-                gdkKeyVal = this._GDK_KEY_6;
+                gdkKeyVal = this._GDK_KEY_4;
                 break;
 
             case 6:
-                gdkKeyVal = this._GDK_KEY_7;
+                gdkKeyVal = this._GDK_KEY_5;
                 break;
 
             case 7:
-                gdkKeyVal = this._GDK_KEY_8;
+                gdkKeyVal = this._GDK_KEY_6;
                 break;
 
             case 8:
-                gdkKeyVal = this._GDK_KEY_9;
+                gdkKeyVal = this._GDK_KEY_7;
                 break;
 
             case 9:
+                gdkKeyVal = this._GDK_KEY_8;
+                break;
+
+            case 10:
+                gdkKeyVal = this._GDK_KEY_9;
+                break;
+
+            case 11:
                 gdkKeyVal = this._GDK_KEY_0;
                 break;
         }
@@ -172,7 +184,7 @@ Palette = new GType(_Palette = {
         if (tooltipText == null)
             tooltipText = "";
         else
-            tooltipText += "\n"
+            tooltipText += "\n";
 
         tooltipText += "<i>Shortcut key: "
                     + Gtk.accelerator_name(gdkKeyVal, 0)
@@ -221,13 +233,15 @@ PaletteButton = new GType(_PaletteButton = {
 
         this._drawingArea = new Gtk.DrawingArea();
         this._drawingArea.set_size_request(32, 16);
-        this._drawingArea.signal.expose_event.connect(Lang.bind(this, this._drawColor));
+        this._drawingArea.signal.expose_event.connect(
+            Lang.bind(this, this._drawColor));
 
         this.set_image(this._drawingArea);
     },
 
     _drawColor: function() {
-        var cairoContext = new Cairo.Context.from_drawable(this._drawingArea.window);
+        var cairoContext = new Cairo.Context.from_drawable(
+            this._drawingArea.window);
 
         var size = this._drawingArea.window.get_size();
         color = this.__color;
