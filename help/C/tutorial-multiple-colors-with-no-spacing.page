@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-multiple-colors-with-no-spacing">
   <info>
+    <title type="sort">30</title>
     <link type="guide" xref="tutorial#section3"/>
+    <link type="next" xref="tutorial-multiple-colors-with-spaces"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,28 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Multiple color strips that add up to occupy the entire row</title>
+  <list>
+    <item>
+      <p>
+        If different colored clue numbers add up to the number of squares in a
+        row, then that row can only be filled in one way.
+      </p>
+    </item>
+  </list>
+  <p>
+    Applying the above logic to the <em>Multiple Colors With No Spacing</em> tutorial
+    puzzle:
+  </p>
+  <media type="image" src="figures/tutorial3-1.png">
+    <p>An image of the <em>Multiple Colors With No Spacing</em> tutorial puzzle at the beginning</p>
+  </media>
+  <p>
+    the second and fourth columns can be filled like this:
+  </p>
+  <media type="image" src="figures/tutorial3-2.png">
+    <p>An image of the <em>Multiple Colors With No Spacing</em> tutorial puzzle after applying the above logic</p>
+  </media>
+  <p>
+    The same logic can be applied to the other columns to solve the puzzle.
+  </p>
 </page>
