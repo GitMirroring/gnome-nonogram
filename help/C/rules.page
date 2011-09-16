@@ -41,7 +41,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Rules</title>
-  <steps>
+  <list type="numbered">
     <item>
       <p>
         For every number on the left of a row of squares there is a strip of colored squares of that length in that row.
@@ -151,10 +151,10 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
         <p>'.' is background, '#' is foreground</p>
       </media>
     </item>
-  </steps>
+  </list>
   <section>
     <title>Additional rules for multiple color puzzles:</title>
-    <steps>
+    <list type="numbered">
       <item>
         <p>
           For puzzles with more than one foreground color, the color of a strip is same as the color of the clue number that describes it.
@@ -173,6 +173,6 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
           <p>'r' is red, 'g' is green, 'b' is blue and '.' is background</p>
         </media>
       </item>
-    </steps>
+    </list>
   </section>
 </page>
