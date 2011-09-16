@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-multiple-colors-separated-by-spaces">
   <info>
+    <title type="sort">70</title>
     <link type="guide" xref="tutorial#section7"/>
+    <link type="next" xref="tutorial-partial-line-filling-with-spaces"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,17 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Multiple color strips with spaces between them</title>
+  <list>
+    <item>
+      <p>
+        There can be spaces between different colored strips. This can be seen
+        in the <em>Multiple Colors Separated By Spaces</em> tutorial puzzle
+        which can be solved by applying logic from earlier tutorials.
+      </p>
+    </item>
+  </list>
+  <media type="image" src="figures/tutorial7-1.png">
+    <p>An image of the <em>Multiple Colors Separated By Spaces</em> tutorial
+    puzzle at the beginning</p>
+  </media>
 </page>
