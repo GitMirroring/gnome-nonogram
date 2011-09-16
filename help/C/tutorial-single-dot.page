@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-single-dot">
   <info>
+    <title type="sort">50</title>
     <link type="guide" xref="tutorial#section5"/>
+    <link type="next" xref="tutorial-partial-line-filling"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,25 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Using row and column clues together</title>
+  <list>
+    <item>
+      <p>
+        Some squares can be filled by seeing the row and column clues
+        together.
+      </p>
+    </item>
+  </list>
+  <p>
+    Applying the above logic to the <em>Single Dot</em> tutorial puzzle:
+  </p>
+  <media type="image" src="figures/tutorial5-1.png">
+    <p>An image of the <em>Single Dot</em> tutorial puzzle at the beginning</p>
+  </media>
+  <p>
+    the puzzle can be solved like this:
+  </p>
+  <media type="image" src="figures/tutorial5-2.png">
+    <p>An image of the <em>Single Dot</em> tutorial puzzle after applying the
+    above logic to solve it</p>
+  </media>
 </page>
