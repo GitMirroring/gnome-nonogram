@@ -32,6 +32,19 @@ DOC_PAGES = \
 	introduction.page \
 	rules.page \
 	starting.page \
+	tutorial.page \
+	tutorial-full-lines.page \
+	tutorial-full-lines-with-spaces.page \
+	tutorial-multiple-colors-with-no-spacing.page \
+	tutorial-multiple-colors-with-spaces.page \
+	tutorial-single-dot.page \
+	tutorial-partial-line-filling.page \
+	tutorial-multiple-colors-separated-by-spaces.page \
+	tutorial-partial-line-filling-with-spaces.page \
+	tutorial-permutations.page \
+	tutorial-multiple-solutions.page \
+	tutorial-multiple-solutions-not-trivial.page \
+	tutorial-solutions-to-all-tutorial-puzzles.page \
 	when_you_start.page \
 	$(NULL)
 

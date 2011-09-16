@@ -1,0 +1,70 @@
+<!--
+Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
+Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
+
+Author: Sunil Mohan Adapa <sunil@medhas.org>
+         O S K Chaitanya <osk@medhas.org>
+
+This file is part of GNOME Nonogram.
+
+GNOME Nonogram is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+GNOME Nonogram is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
+-->
+
+<page xmlns="http://projectmallard.org/1.0/"
+      type="guide"
+      id="tutorial">
+  <info>
+    <link type="guide" xref="index"/>
+    <credit type="author copyright">
+      <name>Sunil Mohan Adapa</name>
+      <email>sunil@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <credit type="author copyright">
+      <name>O S K Chaitanya</name>
+      <email>osk@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <license>
+      <p>GNU General Public License 3.0 or any later version</p>
+    </license>
+  </info>
+  <title>Tutorial</title>
+  <p>
+    This tutorial explains the basic logic for solving puzzles. The topics are written to be studied in the order they are listed.
+  </p>
+  <note style="warning">
+    <p>
+      If you wish to figure the logic out yourself, skip this section and see the rules for solving puzzles instead.
+    </p>
+  </note>
+  <note styoe="tip">
+    <p>
+      Some of the topics mention methods for filling squares in either a row or a column. However, the same logic applies for both rows and columns.
+    </p>
+  </note>
+
+  <section id="section1"/>
+  <section id="section2"/>
+  <section id="section3"/>
+  <section id="section4"/>
+  <section id="section5"/>
+  <section id="section6"/>
+  <section id="section7"/>
+  <section id="section8"/>
+  <section id="section9"/>
+  <section id="section10"/>
+  <section id="section11"/>
+  <section id="section12"/>
+</page>
