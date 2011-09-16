@@ -40,6 +40,11 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>GNOME Nonogram Help</title>
+
+  <section id="getting_started" style="2column">
+    <title>Getting Started</title>
+  </section>
+
   <section id="how_to_play" style="2column">
     <title>How to Play</title>
   </section>

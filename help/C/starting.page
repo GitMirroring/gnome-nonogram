@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="starting">
   <info>
-    <link type="guide" xref="index"/>
+    <link type="guide" xref="index#getting_started"/>
+    <title type="sort">10</title>
+    <desc>How to start the application</desc>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
