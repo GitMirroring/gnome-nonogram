@@ -1,0 +1,178 @@
+<!--
+Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
+Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
+
+Author: Sunil Mohan Adapa <sunil@medhas.org>
+         O S K Chaitanya <osk@medhas.org>
+
+This file is part of GNOME Nonogram.
+
+GNOME Nonogram is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+GNOME Nonogram is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
+-->
+
+<page xmlns="http://projectmallard.org/1.0/"
+      type="topic"
+      id="rules">
+  <info>
+    <link type="guide" xref="index"/>
+    <credit type="author copyright">
+      <name>Sunil Mohan Adapa</name>
+      <email>sunil@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <credit type="author copyright">
+      <name>O S K Chaitanya</name>
+      <email>osk@medhas.org</email>
+      <years>2011</years>
+    </credit>
+    <license>
+      <p>GNU General Public License 3.0 or any later version</p>
+    </license>
+  </info>
+  <title>Rules</title>
+  <steps>
+    <item>
+      <p>
+        For every number on the left of a row of squares there is a strip of colored squares of that length in that row.
+      </p>
+    </item>
+    <item>
+      <p>
+        Strips occur in the order in which the numbers occur in the clue at the left of the row.
+      </p>
+      <media type="image" src="figures/rules1.png">
+        <p>
+          <code>
+            2 3 1 [.##.###.#.]
+          </code>
+        </p>
+        <p>'.' is background, '#' is foreground</p>
+      </media>
+    </item>
+    <item>
+      <p>
+        Strips are seperated from other strips by one or more spaces.
+      </p>
+      <media type="image" src="figures/rules2.png">
+        <p>
+          <code>
+            1 1 3 [#..#...###]
+          </code>
+        </p>
+        <p>'.' is background, '#' is foreground</p>
+      </media>
+    </item>
+    <item>
+      <p>
+        Similarly, numbers at the beginning of a column provide clues about how the squares are colored in that column.
+      </p>
+      <media type="image" src="figures/rules3.png">
+        <p>
+          <code>
+            1
+            3
+           ---
+            #
+            .
+            #
+            #
+            #
+           ---
+          </code>
+        </p>
+        <p>'.' is background, '#' is foreground</p>
+      </media>
+    </item>
+    <item>
+      <p>
+        All the row clues and columns clues must be satisfied.
+      </p>
+      <media type="image" src="figures/rules4.png">
+        <p>
+          <code>
+                  1   1
+                1 1 1 1 1
+               +---------+
+               |. . . . .|
+            1 1|. # . # .|
+               |. . . . .|
+            1 1|# . . . #|
+              3|. # # # .|
+               +---------+
+          </code>
+        </p>
+        <p>'.' is background, '#' is foreground</p>
+      </media>
+    </item>
+    <item>
+      <p>
+        Spaces can be seen as being filled with background color. Squares with spaces need not be filled, although filling them might be useful for solving the puzzle. Usually, white is the background color.
+      </p>
+      <media type="image" src="figures/rules5.png">
+        <p>
+          <code>
+            1 2 4 [#_##__####]
+          </code>
+        </p>
+        <p>'_' is empty, '#' is foreground</p>
+      </media>
+    </item>
+    <item>
+      <p>
+        In the unusual case that the puzzle has multiple solutions, any correct solution is accepted.
+      </p>
+      <media type="image" src="figures/rules6.png">
+        <p>
+          <code>
+              1 1
+             +---+
+            1|. #|
+            1|# .|
+             +---+
+
+              1 1
+             +---+
+            1|# .|
+            1|. #|
+             +---+
+          </code>
+        </p>
+        <p>'.' is background, '#' is foreground</p>
+      </media>
+    </item>
+  </steps>
+  <section>
+    <title>Additional rules for multiple color puzzles:</title>
+    <steps>
+      <item>
+        <p>
+          For puzzles with more than one foreground color, the color of a strip is same as the color of the clue number that describes it.
+        </p>
+      </item>
+      <item>
+        <p>
+          Strips of a different color occurring one after the other need not have a space between them.
+        </p>
+        <media type="image" src="figures/rules7.png">
+          <p>
+            <code>
+              2r 5g 3b [rrgggg.bbb]
+            </code>
+          </p>
+          <p>'r' is red, 'g' is green, 'b' is blue and '.' is background</p>
+        </media>
+      </item>
+    </steps>
+  </section>
+</page>

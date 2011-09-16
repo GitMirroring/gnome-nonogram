@@ -30,12 +30,20 @@ DOC_ID = gnome-nonogram
 DOC_PAGES = \
 	index.page \
 	introduction.page \
+	rules.page \
 	starting.page \
 	when_you_start.page \
 	$(NULL)
 
 DOC_FIGURES = \
 	figures/main-window-dashboard.png \
+	figures/rules1.png \
+	figures/rules2.png \
+	figures/rules3.png \
+	figures/rules4.png \
+	figures/rules5.png \
+	figures/rules6.png \
+	figures/rules7.png \
 	$(NULL)
 
 DOC_LINGUAS = \
