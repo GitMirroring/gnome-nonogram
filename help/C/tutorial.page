@@ -44,16 +44,19 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   </info>
   <title>Tutorial</title>
   <p>
-    This tutorial explains the basic logic for solving puzzles. The topics are written to be studied in the order they are listed.
+    This tutorial explains the basic logic for solving puzzles. The topics are
+    written to be studied in the order they are listed.
   </p>
   <note style="warning">
     <p>
-      If you wish to figure the logic out yourself, skip this section and see the rules for solving puzzles instead.
+      If you wish to figure the logic out yourself, skip this section and see
+      the rules for solving puzzles instead.
     </p>
   </note>
-  <note styoe="tip">
+  <note style="tip">
     <p>
-      Some of the topics mention methods for filling squares in either a row or a column. However, the same logic applies for both rows and columns.
+      Some of the topics mention methods for filling squares in either a row or
+      a column. However, the same logic applies for both rows and columns.
     </p>
   </note>
 

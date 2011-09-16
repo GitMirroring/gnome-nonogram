@@ -42,7 +42,8 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       <p>GNU General Public License 3.0 or any later version</p>
     </license>
   </info>
-  <title>Multiple color strips with spaces which are not between the strips</title>
+  <title>Multiple color strips with spaces which are not between the
+  strips</title>
   <list>
     <item>
       <p>
@@ -53,6 +54,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </item>
   </list>
   <media type="image" src="figures/tutorial4-1.png">
-    <p>An image of the <em>Multiple Colors With With Spaces</em> tutorial puzzle at the beginning</p>
+    <p>An image of the <em>Multiple Colors With With Spaces</em> tutorial
+    puzzle at the beginning</p>
   </media>
 </page>

@@ -79,7 +79,8 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </item>
     <item>
       <p>
-        Similarly, numbers at the beginning of a column provide clues about how the squares are colored in that column.
+        Similarly, numbers at the beginning of a column provide clues about how
+        the squares are colored in that column.
       </p>
       <media type="image" src="figures/rules3.png">
         <p>
@@ -121,7 +122,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </item>
     <item>
       <p>
-        Spaces can be seen as being filled with background color. Squares with spaces need not be filled, although filling them might be useful for solving the puzzle. Usually, white is the background color.
+        Spaces can be seen as being filled with background color. Squares with
+        spaces need not be filled, although filling them might be useful for
+        solving the puzzle. Usually, white is the background color.
       </p>
       <media type="image" src="figures/rules5.png">
         <p>
@@ -134,7 +137,8 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </item>
     <item>
       <p>
-        In the unusual case that the puzzle has multiple solutions, any correct solution is accepted.
+        In the unusual case that the puzzle has multiple solutions, any correct
+        solution is accepted.
       </p>
       <media type="image" src="figures/rules6.png">
         <p>
@@ -161,12 +165,14 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     <list type="numbered">
       <item>
         <p>
-          For puzzles with more than one foreground color, the color of a strip is same as the color of the clue number that describes it.
+          For puzzles with more than one foreground color, the color of a strip
+          is same as the color of the clue number that describes it.
         </p>
       </item>
       <item>
         <p>
-          Strips of a different color occurring one after the other need not have a space between them.
+          Strips of a different color occurring one after the other need not
+          have a space between them.
         </p>
         <media type="image" src="figures/rules7.png">
           <p>

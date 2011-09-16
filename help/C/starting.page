@@ -51,6 +51,8 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       style="menuitem">Nonogram</gui></guiseq>
       </p>
     </item>
-    <item><p>Execute the following command: <cmd>gnome-nonogram</cmd></p></item>
+    <item>
+      <p>Execute the following command:<cmd>gnome-nonogram</cmd></p>
+    </item>
   </list>
 </page>

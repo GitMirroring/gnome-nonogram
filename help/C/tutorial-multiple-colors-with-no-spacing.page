@@ -52,17 +52,19 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </item>
   </list>
   <p>
-    Applying the above logic to the <em>Multiple Colors With No Spacing</em> tutorial
-    puzzle:
+    Applying the above logic to the <em>Multiple Colors With No Spacing</em>
+    tutorial puzzle:
   </p>
   <media type="image" src="figures/tutorial3-1.png">
-    <p>An image of the <em>Multiple Colors With No Spacing</em> tutorial puzzle at the beginning</p>
+    <p>An image of the <em>Multiple Colors With No Spacing</em> tutorial puzzle
+    at the beginning</p>
   </media>
   <p>
     the second and fourth columns can be filled like this:
   </p>
   <media type="image" src="figures/tutorial3-2.png">
-    <p>An image of the <em>Multiple Colors With No Spacing</em> tutorial puzzle after applying the above logic</p>
+    <p>An image of the <em>Multiple Colors With No Spacing</em> tutorial puzzle
+    after applying the above logic</p>
   </media>
   <p>
     The same logic can be applied to the other columns to solve the puzzle.

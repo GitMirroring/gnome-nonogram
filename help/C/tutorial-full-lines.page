@@ -45,10 +45,13 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   <title>Strips as long as the whole row</title>
   <list>
     <item>
-      <p>Rows which have only one clue number which is the same as the number of squares in that row, can be filled completely with foreground color.</p>
+      <p>Rows which have only one clue number which is the same as the number
+      of squares in that row, can be filled completely with foreground
+      color.</p>
     </item>
     <item>
-      <p>Similarly rows with no clue numbers can be completely filled with background color</p>
+      <p>Similarly rows with no clue numbers can be completely filled with
+      background color</p>
     </item>
   </list>
   <p>
@@ -61,7 +64,8 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     we get:
   </p>
   <media type="image" src="figures/tutorial1-2.png">
-    <p>An image of the <em>Full Lines</em> tutorial puzzle after applying the above logic</p>
+    <p>An image of the <em>Full Lines</em> tutorial puzzle after applying the
+    above logic</p>
   </media>
   <p>
     The puzzle can be solved by further applying the same logic.

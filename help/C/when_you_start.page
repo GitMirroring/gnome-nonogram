@@ -42,7 +42,8 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   </info>
   <title>When you start GNOME Nonogram</title>
   <p>
-    When you start <app>GNOME Nonogram</app>, the following window is displayed:
+    When you start <app>GNOME Nonogram</app>, the following window is
+    displayed:
   </p>
 
   <figure>
@@ -61,13 +62,17 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     <item>
       <title>Menubar</title>
       <p>
-        The menus on the menubar contain most of the commands that you need to solve nonograms.
+        The menus on the menubar contain most of the commands that you need to
+        solve nonograms.
       </p>
     </item>
     <item>
       <title>Toolbar</title>
       <p>
-        The toolbar contains a commands to start a new game when the display area is showing the dashboard. When the display area is showing the game it contains commands to start a new game, switch to dashboard view and restart a game.
+        The toolbar contains a commands to start a new game when the display
+        area is showing the dashboard. When the display area is showing the
+        game it contains commands to start a new game, switch to dashboard view
+        and restart a game.
       </p>
     </item>
     <item>
@@ -79,13 +84,18 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     <item>
       <title>Dashboard Side Pane</title>
       <p>
-        The side pane in the dashboard displays a list of puzzle sets. All the puzzles available in <app>GNOME Nonogram</app> are origanised into named puzzle sets.
+        The side pane in the dashboard displays a list of puzzle sets. All the
+        puzzles available in <app>GNOME Nonogram</app> are origanised into
+        named puzzle sets.
       </p>
     </item>
     <item>
       <title>Dashboard</title>
       <p>
-        The dashboard displays the list of puzzles available in the currently selected puzzle set. The current selected puzzle set is shown in the dashboard side pane. To show puzzles from a different puzzle set, choose the desired puzzle set from the dashboard side pane.  
+        The dashboard displays the list of puzzles available in the currently
+        selected puzzle set. The current selected puzzle set is shown in the
+        dashboard side pane. To show puzzles from a different puzzle set,
+        choose the desired puzzle set from the dashboard side pane.
       </p>
       <p>
         To start solving a desired puzzle, double click on it.
