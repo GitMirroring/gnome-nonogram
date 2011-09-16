@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="rules">
   <info>
-    <link type="guide" xref="index"/>
+    <link type="guide" xref="index#how_to_play"/>
+    <title type="sort">10</title>
+    <desc>Rules to solve a Nonogram</desc>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -44,12 +46,14 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   <list type="numbered">
     <item>
       <p>
-        For every number on the left of a row of squares there is a strip of colored squares of that length in that row.
+        For every number on the left of a row of squares there is a strip of
+        colored squares of that length in that row.
       </p>
     </item>
     <item>
       <p>
-        Strips occur in the order in which the numbers occur in the clue at the left of the row.
+        Strips occur in the order in which the numbers occur in the clue at the
+        left of the row.
       </p>
       <media type="image" src="figures/rules1.png">
         <p>

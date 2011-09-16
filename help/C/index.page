@@ -39,5 +39,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       <p>GNU General Public License 3.0 or any later version</p>
     </license>
   </info>
-<title>GNOME Nonogram Help</title>
+  <title>GNOME Nonogram Help</title>
+  <section id="how_to_play" style="2column">
+    <title>How to Play</title>
+  </section>
+
 </page>

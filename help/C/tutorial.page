@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="guide"
       id="tutorial">
   <info>
-    <link type="guide" xref="index"/>
+    <link type="guide" xref="index#how_to_play"/>
+    <title type="sort">20</title>
+    <desc>Explanation of basic logic for solving puzzles</desc>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
