@@ -42,11 +42,10 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   </info>
   <title>Introduction</title>
   <p>
-    <em>GNOME Nonogram</em> is a Free Software picture logic puzzle game for the
-    GNOME desktop environment. It is a digitized version of a
-    <link href="http://en.wikipedia.org/wiki/Nonogram">popular
-    puzzle</link> involving coloring a grid based on number clues to reveal a
-    picture. This puzzle is also known as Griddlers, Hanjie and Paint by
-    Numbers.
+    <app>GNOME Nonogram</app> is a Free Software picture logic puzzle game for
+    the GNOME desktop environment. It is a digitized version of a <link
+    href="http://en.wikipedia.org/wiki/Nonogram">popular puzzle</link>
+    involving coloring a grid based on number clues to reveal a picture. This
+    puzzle is also known as Griddlers, Hanjie and Paint by Numbers.
   </p>
 </page>

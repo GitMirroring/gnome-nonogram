@@ -42,10 +42,15 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   </info>
   <title>Starting GNOME Nonogram</title>
   <p>
-    You can start <em>GNOME Nonogram</em> in the following ways:
+    You can start <app>GNOME Nonogram</app> in the following ways:
   </p>
   <list>
-    <item><p>From <cmd>Applications</cmd> menu choose <cmd>Games</cmd>→<cmd>Logic</cmd>→<cmd>Nonogram</cmd></p></item>
+    <item>
+      <p>From <gui style="menu">Applications</gui> menu choose <guiseq><gui
+      style="menu">Games</gui><gui style="menu">Logic</gui><gui
+      style="menuitem">Nonogram</gui></guiseq>
+      </p>
+    </item>
     <item><p>Execute the following command: <cmd>gnome-nonogram</cmd></p></item>
   </list>
 </page>

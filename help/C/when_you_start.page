@@ -42,7 +42,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   </info>
   <title>When you start GNOME Nonogram</title>
   <p>
-    When you start <em>GNOME Nonogram</em>, the following window is displayed:
+    When you start <app>GNOME Nonogram</app>, the following window is displayed:
   </p>
 
   <figure>
@@ -55,7 +55,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   </figure>
 
   <p>
-    The <em>GNOME Nonogram</em> window contains the following elements:
+    The <app>GNOME Nonogram</app> window contains the following elements:
   </p>
   <terms>
     <item>
@@ -79,7 +79,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     <item>
       <title>Dashboard Side Pane</title>
       <p>
-        The side pane in the dashboard displays a list of puzzle sets. All the puzzles available in <em>GNOME Nonogram</em> are origanised into named puzzle sets.
+        The side pane in the dashboard displays a list of puzzle sets. All the puzzles available in <app>GNOME Nonogram</app> are origanised into named puzzle sets.
       </p>
     </item>
     <item>
