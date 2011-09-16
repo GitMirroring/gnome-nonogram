@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-multiple-solutions">
   <info>
+    <title type="sort">100</title>
     <link type="guide" xref="tutorial#section10"/>
+    <link type="next" xref="tutorial-multiple-solutions-not-trivial"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,27 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Puzzles with multiple correct solutions</title>
+  <list>
+    <item>
+      <p>
+        There can be more than one way to fill a puzzle grid such that all the
+        clues are satisfied. In such cases, any configuration is accepted as a
+        solution.
+      </p>
+    </item>
+  </list>
+  <p>
+    For the <em>Multiple Solutions</em> tutorial puzzle:
+  </p>
+  <media type="image" src="figures/tutorial10-1.png">
+    <p>An image of the <em>Multiple Solutions</em> tutorial puzzle at the
+    beginning</p>
+  </media>
+  <p>
+    two solutions are possible:
+  </p>
+  <media type="image" src="figures/tutorial10-2.png">
+    <p>An image showing two solutions for the <em>Multiple Solutions</em>
+    tutorial puzzle</p>
+  </media>
 </page>
