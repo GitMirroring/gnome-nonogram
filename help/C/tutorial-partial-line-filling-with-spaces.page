@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-partial-line-filling-with-spaces">
   <info>
+    <title type="sort">80</title>
     <link type="guide" xref="tutorial#section8"/>
+    <link type="next" xref="tutorial-permutations"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,27 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Squares common to all possible ways of filling a row</title>
+  <list>
+    <item>
+      <p>
+        By noting the squares that are common in all the possible ways of
+        filling a row, we may conclude that the common squares can be filled.
+      </p>
+    </item>
+  </list>
+  <p>
+    Applying the above logic to the <em>Partial Line Filling With Spaces</em>
+    tutorial puzzle:
+  </p>
+  <media type="image" src="figures/tutorial8-1.png">
+    <p>An image of the <em>Partial Line Filling With Spaces</em> tutorial
+    puzzle at the beginning</p>
+  </media>
+  <p>
+    the third row can be partially filled like this:
+  </p>
+  <media type="image" src="figures/tutorial8-2.png">
+    <p>An image of the <em>Partial Line Filling With Spaces</em> tutorial
+    puzzle after applying the above logic</p>
+  </media>
 </page>
