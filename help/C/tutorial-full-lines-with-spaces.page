@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-full-lines-with-spaces">
   <info>
+    <title type="sort">20</title>
     <link type="guide" xref="tutorial#section2"/>
+    <link type="next" xref="tutorial-multiple-colors-with-no-spacing"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,29 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Multiple strips that span the entire row separated by single spaces</title>
+  <list>
+    <item>
+      <p>
+        Strips are separated by at least one space. If the clue numbers of a
+        row add up such that they can only accomodate one space between them,
+        then there is only one way to fill that row.
+      </p>
+    </item>
+  </list>
+  <p>
+    Applying the above logic to the <em>Full Lines With Spaces</em> tutorial
+    puzzle:
+  </p>
+  <media type="image" src="figures/tutorial2-1.png">
+    <p>An image of the <em>Full Lines With Spaces</em> tutorial puzzle at the beginning</p>
+  </media>
+  <p>
+    the fourth row can be filled like this:
+  </p>
+  <media type="image" src="figures/tutorial2-2.png">
+    <p>An image of the <em>Full Lines With Spaces</em> tutorial puzzle after applying the above logic</p>
+  </media>
+  <p>
+    The same logic can be applied to the second and third rows as well.
+  </p>
 </page>

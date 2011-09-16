@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-full-lines">
   <info>
+    <title type="sort">10</title>
     <link type="guide" xref="tutorial#section1"/>
+    <link type="next" xref="tutorial-full-lines-with-spaces"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,27 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Strips as long as the whole row</title>
+  <list>
+    <item>
+      <p>Rows which have only one clue number which is the same as the number of squares in that row, can be filled completely with foreground color.</p>
+    </item>
+    <item>
+      <p>Similarly rows with no clue numbers can be completely filled with background color</p>
+    </item>
+  </list>
+  <p>
+    Applying the above logic to the <em>Full Lines</em> tutorial puzzle:
+  </p>
+  <media type="image" src="figures/tutorial1-1.png">
+    <p>An image of the <em>Full Lines</em> tutorial puzzle at the beginning</p>
+  </media>
+  <p>
+    we get:
+  </p>
+  <media type="image" src="figures/tutorial1-2.png">
+    <p>An image of the <em>Full Lines</em> tutorial puzzle after applying the above logic</p>
+  </media>
+  <p>
+    The puzzle can be solved by further applying the same logic.
+  </p>
 </page>
