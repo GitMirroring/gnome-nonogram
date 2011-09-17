@@ -78,6 +78,7 @@ DOC_FIGURES = \
 	figures/tutorial9-4.png \
 	figures/tutorial10-1.png \
 	figures/tutorial10-2.png \
+	figures/tutorial11-1.png \
 	$(NULL)
 
 DOC_LINGUAS = \

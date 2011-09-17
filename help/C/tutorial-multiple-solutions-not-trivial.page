@@ -25,7 +25,9 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-multiple-solutions-not-trivial">
   <info>
+    <title type="sort">110</title>
     <link type="guide" xref="tutorial#section11"/>
+    <link type="next" xref="tutorial-solutions-to-all-tutorial-puzzles"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>
@@ -41,4 +43,17 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Slightly harder puzzle with multiple solutions</title>
+  <list>
+    <item>
+      <p>
+        The <em>Multiple Solutions Not Trivial</em> tutorial can be solved by
+        applying logic from the earlier tutorials. It is designed to be
+        slightly harder than the <em>Multiple Solutions</em> tutorial.
+      </p>
+    </item>
+  </list>
+  <media type="image" src="figures/tutorial11-1.png">
+    <p>An image of the <em>Multiple Solutions Not Trivial</em> tutorial puzzle
+    at the beginning</p>
+  </media>
 </page>
