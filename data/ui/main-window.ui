@@ -26,9 +26,6 @@
   <object class="GtkImage" id="continue_image">
     <property name="stock">gtk-jump-to</property>
   </object>
-  <object class="GtkImage" id="tutorial_image">
-    <property name="stock">gtk-info</property>
-  </object>
   <object class="GtkAccelGroup" id="palette_accelgroup"/>
   <object class="MainWindow" id="mainwindow">
     <property name="title" translatable="yes">GNOME Nonogram</property>
@@ -50,9 +47,7 @@
                   <object class="GtkMenu" id="game_menu">
                     <child>
                       <object class="GtkImageMenuItem" id="tutorial_menuitem">
-                        <property name="label" translatable="yes">_Tutorial</property>
-                        <property name="use_underline">True</property>
-                        <property name="image">tutorial_image</property>
+                        <property name="related_action">tutorial_action</property>
                       </object>
                     </child>
                     <child>
