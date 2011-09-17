@@ -44,7 +44,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
   </info>
   <title>When you start GNOME Nonogram</title>
 
-  <section>
+  <section id="main_window_dashboard">
     <title>GNOME Nonogram Window - Dashboard</title>
     <p>
       When you start <app>GNOME Nonogram</app>, the following window is
@@ -110,7 +110,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </terms>
   </section>
 
-  <section>
+  <section id="main_window_game">
     <title>GNOME Nonogram Window - Game</title>
     <p>
       After you start a game, the view changes to resemble the following:

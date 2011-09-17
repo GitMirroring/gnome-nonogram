@@ -160,7 +160,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       </media>
     </item>
   </list>
-  <section>
+  <section id="additional_rules">
     <title>Additional rules for multiple color puzzles:</title>
     <list type="numbered">
       <item>
