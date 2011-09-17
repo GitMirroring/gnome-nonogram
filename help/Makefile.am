@@ -94,4 +94,4 @@ DOC_FIGURES = \
 DOC_LINGUAS = \
 	$(NULL)
 
-doc-hook: doc-dist-hook
+dist-hook: doc-dist-hook
