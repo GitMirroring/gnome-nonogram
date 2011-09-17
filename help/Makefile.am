@@ -60,25 +60,35 @@ DOC_FIGURES = \
 	figures/rules7.png \
 	figures/tutorial1-1.png \
 	figures/tutorial1-2.png \
+	figures/tutorial1-3.png \
 	figures/tutorial2-1.png \
 	figures/tutorial2-2.png \
+	figures/tutorial2-3.png \
 	figures/tutorial3-1.png \
 	figures/tutorial3-2.png \
+	figures/tutorial3-3.png \
 	figures/tutorial4-1.png \
+	figures/tutorial4-2.png \
 	figures/tutorial5-1.png \
 	figures/tutorial5-2.png \
+	figures/tutorial5-3.png \
 	figures/tutorial6-1.png \
 	figures/tutorial6-2.png \
+	figures/tutorial6-3.png \
 	figures/tutorial7-1.png \
+	figures/tutorial7-2.png \
 	figures/tutorial8-1.png \
 	figures/tutorial8-2.png \
+	figures/tutorial8-3.png \
 	figures/tutorial9-1.png \
 	figures/tutorial9-2.png \
 	figures/tutorial9-3.png \
 	figures/tutorial9-4.png \
+	figures/tutorial9-5.png \
 	figures/tutorial10-1.png \
 	figures/tutorial10-2.png \
 	figures/tutorial11-1.png \
+	figures/tutorial11-2.png \
 	$(NULL)
 
 DOC_LINGUAS = \

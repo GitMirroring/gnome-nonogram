@@ -42,4 +42,84 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
     </license>
   </info>
   <title>Solutions to all tutorial puzzles</title>
+  <p>
+    <em>Full Lines</em>:
+  </p>
+  <media type="image" src="figures/tutorial1-3.png">
+    <p>Solution image for<em>Full Lines</em> tutorial puzzle</p>
+  </media>
+
+  <p>
+    <em>Full Lines With Spaces</em>:
+  </p>
+  <media type="image" src="figures/tutorial2-3.png">
+    <p>Solution image for<em>Full Lines With Spaces</em> tutorial puzzle</p>
+  </media>
+
+  <p>
+    <em>Multiple Colors With No Spacing</em>:
+  </p>
+  <media type="image" src="figures/tutorial3-3.png">
+    <p>Solution image for<em>Multiple Colors With No Spacing</em> tutorial
+    puzzle</p>
+  </media>
+
+  <p>
+    <em>Multiple Colors With Spaces</em>:
+  </p>
+  <media type="image" src="figures/tutorial4-2.png">
+    <p>Solution image for<em>Multiple Colors With Spaces</em> tutorial
+    puzzle</p>
+  </media>
+
+  <p>
+    <em>Single Dot</em>:
+  </p>
+  <media type="image" src="figures/tutorial5-3.png">
+    <p>Solution image for<em>Single Dot</em> tutorial puzzle</p>
+  </media>
+
+  <p>
+    <em>Partial Line Filling</em>:
+  </p>
+  <media type="image" src="figures/tutorial6-3.png">
+    <p>Solution image for<em>Partial Line Filling</em> tutorial puzzle</p>
+  </media>
+
+  <p>
+    <em>Multiple Colors Separated By Spaces</em>:
+  </p>
+  <media type="image" src="figures/tutorial7-2.png">
+    <p>Solution image for<em>Multiple Colors Separated by Spaces</em> tutorial
+    puzzle</p>
+  </media>
+
+  <p>
+    <em>Partial Line Filling With Spaces</em>:
+  </p>
+  <media type="image" src="figures/tutorial8-3.png">
+    <p>Solution image for<em>Partial Line Filling With Spaces</em> tutorial
+    puzzle</p>
+  </media>
+
+  <p>
+    <em>Permutations</em>:
+  </p>
+  <media type="image" src="figures/tutorial9-5.png">
+    <p>Solution image for<em>Permutations</em> tutorial puzzle</p>
+  </media>
+
+  <p>
+    <em>Multiple Solutions</em>:
+  </p>
+  <media type="image" src="figures/tutorial10-2.png">
+    <p>Solution image for<em>Multiple Solutions</em> tutorial puzzle</p>
+  </media>
+
+  <p>
+    <em>Multiple Solutions Not Trivial</em>:
+  </p>
+  <media type="image" src="figures/tutorial11-2.png">
+    <p>Solution image for<em>Multiple Solutions Not Trivial</em> tutorial puzzle</p>
+  </media>
 </page>
