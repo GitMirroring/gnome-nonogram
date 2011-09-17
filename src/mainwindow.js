@@ -129,11 +129,11 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _howToPlay: function() {
-        this._openHelp("how_to_play");
+        this._openHelp();
     },
 
     _openHelp: function(section) {
-        url = "ghelp:gnome-nonogram";
+        var url = "ghelp:gnome-nonogram";
 
         if (section != null)
             url += "?" + section;
