@@ -34,7 +34,6 @@ EXTRA_DIST = \
 	$(NULL)
 
 DISTCLEANFILES = \
-	gnome-doc-utils.make \
 	$(NULL)
 
 DISTCHECK_CONFIGURE_FLAGS = \
