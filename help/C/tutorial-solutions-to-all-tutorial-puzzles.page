@@ -26,7 +26,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       type="topic"
       id="tutorial-solutions-to-all-tutorial-puzzles">
   <info>
-    <link type="guide" xref="tutorial#section12"/>
+    <link type="guide" xref="tutorial"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
       <email>sunil@medhas.org</email>

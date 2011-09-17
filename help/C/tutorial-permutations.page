@@ -26,7 +26,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       id="tutorial-permutations">
   <info>
     <title type="sort">90</title>
-    <link type="guide" xref="tutorial#section9"/>
+    <link type="guide" xref="tutorial"/>
     <link type="next" xref="tutorial-multiple-solutions"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>

@@ -26,7 +26,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       id="tutorial-multiple-solutions">
   <info>
     <title type="sort">100</title>
-    <link type="guide" xref="tutorial#section10"/>
+    <link type="guide" xref="tutorial"/>
     <link type="next" xref="tutorial-multiple-solutions-not-trivial"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>

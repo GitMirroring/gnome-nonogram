@@ -26,7 +26,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       id="tutorial-partial-line-filling-with-spaces">
   <info>
     <title type="sort">80</title>
-    <link type="guide" xref="tutorial#section8"/>
+    <link type="guide" xref="tutorial"/>
     <link type="next" xref="tutorial-permutations"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>

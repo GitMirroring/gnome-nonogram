@@ -26,7 +26,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       id="tutorial-partial-line-filling">
   <info>
     <title type="sort">60</title>
-    <link type="guide" xref="tutorial#section6"/>
+    <link type="guide" xref="tutorial"/>
     <link type="next" xref="tutorial-multiple-colors-separated-by-spaces"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>

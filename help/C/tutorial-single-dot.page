@@ -26,7 +26,7 @@ along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
       id="tutorial-single-dot">
   <info>
     <title type="sort">50</title>
-    <link type="guide" xref="tutorial#section5"/>
+    <link type="guide" xref="tutorial"/>
     <link type="next" xref="tutorial-partial-line-filling"/>
     <credit type="author copyright">
       <name>Sunil Mohan Adapa</name>
