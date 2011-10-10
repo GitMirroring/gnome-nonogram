@@ -301,13 +301,20 @@ GameWidget = new GType(_GameWidget = {
             return;
         }
 
-        var columnClueLineWidth = this._columnClueTableSizeRequest.width
-                                      / this._numColumns;
-        var rowClueLineHeight = this._rowClueTableSizeRequest.height
-                                    / this._numRows;
+        var totalColumnSpacing = this._columnClueTable.column_spacing *
+                                     (this._numColumns - 1);
+        var totalRowSpacing = this._rowClueTable.row_spacing *
+                                  (this._numRows - 1);
 
-        var pixelSize = Math.max(columnClueLineWidth, rowClueLineHeight,
-                                 this._MIN_PIXEL_SIZE);
+        var columnClueLineWidth = (this._columnClueTableSizeRequest.width -
+            totalColumnSpacing) / this._numColumns;
+        var rowClueLineHeight = (this._rowClueTableSizeRequest.height -
+            totalRowSpacing) / this._numRows;
+
+        var pixelSize = Math.max(
+            columnClueLineWidth + this._columnClueTable.column_spacing,
+            rowClueLineHeight + this._rowClueTable.row_spacing,
+            this._MIN_PIXEL_SIZE);
 
         this._pixelGrid.set_size_request(pixelSize * this._numColumns,
                                          pixelSize * this._numRows);
