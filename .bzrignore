@@ -23,3 +23,9 @@ ltmain.sh
 *.la
 *.lo
 gnome-doc-utils.make
+debian/files
+debian/gnome-nonogram
+debian/gnome-nonogram.debhelper.log
+debian/gnome-nonogram.postrm.debhelper
+debian/gnome-nonogram.substvars
+debian/gnome-nonogram.postinst.debhelper
