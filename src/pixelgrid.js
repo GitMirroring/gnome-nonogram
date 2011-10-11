@@ -207,9 +207,26 @@ PixelGrid = new GType(_PixelGrid = {
         }
 
         if (this._pixelUnderPointer != null) {
-            cairoContext.set_source_rgba(0.9, 0.9, 0.9, 0.3);
+            var pattern = new Cairo.LinearGradient(
+                this._pixelUnderPointer.x, 0,
+                this._pixelUnderPointer.x + 1, 0);
+            cairoContext.set_source(pattern);
+            pattern.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.4);
+            pattern.add_color_stop_rgba(0.35, 0.5, 0.5, 0.5, 0.4);
+            pattern.add_color_stop_rgba(0.65, 0.5, 0.5, 0.5, 0.4);
+            pattern.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.4);
             cairoContext.rectangle(this._pixelUnderPointer.x, 0,
                                    1, this._numRows);
+            cairoContext.fill();
+
+            pattern = new Cairo.LinearGradient(
+                0, this._pixelUnderPointer.y,
+                0, this._pixelUnderPointer.y + 1);
+            cairoContext.set_source(pattern);
+            pattern.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.4);
+            pattern.add_color_stop_rgba(0.35, 0.5, 0.5, 0.5, 0.4);
+            pattern.add_color_stop_rgba(0.65, 0.5, 0.5, 0.5, 0.4);
+            pattern.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.4);
             cairoContext.rectangle(0, this._pixelUnderPointer.y,
                                    this._numColumns, 1);
             cairoContext.fill();
