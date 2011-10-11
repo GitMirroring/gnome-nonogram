@@ -123,6 +123,13 @@ MainWindow = new GType(_MainWindow = {
             builder.get_object("switch_to_dashboard_action");
         this._restartGameAction = builder.get_object("restart_game_action");
 
+        // Set white background for entire game area.
+        // Viewport is the nearest ancestor for game widget which does
+        // not have GTK_NO_WINDOW flag set.
+        var viewPort = builder.get_object("game_viewport");
+        viewPort.modify_bg(Gtk.StateType.NORMAL,
+                           { red: 0xffff, green: 0xffff, blue: 0xffff });
+
         this._switchToDashboardView();
     },
 
