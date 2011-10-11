@@ -69,6 +69,7 @@ PixelGrid = new GType(_PixelGrid = {
     __drawingColor: null,
     _unknownPixelsCount: 0,
 
+    _pixelUnderPointer: null,
     _lastPressedButton: null,
     _lastButtonPressPosition: null,
 
@@ -81,6 +82,7 @@ PixelGrid = new GType(_PixelGrid = {
         prototype.__drawingColor = _PixelGrid.__drawingColor;
         prototype._unknownPixelsCount = _PixelGrid._unknownPixelsCount;
 
+        prototype._pixelUnderPointer = _PixelGrid._pixelUnderPointer;
         prototype._lastPressedButton = _PixelGrid._lastPressedButton;
         prototype._lastButtonPressPosition =
             _PixelGrid._lastButtonPressPosition;
@@ -106,22 +108,26 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._getPixelFromWidgetCoordinates =
             _PixelGrid._getPixelFromWidgetCoordinates;
         prototype._onButtonPress = _PixelGrid._onButtonPress;
+        prototype._onButtonRelease = _PixelGrid._onButtonRelease;
         prototype._onMouseMove = _PixelGrid._onMouseMove;
+        prototype._updatePixelUnderPointer =
+            _PixelGrid._updatePixelUnderPointer;
         prototype._setPixelsColor = _PixelGrid._setPixelsColor;
         prototype.revealRemaining = _PixelGrid.revealRemaining;
     },
 
     init: function() {
         this.add_events(Gdk.EventMask.BUTTON_PRESS_MASK);
-        this.add_events(Gdk.EventMask.BUTTON1_MOTION_MASK);
-        this.add_events(Gdk.EventMask.BUTTON2_MOTION_MASK);
-        this.add_events(Gdk.EventMask.BUTTON3_MOTION_MASK);
+        this.add_events(Gdk.EventMask.BUTTON_RELEASE_MASK);
+        this.add_events(Gdk.EventMask.POINTER_MOTION_MASK);
 
         this.signal.expose_event.connect(Lang.bind(this, this._onDraw));
-        this.signal.button_press_event.connect(Lang.bind(this,
-                                                 this._onButtonPress));
-        this.signal.motion_notify_event.connect(Lang.bind(this,
-                                                 this._onMouseMove));
+        this.signal.button_press_event.connect(
+            Lang.bind(this, this._onButtonPress));
+        this.signal.button_release_event.connect(
+            Lang.bind(this, this._onButtonRelease));
+        this.signal.motion_notify_event.connect(
+            Lang.bind(this, this._onMouseMove));
     },
 
     createBlank: function(columns, rows) {
@@ -198,6 +204,15 @@ PixelGrid = new GType(_PixelGrid = {
                 cairoContext.rectangle(j, i, 1, 1);
                 cairoContext.fill();
             }
+        }
+
+        if (this._pixelUnderPointer != null) {
+            cairoContext.set_source_rgba(0.9, 0.9, 0.9, 0.3);
+            cairoContext.rectangle(this._pixelUnderPointer.x, 0,
+                                   1, this._numRows);
+            cairoContext.rectangle(0, this._pixelUnderPointer.y,
+                                   this._numColumns, 1);
+            cairoContext.fill();
         }
 
         cairoContext.set_source_rgb(0.0, 0.0, 0.0);
@@ -284,8 +299,19 @@ PixelGrid = new GType(_PixelGrid = {
         return false;
     },
 
+    _onButtonRelease: function(widget, event) {
+        event = event.button;
+
+        this._lastPressedButton = null;
+        this._lastButtonPressPosition = null;
+
+        return false;
+    },
+
     _onMouseMove: function(widget, event) {
         event = event.motion;
+
+        this._updatePixelUnderPointer(event);
 
         var newColor = this._drawingColor;
         if (this._lastPressedButton == 1)
@@ -353,6 +379,21 @@ PixelGrid = new GType(_PixelGrid = {
         this._setPixelsColor(pixelChanges);
 
         return false;
+    },
+
+    _updatePixelUnderPointer: function(event) {
+        var widgetSize = this.window.get_size();
+        var pixelX = Math.floor(event.x * this._numColumns / widgetSize.width);
+        var pixelY = Math.floor(event.y * this._numRows / widgetSize.height);
+        if (this._pixelUnderPointer != null &&
+            this._pixelUnderPointer.x == pixelX &&
+            this._pixelUnderPointer.y == pixelY) {
+            return;
+        }
+
+        this._pixelUnderPointer = { x: pixelX, y: pixelY };
+
+        this.queue_draw();
     },
 
     _setPixelsColor: function(pixelChanges) {
