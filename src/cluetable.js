@@ -78,6 +78,7 @@ ClueTable = new GType(_ClueTable = {
         prototype.onPuzzleChanged = _ClueTable.onPuzzleChanged;
         prototype.onHighlightChanged = _ClueTable.onHighlightChanged;
         prototype._onPuzzleLinesChanged = _ClueTable._onPuzzleLinesChanged;
+        prototype._setClueSatisfied = _ClueTable._setClueSatisfied;
         prototype._checkFinish = _ClueTable._checkFinish;
         prototype._onExpose = _ClueTable._onExpose;
     },
@@ -110,14 +111,14 @@ ClueTable = new GType(_ClueTable = {
                 this._maxClueLineLength = this._clues[i].length;
         }
 
-        // Reset satisfied flags
-        this.reset();
-
         // Resize
         this._resize();
 
         // Create new children
         this._populateClues();
+
+        // Reset satisfied flags
+        this.reset();
 
         // Show the new children
         this.show_all();
@@ -133,6 +134,10 @@ ClueTable = new GType(_ClueTable = {
                 this._clueLineIsSatisfied.push(true);
             else
                 this._clueLineIsSatisfied.push(false);
+
+            for (var j = 0; j < this._clues[i].length; ++j) {
+                this._setClueSatisfied(i, j, false);
+            }
         }
     },
 
@@ -170,7 +175,8 @@ ClueTable = new GType(_ClueTable = {
                 if (currentColor != this._BACKGROUND_COLOR
                     && currentColor != this._NO_COLOR) {
                     singleLineClues.push({color: currentColor,
-                                          count: currentCount});
+                                          count: currentCount,
+                                          isSatisfied: false});
                 }
 
                 currentColor = puzzlePixels[y][x];
@@ -181,7 +187,8 @@ ClueTable = new GType(_ClueTable = {
         if (currentColor != this._BACKGROUND_COLOR
             && currentColor != this._NO_COLOR) {
             singleLineClues.push({color: currentColor,
-                                  count: currentCount});
+                                  count: currentCount,
+                                  isSatisfied: false});
         }
 
         return singleLineClues;
@@ -214,6 +221,11 @@ ClueTable = new GType(_ClueTable = {
                                               xalign: this.labelTextXAlign,
                                               use_markup: true
                                           });
+
+                if (arrayIndex >= 0) {
+                    array[arrayIndex].label = label;
+                    array[arrayIndex].bareLabelText = labelText;
+                }
 
                 this._addLabel(label, clueLineIndex, clueIndex);
             }
@@ -250,6 +262,19 @@ ClueTable = new GType(_ClueTable = {
                 }
             }
         }
+    },
+
+    _setClueSatisfied: function(clueLineIndex, clueIndex, isSatisfied) {
+        this._clues[clueLineIndex][clueIndex].isSatisfied = isSatisfied;
+
+        label = this._clues[clueLineIndex][clueIndex].label;
+        labelText = this._clues[clueLineIndex][clueIndex].bareLabelText;
+
+        if (isSatisfied == false) {
+            labelText = "<b>" + labelText + "</b>";
+        }
+
+        label.set_label(labelText);
     },
 
     _checkFinish: function() {
