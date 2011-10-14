@@ -58,6 +58,10 @@ PixelGrid = new GType(_PixelGrid = {
         {
             name: "puzzle_changed",
             parameters: [GObject.TYPE_OBJECT]
+        },
+        {
+            name: "highlight_changed",
+            parameters: [GObject.TYPE_OBJECT]
         }
     ],
 
@@ -408,7 +412,10 @@ PixelGrid = new GType(_PixelGrid = {
             return;
         }
 
-        this._pixelUnderPointer = { x: pixelX, y: pixelY };
+        this._pixelUnderPointer = new Pixel();
+        this._pixelUnderPointer.x = pixelX;
+        this._pixelUnderPointer.y = pixelY;
+        this.signal.highlight_changed.emit(this._pixelUnderPointer);
 
         this.queue_draw();
     },
@@ -461,4 +468,9 @@ PixelGrid = new GType(_PixelGrid = {
 PixelChanges = new GType(_PixelChanges = {
     parent: GObject.TYPE_OBJECT,
     name: "PixelChanges"
+});
+
+Pixel = new GType(_Pixel = {
+    parent: GObject.TYPE_OBJECT,
+    name: "Pixel"
 });

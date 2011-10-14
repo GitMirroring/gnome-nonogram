@@ -21,8 +21,13 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
-const Gtk = imports.gi.Gtk;
+const Lang = imports.lang;
+const Cairo = imports.cairo;
 const GObject = imports.gi.GObject;
+const Gdk = imports.gi.Gdk;
+const Gtk = imports.gi.Gtk;
+
+const PixelGrid = imports.pixelgrid;
 
 ClueTable = new GType(_ClueTable = {
     parent: Gtk.Table.type,
@@ -42,6 +47,7 @@ ClueTable = new GType(_ClueTable = {
     _maxClueLineLength: null,
     _clueLineIsSatisfied: [],
     allClueLinesAreSatisfied: false,
+    _highlightedPixel: null,
 
     class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _ClueTable._BACKGROUND_COLOR;
@@ -57,6 +63,7 @@ ClueTable = new GType(_ClueTable = {
         prototype._clueLineIsSatisfied = _ClueTable._clueLineIsSatisfied;
         prototype.allClueLinesAreSatisfied =
             _ClueTable.allClueLinesAreSatisfied;
+        prototype._highlightedPixel = _ClueTable._highlightedPixel;
 
         prototype.setSolutionPuzzlePixels = _ClueTable.setSolutionPuzzlePixels;
         prototype.reset = _ClueTable.reset;
@@ -69,11 +76,16 @@ ClueTable = new GType(_ClueTable = {
             _ClueTable._generateSingleLineCluesOriented;
         prototype._populateClues = _ClueTable._populateClues;
         prototype.onPuzzleChanged = _ClueTable.onPuzzleChanged;
+        prototype.onHighlightChanged = _ClueTable.onHighlightChanged;
         prototype._onPuzzleLinesChanged = _ClueTable._onPuzzleLinesChanged;
         prototype._checkFinish = _ClueTable._checkFinish;
+        prototype._onExpose = _ClueTable._onExpose;
     },
 
     init: function() {
+        this.add_events(Gdk.EventMask.EXPOSURE_MASK);
+
+        this.signal.expose_event.connect(Lang.bind(this, this._onExpose));
     },
 
     setSolutionPuzzlePixels: function(solutionPuzzlePixels) {
@@ -212,6 +224,11 @@ ClueTable = new GType(_ClueTable = {
         // Virtual function: override in derived class
     },
 
+    onHighlightChanged: function(pixelGrid, pixel) {
+        this._highlightedPixel = pixel;
+        this.parent.queue_draw();
+    },
+
     _onPuzzleLinesChanged: function(puzzlePixels, changedLines) {
         for (var line in changedLines) {
             // Keys of the hash are strings, we need integers
@@ -246,6 +263,10 @@ ClueTable = new GType(_ClueTable = {
 
         if (this.allClueLinesAreSatisfied)
             this.signal.all_clues_satisfied.emit();
+    },
+
+    _onExpose: function() {
+        // Virtual function: override in derived class
     }
 });
 
@@ -261,6 +282,7 @@ RowClueTable = new GType(_RowClueTable = {
         prototype._generateSingleLineCluesOriented =
             _RowClueTable._generateSingleLineCluesOriented;
         prototype.onPuzzleChanged = _RowClueTable.onPuzzleChanged;
+        prototype._onExpose = _RowClueTable._onExpose;
     },
 
     _resize: function() {
@@ -309,6 +331,60 @@ RowClueTable = new GType(_RowClueTable = {
         this._onPuzzleLinesChanged(pixelChanges.puzzlePixels, changedLines);
 
         this._checkFinish();
+    },
+
+    _onExpose: function(widget, event) {
+        if (this._highlightedPixel == null)
+            return false;
+
+        var cairoContext = new Cairo.Context.from_drawable(this.window);
+
+        var parentWithWindow = this.parent;
+        while (parentWithWindow.get_has_window() != true) {
+            parentWithWindow = parentWithWindow.parent;
+        }
+
+        var widgetTopLeft = {};
+        this.translate_coordinates(parentWithWindow, 0, 0, widgetTopLeft);
+
+        widgetTopLeft.dest_y -= this.row_spacing / 2; // FIXME: Use padding value
+        cairoContext.translate(widgetTopLeft.dest_x - 1,
+                               widgetTopLeft.dest_y - 1);
+        cairoContext.translate(Math.floor(parentWithWindow.hadjustment.value),
+                               Math.floor(parentWithWindow.vadjustment.value));
+
+        // FIXME: Currently accessing data returned from
+        // gtk_widget_get_acquisition is causing a crash.
+        var pixelGrid = null;
+        this.parent.foreach(
+            function (child) {
+                if (child.get_name() == "pixelgrid") {
+                    pixelGrid = child;
+                }
+            }
+        );
+
+        var height = pixelGrid.window.get_size().height;
+
+        var pixelGridTopLeft = {};
+        pixelGrid.translate_coordinates(parentWithWindow, 0, 0,
+            pixelGridTopLeft);
+        var width = pixelGridTopLeft.dest_x - widgetTopLeft.dest_x;
+
+        cairoContext.scale(width, height / this._numPixelRows);
+        var pattern = new Cairo.LinearGradient(
+            0, this._highlightedPixel.y,
+            0, this._highlightedPixel.y + 1);
+        cairoContext.set_source(pattern);
+        pattern.add_color_stop_rgba(0.0, 0.5, 0.5, 0.5, 0.4);
+        pattern.add_color_stop_rgba(0.35, 1.0, 1.0, 1.0, 0.4);
+        pattern.add_color_stop_rgba(0.65, 1.0, 1.0, 1.0, 0.4);
+        pattern.add_color_stop_rgba(1.0, 0.5, 0.5, 0.5, 0.4);
+        cairoContext.rectangle(0, this._highlightedPixel.y,
+                               1, 1);
+        cairoContext.fill();
+
+        return false;
     }
 });
 
@@ -324,6 +400,7 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         prototype._generateSingleLineCluesOriented =
             _ColumnClueTable._generateSingleLineCluesOriented;
         prototype.onPuzzleChanged = _ColumnClueTable.onPuzzleChanged;
+        prototype._onExpose = _ColumnClueTable._onExpose;
     },
 
     _resize: function() {
@@ -372,5 +449,59 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         this._onPuzzleLinesChanged(pixelChanges.puzzlePixels, changedLines);
 
         this._checkFinish();
+    },
+
+    _onExpose: function(widget, event) {
+        if (this._highlightedPixel == null)
+            return false;
+
+        var cairoContext = new Cairo.Context.from_drawable(this.window);
+
+        var parentWithWindow = this.parent;
+        while (parentWithWindow.get_has_window() != true) {
+            parentWithWindow = parentWithWindow.parent;
+        }
+
+        var widgetTopLeft = {};
+        this.translate_coordinates(parentWithWindow, 0, 0, widgetTopLeft);
+
+        widgetTopLeft.dest_x -= this.column_spacing / 2; // FIXME: Use padding value
+        cairoContext.translate(widgetTopLeft.dest_x - 1,
+                               widgetTopLeft.dest_y - 1);
+        cairoContext.translate(Math.floor(parentWithWindow.hadjustment.value),
+                               Math.floor(parentWithWindow.vadjustment.value));
+
+        // FIXME: Currently accessing data returned from
+        // gtk_widget_get_acquisition is causing a crash.
+        var pixelGrid = null;
+        this.parent.foreach(
+            function (child) {
+                if (child.get_name() == "pixelgrid") {
+                    pixelGrid = child;
+                }
+            }
+        );
+
+        var width = pixelGrid.window.get_size().width;
+
+        var pixelGridTopLeft = {};
+        pixelGrid.translate_coordinates(parentWithWindow, 0, 0,
+            pixelGridTopLeft);
+        var height = pixelGridTopLeft.dest_y - widgetTopLeft.dest_y;
+
+        cairoContext.scale(width / this._numPixelColumns, height);
+        var pattern = new Cairo.LinearGradient(
+            this._highlightedPixel.x, 0,
+            this._highlightedPixel.x + 1, 0);
+        cairoContext.set_source(pattern);
+        pattern.add_color_stop_rgba(0.0, 0.5, 0.5, 0.5, 0.4);
+        pattern.add_color_stop_rgba(0.35, 1.0, 1.0, 1.0, 0.4);
+        pattern.add_color_stop_rgba(0.65, 1.0, 1.0, 1.0, 0.4);
+        pattern.add_color_stop_rgba(1.0, 0.5, 0.5, 0.5, 0.4);
+        cairoContext.rectangle(this._highlightedPixel.x, 0,
+                               1, 1);
+        cairoContext.fill();
+
+        return false;
     }
 });

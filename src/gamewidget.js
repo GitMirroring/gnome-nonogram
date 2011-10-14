@@ -124,6 +124,12 @@ GameWidget = new GType(_GameWidget = {
         this._pixelGrid.signal.puzzle_changed.connect(
             Lang.bind(this._columnClueTable,
                       this._columnClueTable.onPuzzleChanged));
+        this._pixelGrid.signal.highlight_changed.connect(
+            Lang.bind(this._rowClueTable,
+                      this._rowClueTable.onHighlightChanged));
+        this._pixelGrid.signal.highlight_changed.connect(
+            Lang.bind(this._columnClueTable,
+                      this._columnClueTable.onHighlightChanged));
         this._pixelGrid.signal.puzzle_full.connect(
             Lang.bind(this, this._onPuzzleFull));
 
