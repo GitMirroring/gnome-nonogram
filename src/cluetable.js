@@ -226,7 +226,7 @@ ClueTable = new GType(_ClueTable = {
 
     onHighlightChanged: function(pixelGrid, pixel) {
         this._highlightedPixel = pixel;
-        this.parent.queue_draw();
+        this.queue_draw();
     },
 
     _onPuzzleLinesChanged: function(puzzlePixels, changedLines) {
@@ -300,7 +300,7 @@ RowClueTable = new GType(_RowClueTable = {
                     Gtk.AttachOptions.FILL,
                     Gtk.AttachOptions.EXPAND |
                     Gtk.AttachOptions.FILL,
-                    0, 0);
+                    5, 2);
     },
 
     _generateClues: function() {
@@ -418,7 +418,7 @@ ColumnClueTable = new GType(_ColumnClueTable = {
                     Gtk.AttachOptions.FILL,
                     Gtk.AttachOptions.EXPAND |
                     Gtk.AttachOptions.FILL,
-                    0, 0);
+                    5, 0);
     },
 
     _generateClues: function() {
