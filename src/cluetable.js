@@ -347,7 +347,6 @@ RowClueTable = new GType(_RowClueTable = {
         var widgetTopLeft = {};
         this.translate_coordinates(parentWithWindow, 0, 0, widgetTopLeft);
 
-        widgetTopLeft.dest_y -= this.row_spacing / 2; // FIXME: Use padding value
         cairoContext.translate(widgetTopLeft.dest_x - 1,
                                widgetTopLeft.dest_y - 1);
         cairoContext.translate(Math.floor(parentWithWindow.hadjustment.value),
@@ -465,7 +464,6 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         var widgetTopLeft = {};
         this.translate_coordinates(parentWithWindow, 0, 0, widgetTopLeft);
 
-        widgetTopLeft.dest_x -= this.column_spacing / 2; // FIXME: Use padding value
         cairoContext.translate(widgetTopLeft.dest_x - 1,
                                widgetTopLeft.dest_y - 1);
         cairoContext.translate(Math.floor(parentWithWindow.hadjustment.value),
