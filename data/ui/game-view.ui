@@ -62,7 +62,6 @@
                         <property name="right_attach">2</property>
                         <property name="x_options">GTK_FILL</property>
                         <property name="y_options">GTK_FILL</property>
-                        <property name="y_padding">1</property>
                       </packing>
                     </child>
                     <child>

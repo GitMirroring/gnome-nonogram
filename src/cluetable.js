@@ -80,13 +80,11 @@ ClueTable = new GType(_ClueTable = {
         prototype._onPuzzleLinesChanged = _ClueTable._onPuzzleLinesChanged;
         prototype._setClueSatisfied = _ClueTable._setClueSatisfied;
         prototype._checkFinish = _ClueTable._checkFinish;
-        prototype._onExpose = _ClueTable._onExpose;
+        prototype._onDraw = _ClueTable._onDraw;
     },
 
     init: function() {
-        this.add_events(Gdk.EventMask.EXPOSURE_MASK);
-
-        this.signal.expose_event.connect(Lang.bind(this, this._onExpose));
+        this.signal.draw.connect(Lang.bind(this, this._onDraw));
     },
 
     setSolutionPuzzlePixels: function(solutionPuzzlePixels) {
@@ -290,7 +288,7 @@ ClueTable = new GType(_ClueTable = {
             this.signal.all_clues_satisfied.emit();
     },
 
-    _onExpose: function() {
+    _onDraw: function() {
         // Virtual function: override in derived class
     }
 });
@@ -307,7 +305,7 @@ RowClueTable = new GType(_RowClueTable = {
         prototype._generateSingleLineCluesOriented =
             _RowClueTable._generateSingleLineCluesOriented;
         prototype.onPuzzleChanged = _RowClueTable.onPuzzleChanged;
-        prototype._onExpose = _RowClueTable._onExpose;
+        prototype._onDraw = _RowClueTable._onDraw;
     },
 
     _resize: function() {
@@ -358,43 +356,18 @@ RowClueTable = new GType(_RowClueTable = {
         this._checkFinish();
     },
 
-    _onExpose: function(widget, event) {
+    _onDraw: function(widget, cairoContextStruct) {
         if (this._highlightedPixel == null)
             return false;
 
-        var cairoContext = new Cairo.Context.from_drawable(this.window);
+        var cairoContext = new Cairo.Context.steal(cairoContextStruct);
+        this._cairoContext = cairoContext; // FIXME: this is only to keep a ref
+                                           // until the next call
 
-        var parentWithWindow = this.parent;
-        while (parentWithWindow.get_has_window() != true) {
-            parentWithWindow = parentWithWindow.parent;
-        }
+        var height = this.get_allocated_height();
+        var width = this.get_allocated_width();
 
-        var widgetTopLeft = {};
-        this.translate_coordinates(parentWithWindow, 0, 0, widgetTopLeft);
-
-        cairoContext.translate(widgetTopLeft.dest_x - 1,
-                               widgetTopLeft.dest_y - 1);
-        cairoContext.translate(Math.floor(parentWithWindow.hadjustment.value),
-                               Math.floor(parentWithWindow.vadjustment.value));
-
-        // FIXME: Currently accessing data returned from
-        // gtk_widget_get_acquisition is causing a crash.
-        var pixelGrid = null;
-        this.parent.foreach(
-            function (child) {
-                if (child.get_name() == "pixelgrid") {
-                    pixelGrid = child;
-                }
-            }
-        );
-
-        var height = pixelGrid.window.get_size().height;
-
-        var pixelGridTopLeft = {};
-        pixelGrid.translate_coordinates(parentWithWindow, 0, 0,
-            pixelGridTopLeft);
-        var width = pixelGridTopLeft.dest_x - widgetTopLeft.dest_x;
-
+        cairoContext.save();
         cairoContext.scale(width, height / this._numPixelRows);
         var pattern = new Cairo.LinearGradient(
             0, this._highlightedPixel.y,
@@ -407,6 +380,7 @@ RowClueTable = new GType(_RowClueTable = {
         cairoContext.rectangle(0, this._highlightedPixel.y,
                                1, 1);
         cairoContext.fill();
+        cairoContext.restore();
 
         return false;
     }
@@ -424,7 +398,7 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         prototype._generateSingleLineCluesOriented =
             _ColumnClueTable._generateSingleLineCluesOriented;
         prototype.onPuzzleChanged = _ColumnClueTable.onPuzzleChanged;
-        prototype._onExpose = _ColumnClueTable._onExpose;
+        prototype._onDraw = _ColumnClueTable._onDraw;
     },
 
     _resize: function() {
@@ -475,43 +449,18 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         this._checkFinish();
     },
 
-    _onExpose: function(widget, event) {
+    _onDraw: function(widget, cairoContextStruct) {
         if (this._highlightedPixel == null)
             return false;
 
-        var cairoContext = new Cairo.Context.from_drawable(this.window);
+        var cairoContext = new Cairo.Context.steal(cairoContextStruct);
+        this._cairoContext = cairoContext; // FIXME: this is only to keep a ref
+                                           // until the next call
 
-        var parentWithWindow = this.parent;
-        while (parentWithWindow.get_has_window() != true) {
-            parentWithWindow = parentWithWindow.parent;
-        }
+        var height = this.get_allocated_height();
+        var width = this.get_allocated_width();
 
-        var widgetTopLeft = {};
-        this.translate_coordinates(parentWithWindow, 0, 0, widgetTopLeft);
-
-        cairoContext.translate(widgetTopLeft.dest_x - 1,
-                               widgetTopLeft.dest_y - 1);
-        cairoContext.translate(Math.floor(parentWithWindow.hadjustment.value),
-                               Math.floor(parentWithWindow.vadjustment.value));
-
-        // FIXME: Currently accessing data returned from
-        // gtk_widget_get_acquisition is causing a crash.
-        var pixelGrid = null;
-        this.parent.foreach(
-            function (child) {
-                if (child.get_name() == "pixelgrid") {
-                    pixelGrid = child;
-                }
-            }
-        );
-
-        var width = pixelGrid.window.get_size().width;
-
-        var pixelGridTopLeft = {};
-        pixelGrid.translate_coordinates(parentWithWindow, 0, 0,
-            pixelGridTopLeft);
-        var height = pixelGridTopLeft.dest_y - widgetTopLeft.dest_y;
-
+        cairoContext.save();
         cairoContext.scale(width / this._numPixelColumns, height);
         var pattern = new Cairo.LinearGradient(
             this._highlightedPixel.x, 0,
@@ -524,6 +473,7 @@ ColumnClueTable = new GType(_ColumnClueTable = {
         cairoContext.rectangle(this._highlightedPixel.x, 0,
                                1, 1);
         cairoContext.fill();
+        cairoContext.restore();
 
         return false;
     }

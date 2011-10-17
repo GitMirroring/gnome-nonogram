@@ -23,6 +23,8 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
+imports.gi.versions.Gtk = "3.0";
+
 const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder; // Seed fixes for GtkBuilder
 

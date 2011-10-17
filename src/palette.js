@@ -233,17 +233,18 @@ PaletteButton = new GType(_PaletteButton = {
 
         this._drawingArea = new Gtk.DrawingArea();
         this._drawingArea.set_size_request(32, 16);
-        this._drawingArea.signal.expose_event.connect(
+        this._drawingArea.signal.draw.connect(
             Lang.bind(this, this._drawColor));
 
         this.set_image(this._drawingArea);
     },
 
-    _drawColor: function() {
-        var cairoContext = new Cairo.Context.from_drawable(
-            this._drawingArea.window);
+    _drawColor: function(widget, cairoContextStruct) {
+        var cairoContext = new Cairo.Context.steal(cairoContextStruct);
+        this._cairoContext = cairoContext; // FIXME: this is only to keep a ref
+                                           // until the next call
 
-        var size = this._drawingArea.window.get_size();
+        var size = this._drawingArea.get_allocation().allocation;
         color = this.__color;
         if (color == this._NO_COLOR)
             color = this._UNKNOWN_PIXEL_COLOR;

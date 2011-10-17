@@ -125,7 +125,7 @@ PixelGrid = new GType(_PixelGrid = {
         this.add_events(Gdk.EventMask.BUTTON_RELEASE_MASK);
         this.add_events(Gdk.EventMask.POINTER_MOTION_MASK);
 
-        this.signal.expose_event.connect(Lang.bind(this, this._onDraw));
+        this.signal.draw.connect(Lang.bind(this, this._onDraw));
         this.signal.button_press_event.connect(
             Lang.bind(this, this._onButtonPress));
         this.signal.button_release_event.connect(
@@ -187,10 +187,12 @@ PixelGrid = new GType(_PixelGrid = {
         }
     },
 
-    _onDraw: function(drawingArea) {
-        var cairoContext = new Cairo.Context.from_drawable(drawingArea.window);
+    _onDraw: function(widget, cairoContextStruct) {
+        var cairoContext = new Cairo.Context.steal(cairoContextStruct);
+        this._cairoContext = cairoContext; // FIXME: this is only to keep a ref
+                                           // until the next call
 
-        var size = drawingArea.window.get_size();
+        var size = widget.get_allocation().allocation;
         cairoContext.scale(size.width / this._numColumns,
                            size.height / this._numRows);
 
@@ -276,7 +278,7 @@ PixelGrid = new GType(_PixelGrid = {
     },
 
     _getPixelFromWidgetCoordinates: function(x, y) {
-        var widgetSize = this.window.get_size();
+        var widgetSize = this.get_allocation().allocation;
 
         var row = Math.floor(y * this._numRows / widgetSize.height);
         var column = Math.floor(x * this._numColumns / widgetSize.width);
@@ -344,7 +346,7 @@ PixelGrid = new GType(_PixelGrid = {
         else
             return false;
 
-        var widgetSize = this.window.get_size();
+        var widgetSize = this.get_allocation().allocation;
         if (event.x < 0)
             event.x = 0;
 
@@ -403,7 +405,7 @@ PixelGrid = new GType(_PixelGrid = {
     },
 
     _updatePixelUnderPointer: function(event) {
-        var widgetSize = this.window.get_size();
+        var widgetSize = this.get_allocation().allocation;
         var pixelX = Math.floor(event.x * this._numColumns / widgetSize.width);
         var pixelY = Math.floor(event.y * this._numRows / widgetSize.height);
         if (this._pixelUnderPointer != null &&

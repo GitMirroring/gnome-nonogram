@@ -133,12 +133,16 @@ GameWidget = new GType(_GameWidget = {
         this._pixelGrid.signal.puzzle_full.connect(
             Lang.bind(this, this._onPuzzleFull));
 
+        /*
         this._rowClueTable.signal.size_request.connect(
             Lang.bind(this, this._onRowClueTableSizeRequest));
+        */
         this._rowClueTable.signal.all_clues_satisfied.connect(
             Lang.bind(this, this._onClueTableAllCluesSatisfied));
+        /*
         this._columnClueTable.signal.size_request.connect(
             Lang.bind(this, this._onColumnClueTableSizeRequest));
+        */
         this._columnClueTable.signal.all_clues_satisfied.connect(
             Lang.bind(this, this._onClueTableAllCluesSatisfied));
 
