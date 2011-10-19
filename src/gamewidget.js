@@ -53,8 +53,6 @@ GameWidget = new GType(_GameWidget = {
 
     _rowClueTable: null,
     _columnClueTable: null,
-    _rowClueTableSizeRequest: null,
-    _columnClueTableSizeRequest: null,
     _pixelGrid: null,
     _palette: null,
     _correctSolutionDialog: null,
@@ -73,10 +71,6 @@ GameWidget = new GType(_GameWidget = {
 
         prototype._rowClueTable = _GameWidget._rowClueTable;
         prototype._columnClueTable = _GameWidget._columnClueTable;
-        prototype._rowClueTableSizeRequest =
-            _GameWidget._rowClueTableSizeRequest;
-        prototype._columnClueTableSizeRequest =
-            _GameWidget._columnClueTableSizeRequest;
         prototype._pixelGrid = _GameWidget._pixelGrid;
         prototype._palette = _GameWidget._palette;
         prototype._correctSolutionDialog = _GameWidget._correctSolutionDialog;
@@ -103,14 +97,10 @@ GameWidget = new GType(_GameWidget = {
         prototype._onPuzzleSolved = _GameWidget._onPuzzleSolved;
         prototype._onPuzzleIncorrectSolution =
             _GameWidget._onPuzzleIncorrectSolution;
-        prototype._onRowClueTableSizeRequest =
-            _GameWidget._onRowClueTableSizeRequest;
-        prototype._onColumnClueTableSizeRequest =
-            _GameWidget._onColumnClueTableSizeRequest;
-        prototype._onClueTableSizeRequest =
-            _GameWidget._onClueTableSizeRequest;
         prototype._onClueTableAllCluesSatisfied =
             _GameWidget._onClueTableAllCluesSatisfied;
+        prototype._setPixelGridMinimumSize =
+            _GameWidget._setPixelGridMinimumSize;
     },
 
     init: function() {
@@ -133,16 +123,8 @@ GameWidget = new GType(_GameWidget = {
         this._pixelGrid.signal.puzzle_full.connect(
             Lang.bind(this, this._onPuzzleFull));
 
-        /*
-        this._rowClueTable.signal.size_request.connect(
-            Lang.bind(this, this._onRowClueTableSizeRequest));
-        */
         this._rowClueTable.signal.all_clues_satisfied.connect(
             Lang.bind(this, this._onClueTableAllCluesSatisfied));
-        /*
-        this._columnClueTable.signal.size_request.connect(
-            Lang.bind(this, this._onColumnClueTableSizeRequest));
-        */
         this._columnClueTable.signal.all_clues_satisfied.connect(
             Lang.bind(this, this._onClueTableAllCluesSatisfied));
 
@@ -244,6 +226,7 @@ GameWidget = new GType(_GameWidget = {
             }
         }
 
+        this._setPixelGridMinimumSize();
         this._pixelGrid.set_sensitive(true);
     },
 
@@ -289,31 +272,19 @@ GameWidget = new GType(_GameWidget = {
             this._onPuzzleSolved();
     },
 
-    _onRowClueTableSizeRequest: function(widget, sizeRequest) {
-        this._rowClueTableSizeRequest = sizeRequest;
-
-        this._onClueTableSizeRequest();
-    },
-
-    _onColumnClueTableSizeRequest: function(widget, sizeRequest) {
-        this._columnClueTableSizeRequest = sizeRequest;
-
-        this._onClueTableSizeRequest();
-    },
-
-    _onClueTableSizeRequest: function() {
-        if (this._rowClueTableSizeRequest == null ||
-            this._columnClueTableSizeRequest == null) {
-            return;
-        }
-
+    _setPixelGridMinimumSize: function() {
         if (this._numRows == 0 || this._numColumns == 0) {
             return;
         }
 
-        var columnClueLineWidth = this._columnClueTableSizeRequest.width
+        var rowClueTableMinimumHeight =
+            this._rowClueTable.get_preferred_height().minimum_height;
+        var columnClueTableMinimumWidth =
+            this._columnClueTable.get_preferred_width().minimum_width;
+
+        var columnClueLineWidth = columnClueTableMinimumWidth
                                   / this._numColumns;
-        var rowClueLineHeight = this._rowClueTableSizeRequest.height
+        var rowClueLineHeight = rowClueTableMinimumHeight
                                 / this._numRows;
 
         var pixelSize = Math.max(
