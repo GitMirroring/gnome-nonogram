@@ -213,26 +213,34 @@ PixelGrid = new GType(_PixelGrid = {
         }
 
         if (this._pixelUnderPointer != null) {
+            var highlightEdgeThickness = 10.0 * this._numColumns / size.width;
+
             var pattern = new Cairo.LinearGradient(
                 this._pixelUnderPointer.x, 0,
                 this._pixelUnderPointer.x + 1, 0);
             cairoContext.set_source(pattern);
-            pattern.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.4);
-            pattern.add_color_stop_rgba(0.35, 0.5, 0.5, 0.5, 0.4);
-            pattern.add_color_stop_rgba(0.65, 0.5, 0.5, 0.5, 0.4);
-            pattern.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.4);
+            pattern.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 1.0);
+            pattern.add_color_stop_rgba(highlightEdgeThickness,
+                                        0.5, 0.5, 0.5, 0.0);
+            pattern.add_color_stop_rgba(1.0 - highlightEdgeThickness,
+                                        0.5, 0.5, 0.5, 0.0);
+            pattern.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 1.0);
             cairoContext.rectangle(this._pixelUnderPointer.x, 0,
                                    1, this._numRows);
             cairoContext.fill();
+
+            highlightEdgeThickness = 10.0 * this._numRows / size.height;
 
             pattern = new Cairo.LinearGradient(
                 0, this._pixelUnderPointer.y,
                 0, this._pixelUnderPointer.y + 1);
             cairoContext.set_source(pattern);
-            pattern.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.4);
-            pattern.add_color_stop_rgba(0.35, 0.5, 0.5, 0.5, 0.4);
-            pattern.add_color_stop_rgba(0.65, 0.5, 0.5, 0.5, 0.4);
-            pattern.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.4);
+            pattern.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 1.0);
+            pattern.add_color_stop_rgba(highlightEdgeThickness,
+                                        0.5, 0.5, 0.5, 0.0);
+            pattern.add_color_stop_rgba(1.0 - highlightEdgeThickness,
+                                        0.5, 0.5, 0.5, 0.0);
+            pattern.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 1.0);
             cairoContext.rectangle(0, this._pixelUnderPointer.y,
                                    this._numColumns, 1);
             cairoContext.fill();
@@ -240,8 +248,6 @@ PixelGrid = new GType(_PixelGrid = {
 
         cairoContext.set_source_rgb(0.0, 0.0, 0.0);
 
-        // TODO: change the scale to use integer boundaries for line
-        // drawing
         for (i = 0; i < this._numRows + 1; ++i) {
             cairoContext.line_width = 1.0;
             if (i % 5 == 0)

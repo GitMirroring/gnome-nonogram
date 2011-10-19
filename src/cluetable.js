@@ -369,14 +369,19 @@ RowClueTable = new GType(_RowClueTable = {
 
         cairoContext.save();
         cairoContext.scale(width, height / this._numPixelRows);
+
+        var highlightEdgeThickness = 10.0 * this._numPixelRows / height;
+
         var pattern = new Cairo.LinearGradient(
             0, this._highlightedPixel.y,
             0, this._highlightedPixel.y + 1);
         cairoContext.set_source(pattern);
-        pattern.add_color_stop_rgba(0.0, 0.5, 0.5, 0.5, 0.4);
-        pattern.add_color_stop_rgba(0.35, 1.0, 1.0, 1.0, 0.4);
-        pattern.add_color_stop_rgba(0.65, 1.0, 1.0, 1.0, 0.4);
-        pattern.add_color_stop_rgba(1.0, 0.5, 0.5, 0.5, 0.4);
+        pattern.add_color_stop_rgba(0.0, 0.5, 0.5, 0.5, 1.0);
+        pattern.add_color_stop_rgba(highlightEdgeThickness,
+                                    1.0, 1.0, 1.0, 0.0);
+        pattern.add_color_stop_rgba(1 - highlightEdgeThickness,
+                                    1.0, 1.0, 1.0, 0.0);
+        pattern.add_color_stop_rgba(1.0, 0.5, 0.5, 0.5, 1.0);
         cairoContext.rectangle(0, this._highlightedPixel.y,
                                1, 1);
         cairoContext.fill();
@@ -462,14 +467,19 @@ ColumnClueTable = new GType(_ColumnClueTable = {
 
         cairoContext.save();
         cairoContext.scale(width / this._numPixelColumns, height);
+
+        var highlightEdgeThickness = 10.0 * this._numPixelColumns / width;
+
         var pattern = new Cairo.LinearGradient(
             this._highlightedPixel.x, 0,
             this._highlightedPixel.x + 1, 0);
         cairoContext.set_source(pattern);
-        pattern.add_color_stop_rgba(0.0, 0.5, 0.5, 0.5, 0.4);
-        pattern.add_color_stop_rgba(0.35, 1.0, 1.0, 1.0, 0.4);
-        pattern.add_color_stop_rgba(0.65, 1.0, 1.0, 1.0, 0.4);
-        pattern.add_color_stop_rgba(1.0, 0.5, 0.5, 0.5, 0.4);
+        pattern.add_color_stop_rgba(0.0, 0.5, 0.5, 0.5, 1.0);
+        pattern.add_color_stop_rgba(highlightEdgeThickness,
+                                    1.0, 1.0, 1.0, 0.0);
+        pattern.add_color_stop_rgba(1 - highlightEdgeThickness,
+                                    1.0, 1.0, 1.0, 0.0);
+        pattern.add_color_stop_rgba(1.0, 0.5, 0.5, 0.5, 1.0);
         cairoContext.rectangle(this._highlightedPixel.x, 0,
                                1, 1);
         cairoContext.fill();
