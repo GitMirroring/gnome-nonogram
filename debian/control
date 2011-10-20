@@ -3,9 +3,9 @@ Section: games
 Priority: extra
 Maintainer: O S K Chaitanya <osk@medhas.org>
 Build-Depends: debhelper (>= 7.0.50~), autotools-dev, libgtk2.0-dev (>= 2.22), libseed-dev (>= 2.31.91)
-Standards-Version: 3.9.1
+Standards-Version: 3.9.2
 Homepage: https://savannah.nongnu.org/projects/gnome-nonogram/
-Vcs-Bzr: bzr://bzr.savannah.nongnu.org/gnome-nonogram/branch
+Vcs-Bzr: http://bzr.savannah.nongnu.org/gnome-nonogram/branch
 Vcs-Browser: http://bzr.savannah.gnu.org/lh/gnome-nonogram
 
 Package: gnome-nonogram
