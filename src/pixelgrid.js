@@ -118,6 +118,7 @@ PixelGrid = new GType(_PixelGrid = {
             _PixelGrid._updatePixelUnderPointer;
         prototype._setPixelsColor = _PixelGrid._setPixelsColor;
         prototype.revealRemaining = _PixelGrid.revealRemaining;
+        prototype._onStateFlagsChanged = _PixelGrid._onStateFlagsChanged;
     },
 
     init: function() {
@@ -132,6 +133,8 @@ PixelGrid = new GType(_PixelGrid = {
             Lang.bind(this, this._onButtonRelease));
         this.signal.motion_notify_event.connect(
             Lang.bind(this, this._onMouseMove));
+        this.signal.state_flags_changed.connect(
+            Lang.bind(this, this._onStateFlagsChanged));
     },
 
     createBlank: function(columns, rows) {
@@ -470,6 +473,17 @@ PixelGrid = new GType(_PixelGrid = {
         }
 
         this.queue_draw();
+    },
+
+    _onStateFlagsChanged: function(widget, previousState) {
+        var previousIsSensitive = !(previousState &
+                                    Gtk.StateFlags.INSENSITIVE);
+        var currentIsSensitive = this.sensitive;
+        if (previousIsSensitive == true && currentIsSensitive == false) {
+            this._pixelUnderPointer = null;
+            this.signal.highlight_changed.emit(this._pixelUnderPointer);
+            this.queue_draw();
+        }
     }
 });
 
