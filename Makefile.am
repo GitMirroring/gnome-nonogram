@@ -48,4 +48,3 @@ ChangeLog:
 dist: ChangeLog
 
 .PHONY: ChangeLog
-
