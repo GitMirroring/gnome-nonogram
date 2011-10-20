@@ -13,7 +13,7 @@ Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, libgtk2.0-0 (>= 2.22), seed (>= 2.31.91)
 Recommends: yelp (>= 2.30)
 Description: Free Software picture logic puzzle game for GNOME
-  GNOME Nonogram is a Free Software picture logic puzzle game for the GNOME
-  desktop environment. It is a digitized version of a popular puzzle
-  involving coloring a grid based on number clues to reveal a picture. This
-  puzzle is also known as Griddlers, Hanjie and Paint by Numbers.
+ GNOME Nonogram is a Free Software picture logic puzzle game for the GNOME
+ desktop environment. It is a digitized version of a popular puzzle
+ involving coloring a grid based on number clues to reveal a picture. This
+ puzzle is also known as Griddlers, Hanjie and Paint by Numbers.
