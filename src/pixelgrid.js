@@ -74,7 +74,6 @@ PixelGrid = new GType(_PixelGrid = {
     _unknownPixelsCount: 0,
 
     _pixelUnderPointer: null,
-    _lastPressedButton: null,
     _lastButtonPressPosition: null,
 
     class_init: function(klass, prototype) {
@@ -87,7 +86,6 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._unknownPixelsCount = _PixelGrid._unknownPixelsCount;
 
         prototype._pixelUnderPointer = _PixelGrid._pixelUnderPointer;
-        prototype._lastPressedButton = _PixelGrid._lastPressedButton;
         prototype._lastButtonPressPosition =
             _PixelGrid._lastButtonPressPosition;
 
@@ -308,7 +306,6 @@ PixelGrid = new GType(_PixelGrid = {
         if (pixel == null)
             return false;
 
-        this._lastPressedButton = event.button;
         this._lastButtonPressPosition = pixel;
 
         var newColor = this._drawingColor;
@@ -332,9 +329,6 @@ PixelGrid = new GType(_PixelGrid = {
     },
 
     _onButtonRelease: function(widget, event) {
-        event = event.button;
-
-        this._lastPressedButton = null;
         this._lastButtonPressPosition = null;
 
         return false;
@@ -346,11 +340,11 @@ PixelGrid = new GType(_PixelGrid = {
         this._updatePixelUnderPointer(event);
 
         var newColor = this._drawingColor;
-        if (this._lastPressedButton == 1)
+        if (event.state & Gdk.ModifierType.BUTTON1_MASK)
             newColor = this._drawingColor;
-        else if (this._lastPressedButton == 3)
+        else if (event.state & Gdk.ModifierType.BUTTON3_MASK)
             newColor = this._BACKGROUND_COLOR;
-        else if (this._lastPressedButton == 2)
+        else if (event.state & Gdk.ModifierType.BUTTON2_MASK)
             newColor = this._NO_COLOR;
         else
             return false;
