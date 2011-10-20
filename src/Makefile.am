@@ -57,7 +57,7 @@ GENERATED_FILES = \
 	gnome-nonogram \
 	$(NULL)
 
-$(GENERATED_FILES):: % : %.in
+$(GENERATED_FILES):: % : %.in Makefile
 	$(AM_V_GEN) $(SED) \
 		-e "s|%datadir%|$(datadir)|" \
 		-e "s|%pkgdatadir%|$(pkgdatadir)|" \
