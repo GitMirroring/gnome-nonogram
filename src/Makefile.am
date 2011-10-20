@@ -33,12 +33,15 @@ bin_SCRIPTS = \
 
 gnome_nonogramdir = $(pkgdatadir)
 
+EXTRA_DIST = \
+	config.js.in \
+	gnome-nonogram.in \
+	$(NULL)
+	
 dist_gnome_nonogram_DATA = \
 	cluetable.js \
-	config.js.in \
 	dashboardwidget.js \
 	gamewidget.js \
-	gnome-nonogram.in \
 	main.js \
 	mainwindow.js \
 	palette.js \
