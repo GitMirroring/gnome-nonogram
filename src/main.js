@@ -1,5 +1,3 @@
-#!/usr/bin/env seed
-
 /*
 * Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
 * Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.

@@ -50,7 +50,6 @@ dist_gnome_nonogram_DATA = \
 
 gnome_nonogram_DATA = \
 	config.js \
-	gnome-nonogram \
 	$(NULL)
 
 GENERATED_FILES = \
