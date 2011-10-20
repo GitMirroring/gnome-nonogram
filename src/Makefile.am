@@ -37,7 +37,7 @@ EXTRA_DIST = \
 	config.js.in \
 	gnome-nonogram.in \
 	$(NULL)
-	
+
 dist_gnome_nonogram_DATA = \
 	cluetable.js \
 	dashboardwidget.js \

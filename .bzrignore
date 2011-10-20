@@ -29,3 +29,9 @@ debian/gnome-nonogram.debhelper.log
 debian/gnome-nonogram.postrm.debhelper
 debian/gnome-nonogram.substvars
 debian/gnome-nonogram.postinst.debhelper
+config.guess.cdbs-orig
+config.sub.cdbs-orig
+debian/stamp-autotools
+debian/stamp-autotools-files
+debian/stamp-makefile-build
+debian/stamp-makefile-install
