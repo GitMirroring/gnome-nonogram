@@ -164,12 +164,12 @@ ClueTable = new GType(_ClueTable = {
         var currentCount = 0;
 
         for (var x = columnStart, y = rowStart;
-            x < this._numPixelColumns && y < this._numPixelRows;
+            true;
             x += columnIncrement, y += rowIncrement) {
-            if (puzzlePixels[y][x] == currentColor) {
-                currentCount++;
-            }
-            else {
+            var endReached = ((x >= this._numPixelColumns) ||
+                              (y >= this._numPixelRows));
+
+            if (endReached || puzzlePixels[y][x] != currentColor) {
                 if (currentColor != this._BACKGROUND_COLOR
                     && currentColor != this._NO_COLOR) {
                     singleLineClues.push({color: currentColor,
@@ -177,16 +177,14 @@ ClueTable = new GType(_ClueTable = {
                                           isSatisfied: false});
                 }
 
-                currentColor = puzzlePixels[y][x];
-                currentCount = 1;
-            }
-        }
+                if (endReached)
+                    break;
 
-        if (currentColor != this._BACKGROUND_COLOR
-            && currentColor != this._NO_COLOR) {
-            singleLineClues.push({color: currentColor,
-                                  count: currentCount,
-                                  isSatisfied: false});
+                currentColor = puzzlePixels[y][x];
+                currentCount = 0;
+            }
+
+            currentCount++;
         }
 
         return singleLineClues;
