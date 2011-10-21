@@ -74,6 +74,8 @@ ClueTable = new GType(_ClueTable = {
             _ClueTable._generateSingleLineClues;
         prototype._generateSingleLineCluesOriented =
             _ClueTable._generateSingleLineCluesOriented;
+        prototype._markSatisfiedCluesInLine =
+            _ClueTable._markSatisfiedCluesInLine;
         prototype._populateClues = _ClueTable._populateClues;
         prototype.onPuzzleChanged = _ClueTable.onPuzzleChanged;
         prototype.onHighlightChanged = _ClueTable.onHighlightChanged;
@@ -194,6 +196,87 @@ ClueTable = new GType(_ClueTable = {
         return singleLineClues;
     },
 
+    _markSatisfiedCluesInLine: function(line, lineClues) {
+        var solutionClues = this._clues[line];
+
+        // Reset satisfied flags
+        for (var i = 0; i < solutionClues.length; ++i) {
+            this._setClueSatisfied(line, i, false);
+        }
+
+        // Move forward from beginning and mark satisfied flags
+        for (var solutionClueIndex = 0;
+             lineClues.length > 0 && solutionClueIndex < solutionClues.length;
+            ) {
+            var firstClue = lineClues[0];
+            if (firstClue.color == this._BACKGROUND_COLOR) {
+                lineClues.shift();
+                continue;
+            }
+
+            if (firstClue.color == this._NO_COLOR) {
+                break;
+            }
+
+            if (firstClue.color != solutionClues[solutionClueIndex].color ||
+                firstClue.count != solutionClues[solutionClueIndex].count) {
+                break;
+            }
+
+            this._setClueSatisfied(line, solutionClueIndex, true);
+            ++solutionClueIndex;
+            lineClues.shift();
+        }
+
+        // Move back from end and mark satisfied flags
+        for (solutionClueIndex = solutionClues.length - 1;
+             lineClues.length > 0 && solutionClueIndex >= 0;
+            ) {
+            if (solutionClues[solutionClueIndex].isSatisfied) {
+                break;
+            }
+
+            var lastClue = lineClues[lineClues.length - 1];
+            if (lastClue.color == this._BACKGROUND_COLOR) {
+                lineClues.pop();
+                continue;
+            }
+
+            if (lastClue.color == this._NO_COLOR) {
+                break;
+            }
+
+            if (lastClue.color != solutionClues[solutionClueIndex].color ||
+                lastClue.count != solutionClues[solutionClueIndex].count) {
+                break;
+            }
+
+            this._setClueSatisfied(line, solutionClueIndex, true);
+            --solutionClueIndex;
+            lineClues.pop();
+        }
+
+        // Handle excess strips marked by the player:
+        // Even if all clues are marked satisfied, if the line has already
+        // been marked as not satisfied, it means the player has marked excess
+        // strips.
+        // In that case mark the entire line as unsatisfied.
+        var allCluesMarkedSatisfied = true;
+        for (var i = 0; i < solutionClues.length; ++i) {
+            if (solutionClues[i].isSatisfied == false) {
+                allCluesMarkedSatisfied = false;
+                break;
+            }
+        }
+
+        if (allCluesMarkedSatisfied &&
+            this._clueLineIsSatisfied[line] == false) {
+            for (i = 0; i < solutionClues.length; ++i) {
+                this._setClueSatisfied(line, i, false);
+            }
+        }
+    },
+
     _populateClues: function() {
         for (var clueLineIndex = 0; clueLineIndex < this._numClueLines; ++clueLineIndex) {
             var array = this._clues[clueLineIndex];
@@ -261,6 +344,13 @@ ClueTable = new GType(_ClueTable = {
                     break;
                 }
             }
+        }
+
+        for(var line in changedLines) {
+            line = parseInt(line);
+            var lineClues = this._generateSingleLineCluesOriented(
+                puzzlePixels, false, line);
+            this._markSatisfiedCluesInLine(line, lineClues);
         }
     },
 
