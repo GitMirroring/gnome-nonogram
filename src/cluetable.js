@@ -362,7 +362,9 @@ ClueTable = new GType(_ClueTable = {
         labelText = this._clues[clueLineIndex][clueIndex].bareLabelText;
 
         if (isSatisfied == false) {
-            labelText = "<b>" + labelText + "</b>";
+            labelText = "<b><big>" + labelText + "</big></b>";
+        } else {
+            labelText = "<s><small>" + labelText + "</small></s>";
         }
 
         label.set_label(labelText);
@@ -529,7 +531,7 @@ ColumnClueTable = new GType(_ColumnClueTable = {
                     Gtk.AttachOptions.FILL,
                     Gtk.AttachOptions.EXPAND |
                     Gtk.AttachOptions.FILL,
-                    5, 0);
+                    5, 2);
     },
 
     _generateClues: function() {
