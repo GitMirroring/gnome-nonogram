@@ -102,28 +102,66 @@ Palette = new GType(_Palette = {
 
         var keyIndex = 0;
         // add button for "unknown" pixel color
-        this._addButton(this._NO_COLOR, keyIndex, "Eraser");
+        var radioButtonGroupSource = this._addButton(this._NO_COLOR,
+                                                     keyIndex,
+                                                     " ",
+                                                     "Eraser",
+                                                     null);
         ++keyIndex;
-        this._addButton(backgroundColor, keyIndex, "Background Pen");
+        this._addButton(backgroundColor,
+                        keyIndex,
+                        " ",
+                        "Background Pen",
+                        radioButtonGroupSource);
         ++keyIndex;
 
+        var separator = new Gtk.Separator(
+            {orientation: Gtk.Orientation.VERTICAL});
+        this.pack_start(separator, false, false);
+
         // add new ones with color (one for each color in the puzzle)
+        var firstForegroundButton = null;
         for (color in colorIndices) {
             if (color == backgroundColor)
                 continue;
 
-            this._addButton(color, keyIndex, "Foreground Pen");
+            var button = this._addButton(color,
+                                         keyIndex,
+                                         (keyIndex - 1).toString(),
+                                         "Foreground Pen",
+                                         radioButtonGroupSource);
+
+            if (firstForegroundButton == null)
+                firstForegroundButton = button;
+
             ++keyIndex;
         }
+
+        if (firstForegroundButton != null)
+            firstForegroundButton.active = true;
 
         this.show_all();
     },
 
-    _addButton: function(color, keyIndex, tooltipText) {
-        var button = new PaletteButton();
+    _addButton: function(color,
+                         keyIndex,
+                         labelText,
+                         tooltipText,
+                         radioButtonGroupSource) {
+        var button = new PaletteButton({
+            draw_indicator: false,
+            halign: Gtk.Align.CENTER
+        });
+
+        if (radioButtonGroupSource != null) {
+            button.join_group(radioButtonGroupSource);
+        }
+
         button.setColor(parseInt(color));
+        button.set_label(labelText);
+
         button.signal.clicked.connect(Lang.bind(this, this._onButtonClicked));
-        this.pack_start(button, true, true);
+        this.pack_start(button, false, false);
 
         if (keyIndex < 0 || keyIndex > 11)
             return;
@@ -190,6 +228,8 @@ Palette = new GType(_Palette = {
                     + Gtk.accelerator_name(gdkKeyVal, 0)
                     + "</i>";
         button.set_tooltip_markup(tooltipText);
+
+        return button;
     },
 
     _onButtonClicked: function(button) {
@@ -200,7 +240,7 @@ Palette = new GType(_Palette = {
 // TODO: See if we can make a property called "color" with a setter and getter.
 //       Attempting to do this has caused mysterious crashes at the moment.
 PaletteButton = new GType(_PaletteButton = {
-    parent: Gtk.Button.type,
+    parent: Gtk.RadioButton.type,
     name: "PaletteButton",
 
     _NO_COLOR: 0,
