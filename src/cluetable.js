@@ -81,6 +81,7 @@ ClueTable = new GType(_ClueTable = {
         prototype.onHighlightChanged = _ClueTable.onHighlightChanged;
         prototype._onPuzzleLinesChanged = _ClueTable._onPuzzleLinesChanged;
         prototype._setClueSatisfied = _ClueTable._setClueSatisfied;
+        prototype.markAllCluesSatisfied = _ClueTable.markAllCluesSatisfied;
         prototype._checkFinish = _ClueTable._checkFinish;
         prototype._onDraw = _ClueTable._onDraw;
     },
@@ -365,6 +366,14 @@ ClueTable = new GType(_ClueTable = {
         }
 
         label.set_label(labelText);
+    },
+
+    markAllCluesSatisfied: function() {
+        for (var i = 0; i < this._numClueLines; ++i) {
+            for (var j = 0; j < this._clues[i].length; ++j) {
+                this._setClueSatisfied(i, j, true);
+            }
+        }
     },
 
     _checkFinish: function() {

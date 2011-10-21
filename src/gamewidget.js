@@ -245,6 +245,8 @@ GameWidget = new GType(_GameWidget = {
     _onPuzzleSolved: function() {
         this._pixelGrid.set_sensitive(false);
         this._pixelGrid.revealRemaining();
+        this._rowClueTable.markAllCluesSatisfied();
+        this._columnClueTable.markAllCluesSatisfied();
 
         this._correctSolutionDialog.run();
         this._correctSolutionDialog.hide();
