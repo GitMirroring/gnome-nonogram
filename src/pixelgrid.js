@@ -74,7 +74,9 @@ PixelGrid = new GType(_PixelGrid = {
     _unknownPixelsCount: 0,
 
     _pixelUnderPointer: null,
-    _lastButtonPressPosition: null,
+    _dragStartPosition: null,
+    _dragEndPosition: null,
+    _pixelChangesForUndo: null,
 
     _undoStack: [],
     _redoStack: [],
@@ -89,8 +91,9 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._unknownPixelsCount = _PixelGrid._unknownPixelsCount;
 
         prototype._pixelUnderPointer = _PixelGrid._pixelUnderPointer;
-        prototype._lastButtonPressPosition =
-            _PixelGrid._lastButtonPressPosition;
+        prototype._dragStartPosition = _PixelGrid._dragStartPosition;
+        prototype._dragEndPosition = _PixelGrid._dragEndPosition;
+        prototype._pixelChangesForUndo = _PixelGrid._pixelChangesForUndo;
         prototype._undoStack = _PixelGrid._undoStack;
         prototype._redoStack = _PixelGrid._redoStack;
 
@@ -317,7 +320,10 @@ PixelGrid = new GType(_PixelGrid = {
         if (pixel == null)
             return false;
 
-        this._lastButtonPressPosition = pixel;
+        this._dragStartPosition = { x: pixel.x, y: pixel.y };
+        this._dragEndPosition = { x: pixel.x, y: pixel.y };
+        this._pixelChangesForUndo = new PixelChanges();
+        this._pixelChangesForUndo.changeArray = [];
 
         var newColor = this._drawingColor;
         if (event.button == 1)
@@ -329,22 +335,35 @@ PixelGrid = new GType(_PixelGrid = {
         else
             return false;
 
-        var pixelChanges = new PixelChanges();
-        pixelChanges.changeArray = [{ x: pixel.x,
-                                      y: pixel.y,
-                                      newColor: newColor,
-                                      prevColor:
-                                          this._puzzlePixels[pixel.y][pixel.x]
-                                    }];
+        var prevColor = this._puzzlePixels[pixel.y][pixel.x];
+        if (prevColor == newColor)
+            return false;
 
-        this._storeUndoInformation(pixelChanges);
+        var pixelChanges = new PixelChanges();
+        pixelChanges.changeArray = [];
+        var change = { x: pixel.x,
+                       y: pixel.y,
+                       newColor: newColor,
+                       prevColor: prevColor
+                     };
+        pixelChanges.changeArray.push(change);
+        this._pixelChangesForUndo.changeArray.push(change);
+
         this._setPixelsColor(pixelChanges);
 
         return false;
     },
 
     _onButtonRelease: function(widget, event) {
-        this._lastButtonPressPosition = null;
+        this._dragStartPosition = null;
+        this._dragEndPosition = null;
+
+        if (this._pixelChangesForUndo !== null &&
+            this._pixelChangesForUndo.changeArray.length != 0) {
+            this._storeUndoInformation(this._pixelChangesForUndo);
+        }
+
+        this._pixelChangesForUndo = null;
 
         return false;
     },
@@ -381,47 +400,61 @@ PixelGrid = new GType(_PixelGrid = {
         if (pixel == null)
             return false;
 
-        var xDelta = pixel.x - this._lastButtonPressPosition.x;
-        var yDelta = pixel.y - this._lastButtonPressPosition.y;
+        var xDelta = pixel.x - this._dragStartPosition.x;
+        var yDelta = pixel.y - this._dragStartPosition.y;
+
+        if (xDelta == 0 && yDelta == 0)
+            return false;
+
+        var extendDragBoundaries = function(isVertical) {
+            var direction = "x";
+            if (isVertical)
+                direction = "y";
+
+            this._dragEndPosition[direction] =
+                Math.max(pixel[direction], this._dragEndPosition[direction]);
+            this._dragStartPosition[direction] =
+                Math.min(pixel[direction], this._dragStartPosition[direction]);
+        };
+
+        var isVertical;
+        if (this._dragStartPosition.x == this._dragEndPosition.x &&
+            this._dragStartPosition.y == this._dragEndPosition.y) {
+            // First time, set the orientation of the drag based on
+            // magnitudes of delta movement in both directions
+            isVertical = Math.abs(yDelta) > Math.abs(xDelta);
+        } else {
+            // Once set, use the direction and only extend it in that
+            // direction
+            isVertical = (this._dragStartPosition.x == this._dragEndPosition.x);
+        }
+        extendDragBoundaries.call(this, isVertical);
 
         var pixelChanges = new PixelChanges();
         pixelChanges.changeArray = [];
 
-        if (Math.abs(yDelta) > Math.abs(xDelta)) {
-            if (yDelta == 0)
-                return false;
-
             var increment = Math.round(yDelta / Math.abs(yDelta));
-            for (var i = this._lastButtonPressPosition.y;
-                 i != (pixel.y + increment);
-                 i += increment) {
-                pixelChanges.changeArray.push({
-                    x: this._lastButtonPressPosition.x,
-                    y: i,
-                    newColor: newColor,
-                    prevColor:
-                        this._puzzlePixels[i][this._lastButtonPressPosition.x]
-                });
-            }
-        } else {
-            if (xDelta == 0)
-                return false;
 
-            var increment = Math.round(xDelta / Math.abs(xDelta));
-            for (var i = this._lastButtonPressPosition.x;
-                 i != (pixel.x + increment);
-                 i += increment) {
-                pixelChanges.changeArray.push({
-                    x: i,
-                    y: this._lastButtonPressPosition.y,
+        for (var y = this._dragStartPosition.y;
+             y <= this._dragEndPosition.y;
+             ++y) {
+            for (var x = this._dragStartPosition.x;
+                 x <= this._dragEndPosition.x;
+                 ++x){
+                if (this._puzzlePixels[y][x] == newColor)
+                    continue;
+
+                var change = {
+                    x: x,
+                    y: y,
                     newColor: newColor,
-                    prevColor:
-                        this._puzzlePixels[this._lastButtonPressPosition.y][i]
-                });
+                    prevColor: this._puzzlePixels[y][x]
+                };
+                pixelChanges.changeArray.push(change);
+                this._pixelChangesForUndo.changeArray.push(change);
             }
         }
 
-        this._storeUndoInformation(pixelChanges);
         this._setPixelsColor(pixelChanges);
 
         return false;
@@ -504,6 +537,9 @@ PixelGrid = new GType(_PixelGrid = {
     },
 
     undo: function() {
+        if (this.sensitive == false)
+            return;
+
         if (this._undoStack.length == 0)
             return;
 
@@ -529,6 +565,9 @@ PixelGrid = new GType(_PixelGrid = {
     },
 
     redo: function() {
+        if (this.sensitive == false)
+            return;
+
         if (this._redoStack.length == 0)
             return;
 
