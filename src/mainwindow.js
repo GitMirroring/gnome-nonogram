@@ -73,6 +73,7 @@ MainWindow = new GType(_MainWindow = {
         prototype._onPuzzleActivated = _MainWindow._onPuzzleActivated;
         prototype._undo = _MainWindow._undo;
         prototype._redo = _MainWindow._redo;
+        prototype._onUndoRedoAvailable = _MainWindow._onUndoRedoAvailable;
     },
 
     init: function() {
@@ -102,6 +103,8 @@ MainWindow = new GType(_MainWindow = {
 
         this._dashboardWidget.signal.puzzle_activated.connect(
             Lang.bind(this, this._onPuzzleActivated));
+        this._gameWidget.signal.undo_redo_available.connect(
+            Lang.bind(this, this._onUndoRedoAvailable));
     },
 
     _acquireChildren: function(builder) {
@@ -227,5 +230,10 @@ MainWindow = new GType(_MainWindow = {
 
     _redo: function() {
         this._gameWidget.redo();
+    },
+
+    _onUndoRedoAvailable: function(gameWidget, undoAvailable, redoAvailable) {
+        this._undoAction.set_sensitive(undoAvailable);
+        this._redoAction.set_sensitive(redoAvailable);
     }
 });

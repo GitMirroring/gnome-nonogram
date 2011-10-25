@@ -41,6 +41,12 @@ GameWidget = new GType(_GameWidget = {
                  | GObject.ParamFlags.CONSTRUCT
         }
     ],
+    signals: [
+        {
+            name: "undo_redo_available",
+            parameters: [GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN]
+        }
+    ],
 
     _BACKGROUND_COLOR: 0xffffffff,
     _NO_COLOR: 0,
@@ -103,6 +109,8 @@ GameWidget = new GType(_GameWidget = {
             _GameWidget._setPixelGridMinimumSize;
         prototype.undo = _GameWidget.undo;
         prototype.redo = _GameWidget.redo;
+        prototype._emitUndoRedoAvailability =
+            _GameWidget._emitUndoRedoAvailability;
     },
 
     init: function() {
@@ -124,6 +132,8 @@ GameWidget = new GType(_GameWidget = {
                       this._columnClueTable.onHighlightChanged));
         this._pixelGrid.signal.puzzle_full.connect(
             Lang.bind(this, this._onPuzzleFull));
+        this._pixelGrid.signal.undo_redo_available.connect(
+            Lang.bind(this, this._emitUndoRedoAvailability));
 
         this._rowClueTable.signal.all_clues_satisfied.connect(
             Lang.bind(this, this._onClueTableAllCluesSatisfied));
@@ -297,5 +307,11 @@ GameWidget = new GType(_GameWidget = {
 
     redo: function() {
         this._pixelGrid.redo();
+    },
+
+    _emitUndoRedoAvailability: function(pixelGrid,
+                                        undoAvailable,
+                                        redoAvailable) {
+        this.signal.undo_redo_available.emit(undoAvailable, redoAvailable);
     }
 });

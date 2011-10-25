@@ -62,6 +62,10 @@ PixelGrid = new GType(_PixelGrid = {
         {
             name: "highlight_changed",
             parameters: [GObject.TYPE_OBJECT]
+        },
+        {
+            name: "undo_redo_available",
+            parameters: [GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN]
         }
     ],
 
@@ -128,6 +132,8 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._storeUndoInformation = _PixelGrid._storeUndoInformation;
         prototype.undo = _PixelGrid.undo;
         prototype.redo = _PixelGrid.redo;
+        prototype._emitUndoRedoAvailable =
+            _PixelGrid._emitUndoRedoAvailable;
     },
 
     init: function() {
@@ -163,6 +169,7 @@ PixelGrid = new GType(_PixelGrid = {
 
         this._undoStack = [];
         this._redoStack = [];
+        this._emitUndoRedoAvailable(null, null);
 
         this.queue_draw();
         this._unknownPixelsCount = this._numRows * this._numColumns;
@@ -532,8 +539,14 @@ PixelGrid = new GType(_PixelGrid = {
     },
 
     _storeUndoInformation: function(pixelChanges) {
+        var previousUndoStackLength = this._undoStack.length;
+        var previousRedoStackLength = this._redoStack.length;
+
         this._redoStack = [];
         this._undoStack.push(pixelChanges);
+
+        this._emitUndoRedoAvailable(previousUndoStackLength,
+                                    previousRedoStackLength);
     },
 
     undo: function() {
@@ -542,6 +555,9 @@ PixelGrid = new GType(_PixelGrid = {
 
         if (this._undoStack.length == 0)
             return;
+
+        var previousUndoStackLength = this._undoStack.length;
+        var previousRedoStackLength = this._redoStack.length;
 
         var pixelChanges = this._undoStack.pop();
         this._redoStack.push(pixelChanges);
@@ -562,6 +578,9 @@ PixelGrid = new GType(_PixelGrid = {
         );
 
         this._setPixelsColor(undoPixelChanges);
+
+        this._emitUndoRedoAvailable(previousUndoStackLength,
+                                    previousRedoStackLength);
     },
 
     redo: function() {
@@ -571,9 +590,28 @@ PixelGrid = new GType(_PixelGrid = {
         if (this._redoStack.length == 0)
             return;
 
+        var previousUndoStackLength = this._undoStack.length;
+        var previousRedoStackLength = this._redoStack.length;
+
         var pixelChanges = this._redoStack.pop();
         this._undoStack.push(pixelChanges);
         this._setPixelsColor(pixelChanges);
+
+        this._emitUndoRedoAvailable(previousUndoStackLength,
+                                    previousRedoStackLength);
+    },
+
+    _emitUndoRedoAvailable: function(previousUndoStackLength,
+                                     previousRedoStackLength) {
+        if ((this._undoStack.length == 0 && previousUndoStackLength != 0) ||
+            (this._undoStack.length != 0 && previousUndoStackLength == 0) ||
+            (this._redoStack.length == 0 && previousRedoStackLength != 0) ||
+            (this._redoStack.length != 0 && previousRedoStackLength == 0)) {
+            var undoAvailable = (this._undoStack.length != 0);
+            var redoAvailable = (this._redoStack.length != 0);
+            this.signal.undo_redo_available.emit(undoAvailable,
+                                                 redoAvailable);
+        }
     }
 });
 
