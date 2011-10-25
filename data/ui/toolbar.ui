@@ -36,6 +36,18 @@
       </object>
     </child>
     <child>
+      <object class="GtkToolButton" id="undo_toolbutton">
+        <property name="related_action">undo_action</property>
+        <property name="no_show_all">True</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkToolButton" id="redo_toolbutton">
+        <property name="related_action">redo_action</property>
+        <property name="no_show_all">True</property>
+      </object>
+    </child>
+    <child>
       <object class="GtkToolButton" id="restart_game_toolbutton">
         <property name="related_action">restart_game_action</property>
         <property name="no_show_all">True</property>

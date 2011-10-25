@@ -39,6 +39,8 @@ MainWindow = new GType(_MainWindow = {
     _gameWidget: null,
     _viewNotebook: null,
     _switchToDashboardAction: null,
+    _undoAction: null,
+    _redoAction: null,
     _restartGameAction: null,
 
     class_init: function(klass, prototype) {
@@ -51,6 +53,8 @@ MainWindow = new GType(_MainWindow = {
         prototype._viewNotebook = _MainWindow._viewNotebook;
         prototype._switchToDashboardAction =
             _MainWindow._switchToDashboardAction;
+        prototype._undoAction = _MainWindow._undoAction;
+        prototype._redoAction = _MainWindow._redoAction;
         prototype._restartGameAction = _MainWindow._restartGameAction;
 
         prototype.connectSignalsAndChildren =
@@ -67,6 +71,8 @@ MainWindow = new GType(_MainWindow = {
         prototype._switchToDashboardView = _MainWindow._switchToDashboardView;
         prototype._switchToGameView = _MainWindow._switchToGameView;
         prototype._onPuzzleActivated = _MainWindow._onPuzzleActivated;
+        prototype._undo = _MainWindow._undo;
+        prototype._redo = _MainWindow._redo;
     },
 
     init: function() {
@@ -82,7 +88,9 @@ MainWindow = new GType(_MainWindow = {
             newGame: Lang.bind(this, this._newGame),
             restartGame: Lang.bind(this, this._restartGame),
             switchToDashboardView: Lang.bind(this,
-                this._switchToDashboardView)
+                this._switchToDashboardView),
+            undo: Lang.bind(this, this._undo),
+            redo: Lang.bind(this, this._redo)
         };
 
         builder.connect_signals(signalHandlers);
@@ -121,6 +129,8 @@ MainWindow = new GType(_MainWindow = {
 
         this._switchToDashboardAction =
             builder.get_object("switch_to_dashboard_action");
+        this._undoAction = builder.get_object("undo_action");
+        this._redoAction = builder.get_object("redo_action");
         this._restartGameAction = builder.get_object("restart_game_action");
 
         // Set white background for entire game area.
@@ -194,16 +204,28 @@ MainWindow = new GType(_MainWindow = {
     _switchToGameView: function() {
         this._viewNotebook.set_current_page(this._GAME_VIEW_PAGE);
         this._switchToDashboardAction.set_visible(true);
+        this._undoAction.set_visible(true);
+        this._redoAction.set_visible(true);
         this._restartGameAction.set_visible(true);
     },
 
     _switchToDashboardView: function() {
         this._viewNotebook.set_current_page(this._DASHBOARD_VIEW_PAGE);
         this._switchToDashboardAction.set_visible(false);
+        this._undoAction.set_visible(false);
+        this._redoAction.set_visible(false);
         this._restartGameAction.set_visible(false);
     },
 
     _onPuzzleActivated: function(object, puzzleFile) {
         this._startGame(puzzleFile);
+    },
+
+    _undo: function() {
+        this._gameWidget.undo();
+    },
+
+    _redo: function() {
+        this._gameWidget.redo();
     }
 });

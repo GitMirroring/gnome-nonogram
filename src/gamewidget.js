@@ -101,6 +101,8 @@ GameWidget = new GType(_GameWidget = {
             _GameWidget._onClueTableAllCluesSatisfied;
         prototype._setPixelGridMinimumSize =
             _GameWidget._setPixelGridMinimumSize;
+        prototype.undo = _GameWidget.undo;
+        prototype.redo = _GameWidget.redo;
     },
 
     init: function() {
@@ -287,5 +289,13 @@ GameWidget = new GType(_GameWidget = {
 
         this._pixelGrid.set_size_request(pixelSize * this._numColumns,
                                          pixelSize * this._numRows);
+    },
+
+    undo: function() {
+        this._pixelGrid.undo();
+    },
+
+    redo: function() {
+        this._pixelGrid.redo();
     }
 });

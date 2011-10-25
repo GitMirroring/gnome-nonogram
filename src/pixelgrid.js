@@ -76,6 +76,9 @@ PixelGrid = new GType(_PixelGrid = {
     _pixelUnderPointer: null,
     _lastButtonPressPosition: null,
 
+    _undoStack: [],
+    _redoStack: [],
+
     class_init: function(klass, prototype) {
         prototype._BACKGROUND_COLOR = _PixelGrid._BACKGROUND_COLOR;
         prototype._UNKNOWN_PIXEL_COLOR = _PixelGrid._UNKNOWN_PIXEL_COLOR;
@@ -88,6 +91,8 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._pixelUnderPointer = _PixelGrid._pixelUnderPointer;
         prototype._lastButtonPressPosition =
             _PixelGrid._lastButtonPressPosition;
+        prototype._undoStack = _PixelGrid._undoStack;
+        prototype._redoStack = _PixelGrid._redoStack;
 
         prototype.__defineGetter__("_puzzlePixels",
                                    _PixelGrid._getPuzzlePixels);
@@ -117,6 +122,9 @@ PixelGrid = new GType(_PixelGrid = {
         prototype._setPixelsColor = _PixelGrid._setPixelsColor;
         prototype.revealRemaining = _PixelGrid.revealRemaining;
         prototype._onStateFlagsChanged = _PixelGrid._onStateFlagsChanged;
+        prototype._storeUndoInformation = _PixelGrid._storeUndoInformation;
+        prototype.undo = _PixelGrid.undo;
+        prototype.redo = _PixelGrid.redo;
     },
 
     init: function() {
@@ -149,6 +157,9 @@ PixelGrid = new GType(_PixelGrid = {
                 this.__puzzlePixels[y][x] = this._NO_COLOR;
             }
         }
+
+        this._undoStack = [];
+        this._redoStack = [];
 
         this.queue_draw();
         this._unknownPixelsCount = this._numRows * this._numColumns;
@@ -321,8 +332,12 @@ PixelGrid = new GType(_PixelGrid = {
         var pixelChanges = new PixelChanges();
         pixelChanges.changeArray = [{ x: pixel.x,
                                       y: pixel.y,
-                                      newColor: newColor}];
+                                      newColor: newColor,
+                                      prevColor:
+                                          this._puzzlePixels[pixel.y][pixel.x]
+                                    }];
 
+        this._storeUndoInformation(pixelChanges);
         this._setPixelsColor(pixelChanges);
 
         return false;
@@ -383,7 +398,9 @@ PixelGrid = new GType(_PixelGrid = {
                 pixelChanges.changeArray.push({
                     x: this._lastButtonPressPosition.x,
                     y: i,
-                    newColor: newColor
+                    newColor: newColor,
+                    prevColor:
+                        this._puzzlePixels[i][this._lastButtonPressPosition.x]
                 });
             }
         } else {
@@ -397,11 +414,14 @@ PixelGrid = new GType(_PixelGrid = {
                 pixelChanges.changeArray.push({
                     x: i,
                     y: this._lastButtonPressPosition.y,
-                    newColor: newColor
+                    newColor: newColor,
+                    prevColor:
+                        this._puzzlePixels[this._lastButtonPressPosition.y][i]
                 });
             }
         }
 
+        this._storeUndoInformation(pixelChanges);
         this._setPixelsColor(pixelChanges);
 
         return false;
@@ -432,8 +452,6 @@ PixelGrid = new GType(_PixelGrid = {
 
         for (var i = 0; i < pixelChanges.changeArray.length; ++i) {
             var change = pixelChanges.changeArray[i];
-            change.prevColor = this._puzzlePixels[change.y][change.x];
-
             if (change.prevColor == change.newColor)
                 continue;
 
@@ -478,6 +496,45 @@ PixelGrid = new GType(_PixelGrid = {
             this.signal.highlight_changed.emit(this._pixelUnderPointer);
             this.queue_draw();
         }
+    },
+
+    _storeUndoInformation: function(pixelChanges) {
+        this._redoStack = [];
+        this._undoStack.push(pixelChanges);
+    },
+
+    undo: function() {
+        if (this._undoStack.length == 0)
+            return;
+
+        var pixelChanges = this._undoStack.pop();
+        this._redoStack.push(pixelChanges);
+
+        var undoPixelChanges = new PixelChanges();
+        undoPixelChanges.changeArray = [];
+        pixelChanges.changeArray.forEach(
+            function(change) {
+                var newChange = {};
+                for (var key in change) {
+                    newChange[key] = change[key];
+                }
+
+                newChange.prevColor = change.newColor;
+                newChange.newColor = change.prevColor;
+                undoPixelChanges.changeArray.push(newChange);
+            }
+        );
+
+        this._setPixelsColor(undoPixelChanges);
+    },
+
+    redo: function() {
+        if (this._redoStack.length == 0)
+            return;
+
+        var pixelChanges = this._redoStack.pop();
+        this._undoStack.push(pixelChanges);
+        this._setPixelsColor(pixelChanges);
     }
 });
 
