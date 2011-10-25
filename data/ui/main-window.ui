@@ -56,10 +56,6 @@
                       </object>
                     </child>
                     <child>
-                      <object class="GtkSeparatorMenuItem" id="continue_seperator_menuitem">
-                      </object>
-                    </child>
-                    <child>
                       <object class="GtkImageMenuItem" id="continue_menuitem">
                         <property name="label" translatable="yes">_Continue</property>
                         <property name="use_underline">True</property>
@@ -71,6 +67,22 @@
                     <child>
                       <object class="GtkImageMenuItem" id="switch_to_dashboard_menuitem">
                         <property name="related_action">switch_to_dashboard_action</property>
+                        <property name="no_show_all">True</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkSeparatorMenuItem" id="dashboard_separator_menuitem">
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkImageMenuItem" id="undo_menuitem">
+                        <property name="related_action">undo_action</property>
+                        <property name="no_show_all">True</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkImageMenuItem" id="redo_menuitem">
+                        <property name="related_action">redo_action</property>
                         <property name="no_show_all">True</property>
                       </object>
                     </child>
