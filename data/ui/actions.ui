@@ -70,6 +70,7 @@
     </child>
     <child>
       <object class="GtkAction" id="undo_action">
+        <property name="tooltip" translatable="yes">Undo last drawing action</property>
         <property name="stock_id">gtk-undo</property>
         <property name="is_important">True</property>
         <signal name="activate" handler="undo" swapped="no"/>
@@ -78,6 +79,7 @@
     </child>
     <child>
       <object class="GtkAction" id="redo_action">
+        <property name="tooltip" translatable="yes">Redo undone drawing action</property>
         <property name="stock_id">gtk-redo</property>
         <signal name="activate" handler="redo" swapped="no"/>
       </object>
