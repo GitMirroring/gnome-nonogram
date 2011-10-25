@@ -164,7 +164,7 @@ Palette = new GType(_Palette = {
         this.pack_start(button, false, false);
 
         if (keyIndex < 0 || keyIndex > 11)
-            return;
+            return button;
 
         var gdkKeyVal;
         switch (keyIndex) {
