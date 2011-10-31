@@ -14,10 +14,16 @@ You should have received a copy of the GNU General Public License
 along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 
 FILES:
+    hicolor_apps_16x16_gnome-nonogram.png
+    hicolor_apps_24x24_gnome-nonogram.png
+    hicolor_apps_32x32_gnome-nonogram.png
+    hicolor_apps_48x48_gnome-nonogram.png
+    hicolor_apps_64x64_gnome-nonogram.png
+    hicolor_apps_128x128_gnome-nonogram.png
+    hicolor_apps_scalable_gnome-nonogram.svg
     unsolved-puzzle.png
             Copyright (C) 2011 Sunil Mohan Adapa <sunil@medhas.org>.
             Copyright (C) 2011 O S K Chaitanya <osk@medhas.org>.
 
             Creator: Sunil Mohan Adapa <sunil@medhas.org>
                      O S K Chaitanya <osk@medhas.org>
-
