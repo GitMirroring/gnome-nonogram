@@ -140,6 +140,7 @@ PixelGrid = new GType(_PixelGrid = {
         this.add_events(Gdk.EventMask.BUTTON_PRESS_MASK);
         this.add_events(Gdk.EventMask.BUTTON_RELEASE_MASK);
         this.add_events(Gdk.EventMask.POINTER_MOTION_MASK);
+        this.add_events(Gdk.EventMask.POINTER_MOTION_HINT_MASK);
 
         this.signal.draw.connect(Lang.bind(this, this._onDraw));
         this.signal.button_press_event.connect(
@@ -387,8 +388,11 @@ PixelGrid = new GType(_PixelGrid = {
             newColor = this._BACKGROUND_COLOR;
         else if (event.state & Gdk.ModifierType.BUTTON2_MASK)
             newColor = this._NO_COLOR;
-        else
+        else {
+            if (event.is_hint == true)
+                Gdk.event_request_motions(event);
             return false;
+        }
 
         var widgetSize = this.get_allocation().allocation;
         if (event.x < 0)
@@ -404,14 +408,20 @@ PixelGrid = new GType(_PixelGrid = {
             event.y = widgetSize.height - 1;
 
         var pixel = this._getPixelFromWidgetCoordinates(event.x, event.y);
-        if (pixel == null)
+        if (pixel == null) {
+            if (event.is_hint == true)
+                Gdk.event_request_motions(event);
             return false;
+        }
 
         var xDelta = pixel.x - this._dragStartPosition.x;
         var yDelta = pixel.y - this._dragStartPosition.y;
 
-        if (xDelta == 0 && yDelta == 0)
+        if (xDelta == 0 && yDelta == 0) {
+            if (event.is_hint == true)
+                Gdk.event_request_motions(event);
             return false;
+        }
 
         var extendDragBoundaries = function(isVertical) {
             var direction = "x";
@@ -440,7 +450,7 @@ PixelGrid = new GType(_PixelGrid = {
         var pixelChanges = new PixelChanges();
         pixelChanges.changeArray = [];
 
-            var increment = Math.round(yDelta / Math.abs(yDelta));
+        var increment = Math.round(yDelta / Math.abs(yDelta));
 
         for (var y = this._dragStartPosition.y;
              y <= this._dragEndPosition.y;
@@ -463,6 +473,9 @@ PixelGrid = new GType(_PixelGrid = {
         }
 
         this._setPixelsColor(pixelChanges);
+
+        if (event.is_hint == true)
+            Gdk.event_request_motions(event);
 
         return false;
     },
