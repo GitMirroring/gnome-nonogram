@@ -42,7 +42,7 @@ DISTCHECK_CONFIGURE_FLAGS = \
 
 ChangeLog:
 	if [ -d $(top_srcdir)/.bzr ]; then \
-		bzr log --short > $@; \
+		bzr log --short --include-merges > $@; \
 	fi
 
 dist: ChangeLog
