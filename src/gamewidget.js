@@ -217,7 +217,11 @@ GameWidget = new GType(_GameWidget = {
         this._colorIndices = {};
         for (var y = 0; y < this._numRows; ++y) {
             for (var x = 0; x < this._numColumns; ++x) {
-                this._colorIndices[this._solutionPuzzlePixels[y][x]] = 1;
+                var color = this._solutionPuzzlePixels[y][x];
+                if (this._colorIndices[color] === undefined)
+                    this._colorIndices[color] = 1;
+                else
+                    ++this._colorIndices[color];
             }
         }
     },

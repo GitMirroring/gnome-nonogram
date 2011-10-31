@@ -119,23 +119,33 @@ Palette = new GType(_Palette = {
             {orientation: Gtk.Orientation.VERTICAL});
         this.pack_start(separator, false, false);
 
+        // sort so that buttons can be placed in decreasing order of frequency
+        // of occurence of the color in the solution image
+        var sortedColors = Object.keys(colorIndices).sort(
+            function(a, b) {
+                return colorIndices[b] - colorIndices[a];
+            }
+        );
+
         // add new ones with color (one for each color in the puzzle)
         var firstForegroundButton = null;
-        for (color in colorIndices) {
-            if (color == backgroundColor)
-                continue;
+        sortedColors.forEach(Lang.bind(this,
+            function(color) {
+                if (color == backgroundColor)
+                    return;
 
-            var button = this._addButton(color,
-                                         keyIndex,
-                                         (keyIndex - 1).toString(),
-                                         "Foreground Pen",
-                                         radioButtonGroupSource);
+                var button = this._addButton(color,
+                                             keyIndex,
+                                             (keyIndex - 1).toString(),
+                                             "Foreground Pen",
+                                             radioButtonGroupSource);
 
-            if (firstForegroundButton == null)
-                firstForegroundButton = button;
+                if (firstForegroundButton == null)
+                    firstForegroundButton = button;
 
-            ++keyIndex;
-        }
+                ++keyIndex;
+            }
+        ));
 
         if (firstForegroundButton != null)
             firstForegroundButton.active = true;
