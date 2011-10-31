@@ -33,6 +33,12 @@ man_MANS = \
 	gnome-nonogram.6 \
 	$(NULL)
 
+desktopdir = $(datadir)/applications
+desktop_DATA = \
+	gnome-nonogram.desktop \
+	$(NULL)
+
 EXTRA_DIST = \
 	$(man_MANS) \
+	$(desktop_DATA) \
 	$(NULL)

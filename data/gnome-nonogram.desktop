@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Nonogram
+Comment=Reveal an image by solving a number grid puzzle
+Exec=gnome-nonogram
+Icon=gnome-nonogram
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;Game;LogicGame;
+StartupNotify=true
