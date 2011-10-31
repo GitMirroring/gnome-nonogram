@@ -105,11 +105,6 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _acquireChildren: function(builder) {
-        builder.add_from_file(Config.uiDataDir + "/toolbar.ui");
-        var toolbar = builder.get_object("toolbar");
-        var mainVBox = builder.get_object("main_vbox");
-        mainVBox.pack_start(toolbar, false, false, 0);
-
         this._viewNotebook = builder.get_object("view_notebook");
 
         builder.add_from_file(Config.uiDataDir + "/dashboard-view.ui");
@@ -126,6 +121,34 @@ MainWindow = new GType(_MainWindow = {
         this._aboutDialog = builder.get_object("aboutdialog");
         this._aboutDialog.version = Config.version;
         this._aboutDialog.transient_for = this;
+
+        // Some defaults that could not be set in the ui file
+        var uiManager = builder.get_object("uimanager");
+        var continueMenuItem =
+            uiManager.get_widget("/menubar/game_action/continue_action");
+        var switchToDashboardMenuItem = uiManager
+            .get_widget("/menubar/game_action/switch_to_dashboard_action");
+        var undoMenuItem =
+            uiManager.get_widget("/menubar/game_action/undo_action");
+        var redoMenuItem =
+            uiManager.get_widget("/menubar/game_action/redo_action");
+        var restartGameMenuItem =
+            uiManager.get_widget("/menubar/game_action/restart_game_action");
+        var switchToDashboardToolItem = uiManager
+            .get_widget("/toolbar/switch_to_dashboard_action");
+        var undoToolItem = uiManager.get_widget("/toolbar/undo_action");
+        var redoToolItem = uiManager.get_widget("/toolbar/redo_action");
+        var restartGameToolItem =
+            uiManager.get_widget("/toolbar/restart_game_action");
+        continueMenuItem.set_no_show_all(true);
+        switchToDashboardMenuItem.set_no_show_all(true);
+        undoMenuItem.set_no_show_all(true);
+        redoMenuItem.set_no_show_all(true);
+        restartGameMenuItem.set_no_show_all(true);
+        switchToDashboardToolItem.set_no_show_all(true);
+        undoToolItem.set_no_show_all(true);
+        redoToolItem.set_no_show_all(true);
+        restartGameToolItem.set_no_show_all(true);
 
         this._gameViewActionGroup = builder.get_object("game_view_actiongroup");
         this._undoAction = builder.get_object("undo_action");

@@ -45,7 +45,7 @@ function main() {
     Gtk.init(Seed.argv);
 
     builder = new Gtk.Builder();
-    builder.add_from_file(Config.uiDataDir + "/actions.ui");
+    builder.add_from_file(Config.uiDataDir + "/ui-manager.ui");
     builder.add_from_file(Config.uiDataDir + "/main-window.ui");
 
     window = builder.get_object("mainwindow");

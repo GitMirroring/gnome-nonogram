@@ -28,10 +28,9 @@ uidir = $(pkgdatadir)/ui
 
 dist_ui_DATA = \
 	about-dialog.ui \
-	actions.ui \
 	dashboard-view.ui \
 	game-view.ui \
 	main-window.ui \
 	puzzle-end-dialog.ui \
-	toolbar.ui \
+	ui-manager.ui \
 	$(NULL)

@@ -23,9 +23,6 @@
 -->
 <interface>
   <requires lib="gtk+" version="2.16"/>
-  <object class="GtkImage" id="continue_image">
-    <property name="stock">gtk-jump-to</property>
-  </object>
   <object class="GtkAccelGroup" id="palette_accelgroup"/>
   <object class="MainWindow" id="mainwindow">
     <property name="title" translatable="yes">GNOME Nonogram</property>
@@ -38,132 +35,19 @@
     <child>
       <object class="GtkVBox" id="main_vbox">
         <child>
-          <object class="GtkMenuBar" id="menubar">
-            <child>
-              <object class="GtkMenuItem" id="game_menuitem">
-                <property name="label" translatable="yes">_Game</property>
-                <property name="use_underline">True</property>
-                <child type="submenu">
-                  <object class="GtkMenu" id="game_menu">
-                    <child>
-                      <object class="GtkImageMenuItem" id="tutorial_menuitem">
-                        <property name="related_action">tutorial_action</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="new_menuitem">
-                        <property name="related_action">new_game_action</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="continue_menuitem">
-                        <property name="label" translatable="yes">_Continue</property>
-                        <property name="use_underline">True</property>
-                        <property name="image">continue_image</property>
-                        <property name="visible">False</property>
-                        <property name="no_show_all">True</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="switch_to_dashboard_menuitem">
-                        <property name="related_action">switch_to_dashboard_action</property>
-                        <property name="no_show_all">True</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkSeparatorMenuItem" id="dashboard_separator_menuitem">
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="undo_menuitem">
-                        <property name="related_action">undo_action</property>
-                        <property name="no_show_all">True</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="redo_menuitem">
-                        <property name="related_action">redo_action</property>
-                        <property name="no_show_all">True</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="restart_game_menuitem">
-                        <property name="related_action">restart_game_action</property>
-                        <property name="no_show_all">True</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkSeparatorMenuItem" id="quit_separator_menuitem">
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="quit_menuitem">
-                        <property name="label">gtk-quit</property>
-                        <property name="use_underline">True</property>
-                        <property name="use_stock">True</property>
-                        <signal name="activate" handler="quit" swapped="no"/>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-              </object>
-            </child>
-            <child>
-              <object class="GtkMenuItem" id="settings_menuitem">
-                <property name="label" translatable="yes">_Settings</property>
-                <property name="use_underline">True</property>
-                <property name="visible">False</property>
-                <property name="no_show_all">True</property>
-                <child type="submenu">
-                  <object class="GtkMenu" id="settings_menu">
-                    <child>
-                      <object class="GtkImageMenuItem" id="preferences_menuitem">
-                        <property name="label">gtk-preferences</property>
-                        <property name="use_underline">True</property>
-                        <property name="use_stock">True</property>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-              </object>
-            </child>
-            <child>
-              <object class="GtkMenuItem" id="help_menuitem">
-                <property name="label" translatable="yes">_Help</property>
-                <property name="use_underline">True</property>
-                <child type="submenu">
-                  <object class="GtkMenu" id="help_menu">
-                    <child>
-                      <object class="GtkImageMenuItem" id="help_contents_menuitem">
-                        <property name="related_action">help_contents_action</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="how_to_play_menuitem">
-                        <property name="related_action">how_to_play_action</property>
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkSeparatorMenuItem" id="about_separator_menuitem">
-                      </object>
-                    </child>
-                    <child>
-                      <object class="GtkImageMenuItem" id="about_menuitem">
-                        <property name="label">gtk-about</property>
-                        <property name="use_underline">True</property>
-                        <property name="use_stock">True</property>
-                        <signal name="activate" handler="about" swapped="no"/>
-                      </object>
-                    </child>
-                  </object>
-                </child>
-              </object>
-            </child>
-          </object>
+          <object class="GtkMenuBar" id="menubar" constructor="uimanager"/>
           <packing>
             <property name="expand">False</property>
             <property name="fill">True</property>
             <property name="position">0</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkToolbar" id="toolbar" constructor="uimanager"/>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+            <property name="position">1</property>
           </packing>
         </child>
         <child>
