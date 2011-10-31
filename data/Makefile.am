@@ -28,3 +28,11 @@ SUBDIRS = \
 	puzzles \
 	ui \
 	$(NULL)
+
+man_MANS = \
+	gnome-nonogram.6 \
+	$(NULL)
+
+EXTRA_DIST = \
+	$(man_MANS) \
+	$(NULL)
