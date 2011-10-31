@@ -23,6 +23,7 @@
 
 NULL =
 
+pkgdatadir = $(datadir)/games/$(PACKAGE)
 uidir = $(pkgdatadir)/ui
 
 dist_ui_DATA = \

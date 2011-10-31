@@ -27,10 +27,12 @@ SUBDIRS = \
 	seed \
 	$(NULL)
 
+bindir = $(exec_prefix)/games
 bin_SCRIPTS = \
 	gnome-nonogram \
 	$(NULL)
 
+pkgdatadir = $(datadir)/games/$(PACKAGE)
 gnome_nonogramdir = $(pkgdatadir)
 
 EXTRA_DIST = \

@@ -23,6 +23,7 @@
 
 NULL =
 
+pkgdatadir = $(datadir)/games/$(PACKAGE)
 defaulticonsdir = $(pkgdatadir)/icons
 
 noinst_DATA = \

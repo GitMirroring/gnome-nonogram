@@ -23,6 +23,7 @@
 
 NULL =
 
+pkgdatadir = $(datadir)/games/$(PACKAGE)
 defaultsetdir = $(pkgdatadir)/puzzles/0020_Default
 
 dist_defaultset_DATA = \

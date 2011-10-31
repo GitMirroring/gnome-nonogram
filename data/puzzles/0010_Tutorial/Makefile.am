@@ -23,6 +23,7 @@
 
 NULL =
 
+pkgdatadir = $(datadir)/games/$(PACKAGE)
 tutorialsetdir = $(pkgdatadir)/puzzles/0010_Tutorial
 
 dist_tutorialset_DATA = \
