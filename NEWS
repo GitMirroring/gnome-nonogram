@@ -1,3 +1,16 @@
+Version 0.7 - 2011-11-01
+========================
+
+New in this release:
+- Add application icon, man page and desktop menu entry
+- Improve mouse move/drag performace
+- Implement undo/redo
+- Fix debian packaging warnings
+- Show satisfied clues
+- Highlight the row and column under cursor
+- Migrate to Gtk 3.0 and Seed 3.2
+- Fix game widget size issues
+
 2011-10-10
 ==========
 
