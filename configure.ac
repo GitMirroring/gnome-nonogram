@@ -21,7 +21,7 @@
 # along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 #
 
-AC_INIT([gnome-nonogram], [0.6])
+AC_INIT([gnome-nonogram], [0.7])
 
 AM_INIT_AUTOMAKE
 AM_SILENT_RULES([yes])
