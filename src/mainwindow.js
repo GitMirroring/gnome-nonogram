@@ -123,34 +123,19 @@ MainWindow = new GType(_MainWindow = {
         this._aboutDialog.transient_for = this;
 
         // Some defaults that could not be set in the ui file
-        var uiManager = builder.get_object("uimanager");
-        var continueMenuItem =
-            uiManager.get_widget("/menubar/game_action/continue_action");
-        var switchToDashboardMenuItem = uiManager
-            .get_widget("/menubar/game_action/switch_to_dashboard_action");
-        var undoMenuItem =
-            uiManager.get_widget("/menubar/game_action/undo_action");
-        var redoMenuItem =
-            uiManager.get_widget("/menubar/game_action/redo_action");
-        var restartGameMenuItem =
-            uiManager.get_widget("/menubar/game_action/restart_game_action");
-        var switchToDashboardToolItem = uiManager
-            .get_widget("/toolbar/switch_to_dashboard_action");
-        var undoToolItem = uiManager.get_widget("/toolbar/undo_action");
-        var redoToolItem = uiManager.get_widget("/toolbar/redo_action");
-        var restartGameToolItem =
-            uiManager.get_widget("/toolbar/restart_game_action");
-        continueMenuItem.set_no_show_all(true);
-        switchToDashboardMenuItem.set_no_show_all(true);
-        undoMenuItem.set_no_show_all(true);
-        redoMenuItem.set_no_show_all(true);
-        restartGameMenuItem.set_no_show_all(true);
-        switchToDashboardToolItem.set_no_show_all(true);
-        undoToolItem.set_no_show_all(true);
-        redoToolItem.set_no_show_all(true);
-        restartGameToolItem.set_no_show_all(true);
-
         this._gameViewActionGroup = builder.get_object("game_view_actiongroup");
+        var actionList = this._gameViewActionGroup.list_actions();
+        actionList.forEach(
+            function(action) {
+                var actionProxies = action.get_proxies();
+                actionProxies.forEach(
+                    function(proxyWidget) {
+                        proxyWidget.no_show_all = true;
+                    }
+                );
+            }
+        );
+
         this._undoAction = builder.get_object("undo_action");
         this._redoAction = builder.get_object("redo_action");
 

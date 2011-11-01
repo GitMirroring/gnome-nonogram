@@ -150,7 +150,6 @@
         <menu action="game_action">
           <menuitem action="tutorial_action"/>
           <menuitem action="new_game_action"/>
-          <menuitem action="continue_action"/>
           <menuitem action="switch_to_dashboard_action"/>
           <separator/>
           <menuitem action="undo_action"/>
