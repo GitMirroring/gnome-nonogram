@@ -74,11 +74,12 @@ DashboardWidget = new GType(_DashboardWidget = {
     connectSignalsAndChildren: function(builder) {
         this._acquireChildren(builder);
 
-        this._puzzleSetsSelection = this._puzzleSetsTreeView.get_selection();
         this._puzzleSetsSelection.set_mode(Gtk.SelectionMode.BROWSE);
         this._puzzleSetsSelection.signal.changed.connect(
             Lang.bind(this, this._onPuzzleSetSelectionChanged));
 
+        this._puzzlesIconView.signal.selection_changed.connect(
+            Lang.bind(this, this._onPuzzlesSelectionChanged));
         this._puzzlesIconView.signal.item_activated.connect(
             Lang.bind(this, this._onPuzzleActivated));
     },
@@ -88,6 +89,7 @@ DashboardWidget = new GType(_DashboardWidget = {
             builder.get_object("puzzle_sets_liststore");
         this._puzzleSetsTreeView =
             builder.get_object("puzzle_sets_treeview");
+        this._puzzleSetsSelection = this._puzzleSetsTreeView.get_selection();
 
         this._puzzlesListStore =
             builder.get_object("puzzles_liststore");
@@ -177,13 +179,13 @@ DashboardWidget = new GType(_DashboardWidget = {
         selectedPuzzleSetPath = this._settings.get_string("selected-puzzle-set");
         this._puzzleSetsListStore.foreach(Lang.bind(this,
             function(widget, treePath, iter) {
-                var ret = {};
+                var returnValue = {};
                 this._puzzleSetsListStore.get_value(
                     iter,
                     this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN,
-                    ret);
+                    returnValue);
 
-                var puzzleSetPath = ret.value.value;
+                var puzzleSetPath = returnValue.value.value;
 
                 if (selectedPuzzleSetPath == "") {
                     selectedPuzzleSetPath = puzzleSetPath;
@@ -357,5 +359,23 @@ DashboardWidget = new GType(_DashboardWidget = {
             this._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN);
 
         this.signal.puzzle_activated.emit(puzzlePath);
+    },
+
+    _onPuzzlesSelectionChanged: function(treeSelection) {
+        this._puzzlesIconView.selected_foreach(Lang.bind(this,
+            function(iconView, treePath) {
+                var iter = {};
+                this._puzzlesListStore.get_iter(iter, treePath);
+                iter = iter.iter;
+
+                var returnValue = {};
+                this._puzzlesListStore.get_value(iter,
+                    this._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN,
+                    returnValue);
+                var puzzlePath = returnValue.value.value;
+
+                this._settings.set_string("selected-puzzle", puzzlePath);
+            }
+        ));
     }
 });

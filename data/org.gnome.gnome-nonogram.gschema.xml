@@ -27,5 +27,9 @@
       <default>""</default>
       <summary>Last selected puzzle set</summary>
     </key>
+    <key type="s" name="selected-puzzle">
+      <default>""</default>
+      <summary>Last selected puzzle</summary>
+    </key>
   </schema>
 </schemalist>
