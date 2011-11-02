@@ -43,6 +43,16 @@
           <accelerator key="n" modifiers="GDK_CONTROL_MASK"/>
         </child>
         <child>
+          <object class="GtkAction" id="new_game_from_image_action">
+            <property name="label" translatable="yes">New Game from _Image</property>
+            <property name="short_label" translatable="yes">New Game from Image</property>
+            <property name="tooltip" translatable="yes">Construct a puzzle from an image</property>
+            <property name="stock_id">gtk-new</property>
+            <signal name="activate" handler="newGameFromImage" swapped="no"/>
+          </object>
+          <accelerator key="i" modifiers="GDK_CONTROL_MASK"/>
+        </child>
+        <child>
           <object class="GtkAction" id="continue_action">
             <property name="label" translatable="yes">_Continue</property>
             <property name="short_label" translatable="yes">Continue</property>
@@ -150,6 +160,7 @@
         <menu action="game_action">
           <menuitem action="tutorial_action"/>
           <menuitem action="new_game_action"/>
+          <menuitem action="new_game_from_image_action"/>
           <menuitem action="switch_to_dashboard_action"/>
           <separator/>
           <menuitem action="undo_action"/>

@@ -58,6 +58,7 @@ MainWindow = new GType(_MainWindow = {
             howToPlay: Lang.bind(this, this._howToPlay),
             about: Lang.bind(this, this._about),
             newGame: Lang.bind(this, this._newGame),
+            newGameFromImage: Lang.bind(this, this._newGameFromImage),
             restartGame: Lang.bind(this, this._restartGame),
             switchToDashboardView: Lang.bind(this,
                 this._switchToDashboardView),
@@ -159,6 +160,9 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _newGame: function() {
+    },
+
+    _newGameFromImage: function() {
         var fileChooserDialog = new Gtk.FileChooserDialog();
         fileChooserDialog.set_title("Open image file for puzzle");
         fileChooserDialog.add_button("Cancel", Gtk.ResponseType.CANCEL);
