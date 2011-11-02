@@ -44,24 +44,30 @@
   <object class="DashboardWidget" id="dashboardwidget">
     <property name="position">200</property>
     <child>
-      <object class="GtkTreeView" id="puzzle_sets_treeview">
-        <property name="model">puzzle_sets_liststore</property>
-        <property name="headers_visible">False</property>
+      <object class="GtkScrolledWindow" id="puzzle_sets_scrolledwindow">
+        <property name="hscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
+        <property name="vscrollbar_policy">GTK_POLICY_AUTOMATIC</property>
         <child>
-          <object class="GtkTreeViewColumn" id="puzzle_sets_name_treeviewcolumn">
-            <property name="title" translatable="yes">Puzzle Set</property>
+          <object class="GtkTreeView" id="puzzle_sets_treeview">
+            <property name="model">puzzle_sets_liststore</property>
+            <property name="headers_visible">False</property>
             <child>
-              <object class="GtkCellRendererPixbuf" id="puzzle_sets_icon_cellrenderer"/>
-              <attributes>
-                <attribute name="stock-id">4</attribute>
-                <attribute name="stock-size">5</attribute>
-              </attributes>
-            </child>
-            <child>
-              <object class="GtkCellRendererText" id="puzzle_sets_name_cellrenderer"/>
-              <attributes>
-                <attribute name="markup">1</attribute>
-              </attributes>
+              <object class="GtkTreeViewColumn" id="puzzle_sets_name_treeviewcolumn">
+                <property name="title" translatable="yes">Puzzle Set</property>
+                <child>
+                  <object class="GtkCellRendererPixbuf" id="puzzle_sets_icon_cellrenderer"/>
+                  <attributes>
+                    <attribute name="stock-id">4</attribute>
+                    <attribute name="stock-size">5</attribute>
+                  </attributes>
+                </child>
+                <child>
+                  <object class="GtkCellRendererText" id="puzzle_sets_name_cellrenderer"/>
+                  <attributes>
+                    <attribute name="markup">1</attribute>
+                  </attributes>
+                </child>
+              </object>
             </child>
           </object>
         </child>
