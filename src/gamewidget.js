@@ -26,6 +26,7 @@ const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
 const Config = imports.config;
+const Utils = imports.utils;
 const NonogramIO = imports.nonogramio;
 
 GameWidget = new GType(_GameWidget = {
@@ -66,51 +67,12 @@ GameWidget = new GType(_GameWidget = {
     _incorrectSolutionDialogShown: false,
 
     class_init: function(klass, prototype) {
-        prototype._BACKGROUND_COLOR = _GameWidget._BACKGROUND_COLOR;
-        prototype._NO_COLOR = _GameWidget._NO_COLOR;
-        prototype._MIN_PIXEL_SIZE = _GameWidget._MIN_PIXEL_SIZE;
-
-        prototype.__puzzleFile = _GameWidget.__puzzleFile;
-        prototype._solutionPuzzlePixels = _GameWidget._solutionPuzzlePixels;
-        prototype._numRows = _GameWidget._numRows;
-        prototype._numColumns = _GameWidget._numColumns;
-
-        prototype._rowClueTable = _GameWidget._rowClueTable;
-        prototype._columnClueTable = _GameWidget._columnClueTable;
-        prototype._pixelGrid = _GameWidget._pixelGrid;
-        prototype._palette = _GameWidget._palette;
-        prototype._correctSolutionDialog = _GameWidget._correctSolutionDialog;
-        prototype._incorrectSolutionDialog =
-            _GameWidget._incorrectSolutionDialog;
-        prototype._incorrectSolutionDialogShown =
-            _GameWidget._incorrectSolutionDialogShown;
+        Utils.classInitBoilerplate(klass, prototype, _GameWidget);
 
         prototype.__defineGetter__("_puzzleFile", _GameWidget._getPuzzleFile);
         prototype.__defineSetter__("_puzzleFile", _GameWidget._setPuzzleFile);
         prototype.__defineGetter__("puzzleFile", _GameWidget._getPuzzleFile);
         prototype.__defineSetter__("puzzleFile", _GameWidget._setPuzzleFile);
-
-        prototype.connectSignalsAndChildren =
-            _GameWidget.connectSignalsAndChildren;
-        prototype.restart = _GameWidget.restart;
-        prototype._acquireChildren = _GameWidget._acquireChildren;
-        prototype._listColorIndices = _GameWidget._listColorIndices;
-        prototype._updateClueTables = _GameWidget._updateClueTables;
-        prototype._updatePixelGrid = _GameWidget._updatePixelGrid;
-        prototype._updatePalette = _GameWidget._updatePalette;
-        prototype._onPuzzleFull = _GameWidget._onPuzzleFull;
-        prototype._isPuzzleSolved = _GameWidget._isPuzzleSolved;
-        prototype._onPuzzleSolved = _GameWidget._onPuzzleSolved;
-        prototype._onPuzzleIncorrectSolution =
-            _GameWidget._onPuzzleIncorrectSolution;
-        prototype._onClueTableAllCluesSatisfied =
-            _GameWidget._onClueTableAllCluesSatisfied;
-        prototype._setPixelGridMinimumSize =
-            _GameWidget._setPixelGridMinimumSize;
-        prototype.undo = _GameWidget.undo;
-        prototype.redo = _GameWidget.redo;
-        prototype._emitUndoRedoAvailability =
-            _GameWidget._emitUndoRedoAvailability;
     },
 
     init: function() {

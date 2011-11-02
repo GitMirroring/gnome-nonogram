@@ -27,6 +27,7 @@ const GObject = imports.gi.GObject;
 const Gdk = imports.gi.Gdk;
 const Gtk = imports.gi.Gtk;
 
+const Utils = imports.utils;
 const PixelGrid = imports.pixelgrid;
 
 ClueTable = new GType(_ClueTable = {
@@ -50,40 +51,7 @@ ClueTable = new GType(_ClueTable = {
     _highlightedPixel: null,
 
     class_init: function(klass, prototype) {
-        prototype._BACKGROUND_COLOR = _ClueTable._BACKGROUND_COLOR;
-        prototype._NO_COLOR = _ClueTable._NO_COLOR;
-
-        prototype._solutionPuzzlePixels = _ClueTable._solutionPuzzlePixels;
-        prototype._numPixelRows = _ClueTable._numPixelRows;
-        prototype._numPixelColumns = _ClueTable._numPixelColumns;
-
-        prototype._clues = _ClueTable._clues;
-        prototype._numClueLines = _ClueTable._numClueLines;
-        prototype._maxClueLineLength = _ClueTable._maxClueLineLength;
-        prototype._clueLineIsSatisfied = _ClueTable._clueLineIsSatisfied;
-        prototype.allClueLinesAreSatisfied =
-            _ClueTable.allClueLinesAreSatisfied;
-        prototype._highlightedPixel = _ClueTable._highlightedPixel;
-
-        prototype.setSolutionPuzzlePixels = _ClueTable.setSolutionPuzzlePixels;
-        prototype.reset = _ClueTable.reset;
-        prototype._resize = _ClueTable._resize;
-        prototype._addLabel = _ClueTable._addLabel;
-        prototype._generateClues = _ClueTable._generateClues;
-        prototype._generateSingleLineClues =
-            _ClueTable._generateSingleLineClues;
-        prototype._generateSingleLineCluesOriented =
-            _ClueTable._generateSingleLineCluesOriented;
-        prototype._markSatisfiedCluesInLine =
-            _ClueTable._markSatisfiedCluesInLine;
-        prototype._populateClues = _ClueTable._populateClues;
-        prototype.onPuzzleChanged = _ClueTable.onPuzzleChanged;
-        prototype.onHighlightChanged = _ClueTable.onHighlightChanged;
-        prototype._onPuzzleLinesChanged = _ClueTable._onPuzzleLinesChanged;
-        prototype._setClueSatisfied = _ClueTable._setClueSatisfied;
-        prototype.markAllCluesSatisfied = _ClueTable.markAllCluesSatisfied;
-        prototype._checkFinish = _ClueTable._checkFinish;
-        prototype._onDraw = _ClueTable._onDraw;
+        Utils.classInitBoilerplate(klass, prototype, _ClueTable);
     },
 
     init: function() {
@@ -402,13 +370,7 @@ RowClueTable = new GType(_RowClueTable = {
     class_init: function(klass, prototype) {
         prototype.labelTextXAlign = 1.0;
 
-        prototype._resize = _RowClueTable._resize;
-        prototype._addLabel = _RowClueTable._addLabel;
-        prototype._generateClues = _RowClueTable._generateClues;
-        prototype._generateSingleLineCluesOriented =
-            _RowClueTable._generateSingleLineCluesOriented;
-        prototype.onPuzzleChanged = _RowClueTable.onPuzzleChanged;
-        prototype._onDraw = _RowClueTable._onDraw;
+        Utils.classInitBoilerplate(klass, prototype, _RowClueTable);
     },
 
     _resize: function() {
@@ -507,13 +469,7 @@ ColumnClueTable = new GType(_ColumnClueTable = {
     class_init: function(klass, prototype) {
         prototype.labelTextXAlign = 0.5;
 
-        prototype._resize = _ColumnClueTable._resize;
-        prototype._addLabel = _ColumnClueTable._addLabel;
-        prototype._generateClues = _ColumnClueTable._generateClues;
-        prototype._generateSingleLineCluesOriented =
-            _ColumnClueTable._generateSingleLineCluesOriented;
-        prototype.onPuzzleChanged = _ColumnClueTable.onPuzzleChanged;
-        prototype._onDraw = _ColumnClueTable._onDraw;
+        Utils.classInitBoilerplate(klass, prototype, _ColumnClueTable);
     },
 
     _resize: function() {

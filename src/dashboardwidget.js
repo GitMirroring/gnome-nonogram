@@ -29,6 +29,7 @@ const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gtk = imports.gi.Gtk;
 
 const Config = imports.config;
+const Utils = imports.utils;
 const NonogramIO = imports.nonogramio;
 
 DashboardWidget = new GType(_DashboardWidget = {
@@ -62,57 +63,7 @@ DashboardWidget = new GType(_DashboardWidget = {
     _settings: null,
 
     class_init: function(klass, prototype) {
-        prototype._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID =
-            _DashboardWidget._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID;
-        prototype._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN =
-            _DashboardWidget._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN;
-        prototype._PUZZLE_SETS_STORE_MARKUP_COLUMN =
-            _DashboardWidget._PUZZLE_SETS_STORE_MARKUP_COLUMN;
-        prototype._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN =
-            _DashboardWidget._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN;
-        prototype._PUZZLE_SETS_STORE_INDEX_COLUMN =
-            _DashboardWidget._PUZZLE_SETS_STORE_INDEX_COLUMN;
-        prototype._PUZZLE_SETS_STORE_STOCK_ID_COLUMN =
-            _DashboardWidget._PUZZLE_SETS_STORE_STOCK_ID_COLUMN;
-        prototype._PUZZLE_SETS_STORE_STOCK_ICON_SIZE_COLUMN =
-            _DashboardWidget._PUZZLE_SETS_STORE_STOCK_ICON_SIZE_COLUMN;
-        prototype._PUZZLE_STORE_DISPLAY_NAME_COLUMN =
-            _DashboardWidget._PUZZLE_STORE_DISPLAY_NAME_COLUMN;
-        prototype._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN =
-            _DashboardWidget._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN;
-        prototype._PUZZLE_STORE_PIXBUF_COLUMN =
-            _DashboardWidget._PUZZLE_STORE_PIXBUF_COLUMN;
-        prototype._PUZZLE_STORE_INDEX_COLUMN =
-            _DashboardWidget._PUZZLE_STORE_INDEX_COLUMN;
-
-        prototype._puzzleSetsListStore = _DashboardWidget._puzzleSetsListStore;
-        prototype._puzzleSetsTreeView = _DashboardWidget._puzzleSetsTreeView;
-        prototype._puzzleSetsSelection = _DashboardWidget._puzzleSetsSelection;
-        prototype._puzzlesListStore = _DashboardWidget._puzzlesListStore;
-        prototype._puzzlesIconView = _DashboardWidget._puzzlesIconView;
-        prototype._puzzleSetCountScanIter =
-            _DashboardWidget._puzzleSetCountScanIter;
-        prototype._settings = _DashboardWidget._settings;
-
-        prototype.connectSignalsAndChildren =
-            _DashboardWidget.connectSignalsAndChildren;
-        prototype._acquireChildren = _DashboardWidget._acquireChildren;
-        prototype._onRealize = _DashboardWidget._onRealize;
-        prototype._isValidPuzzleSet = _DashboardWidget._isValidPuzzleSet;
-        prototype._scanForPuzzleSets = _DashboardWidget._scanForPuzzleSets;
-        prototype._selectPuzzleSet = _DashboardWidget._selectPuzzleSet;
-        prototype._scanForPuzzleCountIdle =
-            _DashboardWidget._scanForPuzzleCountIdle;
-        prototype._getFilesInDirectory = _DashboardWidget._getFilesInDirectory;
-        prototype._onPuzzleSetSelectionChanged =
-            _DashboardWidget._onPuzzleSetSelectionChanged;
-        prototype._isValidPuzzle = _DashboardWidget._isValidPuzzle;
-        prototype._scanForPuzzles =
-            _DashboardWidget._scanForPuzzles;
-        prototype._normalizeName = _DashboardWidget._normalizeName;
-        prototype._getIndexFromFileName =
-            _DashboardWidget._getIndexFromFileName;
-        prototype._onPuzzleActivated = _DashboardWidget._onPuzzleActivated;
+        Utils.classInitBoilerplate(klass, prototype, _DashboardWidget);
     },
 
     init: function() {

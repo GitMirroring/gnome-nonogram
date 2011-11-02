@@ -26,6 +26,8 @@ const Cairo = imports.cairo;
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
+const Utils = imports.utils;
+
 Palette = new GType(_Palette = {
     parent:Gtk.HButtonBox.type,
     name: "Palette",
@@ -55,30 +57,7 @@ Palette = new GType(_Palette = {
     _accelGroup: null,
 
     class_init: function(klass, prototype) {
-        prototype._NO_COLOR = _Palette._NO_COLOR;
-
-        prototype._GDK_KEY_space = _Palette._GDK_KEY_space;
-        prototype._GDK_KEY_0 = _Palette._GDK_KEY_0;
-        prototype._GDK_KEY_1 = _Palette._GDK_KEY_1;
-        prototype._GDK_KEY_2 = _Palette._GDK_KEY_2;
-        prototype._GDK_KEY_3 = _Palette._GDK_KEY_3;
-        prototype._GDK_KEY_4 = _Palette._GDK_KEY_4;
-        prototype._GDK_KEY_5 = _Palette._GDK_KEY_5;
-        prototype._GDK_KEY_6 = _Palette._GDK_KEY_6;
-        prototype._GDK_KEY_7 = _Palette._GDK_KEY_7;
-        prototype._GDK_KEY_8 = _Palette._GDK_KEY_8;
-        prototype._GDK_KEY_9 = _Palette._GDK_KEY_9;
-        prototype._GDK_KEY_Q = _Palette._GDK_KEY_Q;
-
-        prototype._accelGroup = _Palette._accelGroup;
-
-        prototype.connectSignalsAndChildren =
-            _Palette.connectSignalsAndChildren;
-        prototype._acquireChildren = _Palette._acquireChildren;
-
-        prototype.populateFromColorIndices = _Palette.populateFromColorIndices;
-        prototype._addButton = _Palette._addButton;
-        prototype._onButtonClicked = _Palette._onButtonClicked;
+        Utils.classInitBoilerplate(klass, prototype, _Palette);
     },
 
     init: function() {
@@ -260,15 +239,7 @@ PaletteButton = new GType(_PaletteButton = {
     _drawingArea: null,
 
     class_init: function(klass, prototype) {
-        prototype._NO_COLOR = _PaletteButton._NO_COLOR;
-        prototype._UNKNOWN_PIXEL_COLOR = _PaletteButton._UNKNOWN_PIXEL_COLOR;
-
-        prototype._color = _PaletteButton.__color;
-        prototype._drawingArea = _PaletteButton.__drawingArea;
-
-        prototype.getColor = _PaletteButton.getColor;
-        prototype.setColor = _PaletteButton.setColor;
-        prototype._drawColor = _PaletteButton._drawColor;
+        Utils.classInitBoilerplate(klass, prototype, _PaletteButton);
     },
 
     init: function() {

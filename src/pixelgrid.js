@@ -27,6 +27,8 @@ const GObject = imports.gi.GObject;
 const Gdk = imports.gi.Gdk;
 const Gtk = imports.gi.Gtk;
 
+const Utils = imports.utils;
+
 PixelGrid = new GType(_PixelGrid = {
     parent: Gtk.DrawingArea.type,
     name: "PixelGrid",
@@ -86,20 +88,7 @@ PixelGrid = new GType(_PixelGrid = {
     _redoStack: [],
 
     class_init: function(klass, prototype) {
-        prototype._BACKGROUND_COLOR = _PixelGrid._BACKGROUND_COLOR;
-        prototype._UNKNOWN_PIXEL_COLOR = _PixelGrid._UNKNOWN_PIXEL_COLOR;
-        prototype._NO_COLOR = _PixelGrid._NO_COLOR;
-
-        prototype.__puzzlePixels = _PixelGrid.__puzzlePixels;
-        prototype.__drawingColor = _PixelGrid.__drawingColor;
-        prototype._unknownPixelsCount = _PixelGrid._unknownPixelsCount;
-
-        prototype._pixelUnderPointer = _PixelGrid._pixelUnderPointer;
-        prototype._dragStartPosition = _PixelGrid._dragStartPosition;
-        prototype._dragEndPosition = _PixelGrid._dragEndPosition;
-        prototype._pixelChangesForUndo = _PixelGrid._pixelChangesForUndo;
-        prototype._undoStack = _PixelGrid._undoStack;
-        prototype._redoStack = _PixelGrid._redoStack;
+        Utils.classInitBoilerplate(klass, prototype, _PixelGrid);
 
         prototype.__defineGetter__("_puzzlePixels",
                                    _PixelGrid._getPuzzlePixels);
@@ -114,26 +103,6 @@ PixelGrid = new GType(_PixelGrid = {
                                    _PixelGrid._setDrawingColor);
         prototype.__defineGetter__("drawingColor", _PixelGrid._getDrawingColor);
         prototype.__defineSetter__("drawingColor", _PixelGrid._setDrawingColor);
-
-        prototype.createBlank = _PixelGrid.createBlank;
-        prototype.reset = _PixelGrid.reset;
-        prototype._countUnknownPixels = _PixelGrid._countUnknownPixels;
-        prototype._onDraw = _PixelGrid._onDraw;
-        prototype._getPixelFromWidgetCoordinates =
-            _PixelGrid._getPixelFromWidgetCoordinates;
-        prototype._onButtonPress = _PixelGrid._onButtonPress;
-        prototype._onButtonRelease = _PixelGrid._onButtonRelease;
-        prototype._onMouseMove = _PixelGrid._onMouseMove;
-        prototype._updatePixelUnderPointer =
-            _PixelGrid._updatePixelUnderPointer;
-        prototype._setPixelsColor = _PixelGrid._setPixelsColor;
-        prototype.revealRemaining = _PixelGrid.revealRemaining;
-        prototype._onStateFlagsChanged = _PixelGrid._onStateFlagsChanged;
-        prototype._storeUndoInformation = _PixelGrid._storeUndoInformation;
-        prototype.undo = _PixelGrid.undo;
-        prototype.redo = _PixelGrid.redo;
-        prototype._emitUndoRedoAvailable =
-            _PixelGrid._emitUndoRedoAvailable;
     },
 
     init: function() {

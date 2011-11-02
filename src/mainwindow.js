@@ -26,6 +26,7 @@ const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
 
 const Config = imports.config;
+const Utils = imports.utils;
 
 MainWindow = new GType(_MainWindow = {
     parent: Gtk.Window.type,
@@ -43,34 +44,7 @@ MainWindow = new GType(_MainWindow = {
     _redoAction: null,
 
     class_init: function(klass, prototype) {
-        prototype._DASHBOARD_VIEW_PAGE = _MainWindow._DASHBOARD_VIEW_PAGE;
-        prototype._GAME_VIEW_PAGE = _MainWindow._GAME_VIEW_PAGE;
-
-        prototype._aboutDialog = _MainWindow._aboutDialog;
-        prototype._dashboardWidget = _MainWindow._dashboardWidget;
-        prototype._gameWidget = _MainWindow._gameWidget;
-        prototype._viewNotebook = _MainWindow._viewNotebook;
-        prototype._gameViewActionGroup = _MainWindow._gameViewActionGroup;
-        prototype._undoAction = _MainWindow._undoAction;
-        prototype._redoAction = _MainWindow._redoAction;
-
-        prototype.connectSignalsAndChildren =
-            _MainWindow.connectSignalsAndChildren;
-        prototype._acquireChildren = _MainWindow._acquireChildren;
-        prototype._tutorial = _MainWindow._tutorial;
-        prototype._helpContents = _MainWindow._helpContents;
-        prototype._howToPlay = _MainWindow._howToPlay;
-        prototype._openHelp = _MainWindow._openHelp;
-        prototype._about = _MainWindow._about;
-        prototype._newGame = _MainWindow._newGame;
-        prototype._startGame = _MainWindow._startGame;
-        prototype._restartGame = _MainWindow._restartGame;
-        prototype._switchToDashboardView = _MainWindow._switchToDashboardView;
-        prototype._switchToGameView = _MainWindow._switchToGameView;
-        prototype._onPuzzleActivated = _MainWindow._onPuzzleActivated;
-        prototype._undo = _MainWindow._undo;
-        prototype._redo = _MainWindow._redo;
-        prototype._onUndoRedoAvailable = _MainWindow._onUndoRedoAvailable;
+		Utils.classInitBoilerplate(klass, prototype, _MainWindow);
     },
 
     init: function() {
