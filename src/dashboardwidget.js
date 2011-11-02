@@ -41,29 +41,67 @@ DashboardWidget = new GType(_DashboardWidget = {
     }],
 
     _GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID: -2,
+    _PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN: 0,
+    _PUZZLE_SETS_STORE_MARKUP_COLUMN: 1,
+    _PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN: 2,
+    _PUZZLE_SETS_STORE_INDEX_COLUMN: 3,
+    _PUZZLE_SETS_STORE_STOCK_ID_COLUMN: 4,
+    _PUZZLE_SETS_STORE_STOCK_ICON_SIZE_COLUMN: 5,
+    _PUZZLE_STORE_DISPLAY_NAME_COLUMN: 0,
+    _PUZZLE_STORE_ABSOLUTE_PATH_COLUMN: 1,
+    _PUZZLE_STORE_PIXBUF_COLUMN: 2,
+    _PUZZLE_STORE_INDEX_COLUMN: 3,
 
     _puzzleSetsListStore: null,
     _puzzleSetsTreeView: null,
     _puzzlesListStore: null,
     _puzzlesIconView: null,
 
+    _puzzleSetCountScanIter: null,
+
     class_init: function(klass, prototype) {
         prototype._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID =
             _DashboardWidget._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID;
+        prototype._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN =
+            _DashboardWidget._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN;
+        prototype._PUZZLE_SETS_STORE_MARKUP_COLUMN =
+            _DashboardWidget._PUZZLE_SETS_STORE_MARKUP_COLUMN;
+        prototype._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN =
+            _DashboardWidget._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN;
+        prototype._PUZZLE_SETS_STORE_INDEX_COLUMN =
+            _DashboardWidget._PUZZLE_SETS_STORE_INDEX_COLUMN;
+        prototype._PUZZLE_SETS_STORE_STOCK_ID_COLUMN =
+            _DashboardWidget._PUZZLE_SETS_STORE_STOCK_ID_COLUMN;
+        prototype._PUZZLE_SETS_STORE_STOCK_ICON_SIZE_COLUMN =
+            _DashboardWidget._PUZZLE_SETS_STORE_STOCK_ICON_SIZE_COLUMN;
+        prototype._PUZZLE_STORE_DISPLAY_NAME_COLUMN =
+            _DashboardWidget._PUZZLE_STORE_DISPLAY_NAME_COLUMN;
+        prototype._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN =
+            _DashboardWidget._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN;
+        prototype._PUZZLE_STORE_PIXBUF_COLUMN =
+            _DashboardWidget._PUZZLE_STORE_PIXBUF_COLUMN;
+        prototype._PUZZLE_STORE_INDEX_COLUMN =
+            _DashboardWidget._PUZZLE_STORE_INDEX_COLUMN;
 
         prototype._puzzleSetsListStore = _DashboardWidget._puzzleSetsListStore;
         prototype._puzzleSetsTreeView = _DashboardWidget._puzzleSetsTreeView;
         prototype._puzzlesListStore = _DashboardWidget._puzzlesListStore;
         prototype._puzzlesIconView = _DashboardWidget._puzzlesIconView;
+        prototype._puzzleSetCountScanIter =
+            _DashboardWidget._puzzleSetCountScanIter;
 
         prototype.connectSignalsAndChildren =
             _DashboardWidget.connectSignalsAndChildren;
         prototype._acquireChildren = _DashboardWidget._acquireChildren;
         prototype._onRealize = _DashboardWidget._onRealize;
+        prototype._isValidPuzzleSet = _DashboardWidget._isValidPuzzleSet;
         prototype._scanForPuzzleSets = _DashboardWidget._scanForPuzzleSets;
+        prototype._scanForPuzzleCountIdle =
+            _DashboardWidget._scanForPuzzleCountIdle;
         prototype._getFilesInDirectory = _DashboardWidget._getFilesInDirectory;
         prototype._onPuzzleSetSelectionChanged =
             _DashboardWidget._onPuzzleSetSelectionChanged;
+        prototype._isValidPuzzle = _DashboardWidget._isValidPuzzle;
         prototype._scanForPuzzles =
             _DashboardWidget._scanForPuzzles;
         prototype._normalizeName = _DashboardWidget._normalizeName;
@@ -104,18 +142,19 @@ DashboardWidget = new GType(_DashboardWidget = {
         this._scanForPuzzleSets(Config.puzzlesDataDir);
     },
 
+    _isValidPuzzleSet: function(directory, fileInfo) {
+        var fileType = fileInfo.get_file_type();
+        var accept = false;
+        if (fileType == Gio.FileType.DIRECTORY)
+            accept = true;
+        return accept;
+    },
+
     _scanForPuzzleSets: function(directoryPath) {
         this._puzzleSetsListStore.clear();
 
         var files = this._getFilesInDirectory(directoryPath,
-            function (directory, fileInfo) {
-                var fileType = fileInfo.get_file_type();
-                var accept = false;
-                if (fileType == Gio.FileType.DIRECTORY)
-                    accept = true;
-                return accept;
-            }
-        );
+                                              this._isValidPuzzleSet);
 
         this._puzzleSetsListStore.set_sort_column_id(
             this._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID);
@@ -124,26 +163,91 @@ DashboardWidget = new GType(_DashboardWidget = {
             var displayName = this._normalizeName(files[rowNumber].displayName);
 
             var newRow = this._puzzleSetsListStore.append();
-            NonogramIO.list_store_set_value(this._puzzleSetsListStore,
-                                            rowNumber.toString(),
-                                            0,
-                                            GObject.TYPE_STRING,
-                                            displayName);
-
-            NonogramIO.list_store_set_value(this._puzzleSetsListStore,
-                                            rowNumber.toString(),
-                                            1,
-                                            GObject.TYPE_STRING,
-                                            files[rowNumber].absolutePath);
-            NonogramIO.list_store_set_value(this._puzzleSetsListStore,
-                                            rowNumber.toString(),
-                                            2,
-                                            GObject.TYPE_UINT,
-                                            files[rowNumber].index);
+            NonogramIO.list_store_set_value(
+                this._puzzleSetsListStore,
+                rowNumber.toString(),
+                this._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN,
+                GObject.TYPE_STRING,
+                displayName);
+            NonogramIO.list_store_set_value(
+                this._puzzleSetsListStore,
+                rowNumber.toString(),
+                this._PUZZLE_SETS_STORE_MARKUP_COLUMN,
+                GObject.TYPE_STRING,
+                "<b>" + displayName + "</b>\n");
+            NonogramIO.list_store_set_value(
+                this._puzzleSetsListStore,
+                rowNumber.toString(),
+                this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN,
+                GObject.TYPE_STRING,
+                files[rowNumber].absolutePath);
+            NonogramIO.list_store_set_value(
+                this._puzzleSetsListStore,
+                rowNumber.toString(),
+                this._PUZZLE_SETS_STORE_INDEX_COLUMN,
+                GObject.TYPE_UINT,
+                files[rowNumber].index);
+            NonogramIO.list_store_set_value(
+                this._puzzleSetsListStore,
+                rowNumber.toString(),
+                this._PUZZLE_SETS_STORE_STOCK_ID_COLUMN,
+                GObject.TYPE_STRING,
+                Gtk.STOCK_DIRECTORY);
+            NonogramIO.list_store_set_value(
+                this._puzzleSetsListStore,
+                rowNumber.toString(),
+                this._PUZZLE_SETS_STORE_STOCK_ICON_SIZE_COLUMN,
+                GObject.TYPE_UINT,
+                Gtk.IconSize.DIALOG);
         }
 
         this._puzzleSetsListStore.set_sort_column_id(2,
             Gtk.SortType.ASCENDING);
+
+        this._puzzleSetCountScanIter = null;
+        var returnValue = {};
+        var itemsAvailable =
+            this._puzzleSetsListStore.get_iter_first(returnValue);
+        if (itemsAvailable)
+            this._puzzleSetCountScanIter = returnValue.iter;
+
+        GLib.idle_add(GLib.PRIORITY_LOW,
+                      Lang.bind(this, this._scanForPuzzleCountIdle));
+    },
+
+    _scanForPuzzleCountIdle: function () {
+        if (this._puzzleSetCountScanIter == null) {
+            return false;
+        }
+
+        var treePath = this._puzzleSetsListStore.get_string_from_iter(
+            this._puzzleSetCountScanIter);
+        var puzzleSetPath = NonogramIO.list_store_get_value(
+            this._puzzleSetsListStore,
+            treePath,
+            this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN);
+        var files = this._getFilesInDirectory(puzzleSetPath,
+                                              this._isValidPuzzle);
+        var displayName = NonogramIO.list_store_get_value(
+            this._puzzleSetsListStore,
+            treePath,
+            this._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN);
+        NonogramIO.list_store_set_value(this._puzzleSetsListStore,
+                                        treePath,
+                                        this._PUZZLE_SETS_STORE_MARKUP_COLUMN,
+                                        GObject.TYPE_STRING,
+                                        "<b>" + displayName +
+                                        "</b>\n<i><small>" +
+                                        files.length + " puzzles</small></i>");
+
+        var moreItemsAvailable = this._puzzleSetsListStore.iter_next(
+            this._puzzleSetCountScanIter);
+        if (moreItemsAvailable == false) {
+            this._puzzleSetCountScanIter = null;
+            return false;
+        }
+
+        return true;
     },
 
     _getFilesInDirectory: function (directoryPath, acceptChildCallback) {
@@ -187,22 +291,25 @@ DashboardWidget = new GType(_DashboardWidget = {
         puzzleSetSelection.selected_foreach(Lang.bind(this,
             function (model, path, iter) {
                 var puzzleSetPath = NonogramIO.list_store_get_value(
-                    this._puzzleSetsListStore, path.to_string(), 1);
+                    this._puzzleSetsListStore,
+                    path.to_string(),
+                    this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN);
                 this._scanForPuzzles(puzzleSetPath);
             })
         );
+    },
+
+    _isValidPuzzle: function(directoryPath, fileInfo) {
+        var accept = Gio.content_type_is_a(fileInfo.get_content_type(),
+                                           "image/*");
+        return accept;
     },
 
     _scanForPuzzles: function(puzzleSetPath) {
         this._puzzlesListStore.clear();
 
         var files = this._getFilesInDirectory(puzzleSetPath,
-            function (directoryPath, fileInfo) {
-                var accept = Gio.content_type_is_a(fileInfo.get_content_type(),
-                                                   "image/*");
-                return accept;
-            }
-        );
+                                              this._isValidPuzzle);
 
         this._puzzlesListStore.set_sort_column_id(
             this._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID);
@@ -213,26 +320,30 @@ DashboardWidget = new GType(_DashboardWidget = {
             var displayName = this._normalizeName(files[rowNumber].displayName);
 
             var newRow = this._puzzlesListStore.append();
-            NonogramIO.list_store_set_value(this._puzzlesListStore,
-                                            rowNumber.toString(),
-                                            0,
-                                            GObject.TYPE_STRING,
-                                            displayName);
-            NonogramIO.list_store_set_value(this._puzzlesListStore,
-                                            rowNumber.toString(),
-                                            1,
-                                            GObject.TYPE_STRING,
-                                            files[rowNumber].absolutePath);
-            NonogramIO.list_store_set_value(this._puzzlesListStore,
-                                            rowNumber.toString(),
-                                            2,
-                                            GdkPixbuf.Pixbuf.type,
-                                            pixbuf);
-            NonogramIO.list_store_set_value(this._puzzlesListStore,
-                                            rowNumber.toString(),
-                                            3,
-                                            GObject.TYPE_UINT,
-                                            files[rowNumber].index);
+            NonogramIO.list_store_set_value(
+                this._puzzlesListStore,
+                rowNumber.toString(),
+                this._PUZZLE_STORE_DISPLAY_NAME_COLUMN,
+                GObject.TYPE_STRING,
+                displayName);
+            NonogramIO.list_store_set_value(
+                this._puzzlesListStore,
+                rowNumber.toString(),
+                this._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN,
+                GObject.TYPE_STRING,
+                files[rowNumber].absolutePath);
+            NonogramIO.list_store_set_value(
+                this._puzzlesListStore,
+                rowNumber.toString(),
+                this._PUZZLE_STORE_PIXBUF_COLUMN,
+                GdkPixbuf.Pixbuf.type,
+                pixbuf);
+            NonogramIO.list_store_set_value(
+                this._puzzlesListStore,
+                rowNumber.toString(),
+                this._PUZZLE_STORE_INDEX_COLUMN,
+                GObject.TYPE_UINT,
+                files[rowNumber].index);
         }
 
         this._puzzlesListStore.set_sort_column_id(3, Gtk.SortType.ASCENDING);
@@ -258,9 +369,10 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _onPuzzleActivated: function(iconview, path) {
-        var puzzlePath = NonogramIO.list_store_get_value(this._puzzlesListStore,
-                                                         path.to_string(),
-                                                         1);
+        var puzzlePath = NonogramIO.list_store_get_value(
+            this._puzzlesListStore,
+            path.to_string(),
+            this._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN);
 
         this.signal.puzzle_activated.emit(puzzlePath);
     }

@@ -25,9 +25,12 @@
   <requires lib="gtk+" version="2.16"/>
   <object class="GtkListStore" id="puzzle_sets_liststore">
     <columns>
-      <column type="gchararray"/>
-      <column type="gchararray"/>
-      <column type="guint"/>
+      <column type="gchararray"/> <!-- Display name -->
+      <column type="gchararray"/> <!-- Markup -->
+      <column type="gchararray"/> <!-- Absoulte path -->
+      <column type="guint"/> <!-- Sort index -->
+      <column type="gchararray"/> <!-- Stock id -->
+      <column type="guint"/> <!-- Stock icon size -->
     </columns>
   </object>
   <object class="GtkListStore" id="puzzles_liststore">
@@ -39,16 +42,25 @@
     </columns>
   </object>
   <object class="DashboardWidget" id="dashboardwidget">
+    <property name="position">200</property>
     <child>
       <object class="GtkTreeView" id="puzzle_sets_treeview">
         <property name="model">puzzle_sets_liststore</property>
+        <property name="headers_visible">False</property>
         <child>
           <object class="GtkTreeViewColumn" id="puzzle_sets_name_treeviewcolumn">
             <property name="title" translatable="yes">Puzzle Set</property>
             <child>
+              <object class="GtkCellRendererPixbuf" id="puzzle_sets_icon_cellrenderer"/>
+              <attributes>
+                <attribute name="stock-id">4</attribute>
+                <attribute name="stock-size">5</attribute>
+              </attributes>
+            </child>
+            <child>
               <object class="GtkCellRendererText" id="puzzle_sets_name_cellrenderer"/>
               <attributes>
-                <attribute name="text">0</attribute>
+                <attribute name="markup">1</attribute>
               </attributes>
             </child>
           </object>
