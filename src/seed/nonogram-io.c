@@ -259,6 +259,12 @@ value_to_gvalue(SeedContext ctx,
         g_value_set_uint(gvalue, ret);
         return TRUE;
       }
+    case G_TYPE_BOOLEAN:
+      {
+        gboolean ret = seed_value_to_boolean(ctx, value, exception);
+        g_value_set_boolean(gvalue, ret);
+        return TRUE;
+      }
     }
 
   if (g_type_is_a(type, G_TYPE_OBJECT))
@@ -354,6 +360,11 @@ value_from_gvalue(SeedContext ctx,
       {
         const guint ret = g_value_get_uint(gvalue);
         return seed_value_from_uint(ctx, ret, exception);
+      }
+    case G_TYPE_BOOLEAN:
+      {
+        const gboolean ret = g_value_get_boolean(gvalue);
+        return seed_value_from_boolean(ctx, ret, exception);
       }
     }
 
