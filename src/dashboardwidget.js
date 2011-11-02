@@ -48,10 +48,10 @@ DashboardWidget = new GType(_DashboardWidget = {
     _PUZZLE_SETS_STORE_INDEX_COLUMN: 3,
     _PUZZLE_SETS_STORE_STOCK_ID_COLUMN: 4,
     _PUZZLE_SETS_STORE_STOCK_ICON_SIZE_COLUMN: 5,
-    _PUZZLE_STORE_DISPLAY_NAME_COLUMN: 0,
-    _PUZZLE_STORE_ABSOLUTE_PATH_COLUMN: 1,
-    _PUZZLE_STORE_PIXBUF_COLUMN: 2,
-    _PUZZLE_STORE_INDEX_COLUMN: 3,
+    _PUZZLES_STORE_DISPLAY_NAME_COLUMN: 0,
+    _PUZZLES_STORE_ABSOLUTE_PATH_COLUMN: 1,
+    _PUZZLES_STORE_PIXBUF_COLUMN: 2,
+    _PUZZLES_STORE_INDEX_COLUMN: 3,
 
     _puzzleSetsListStore: null,
     _puzzleSetsTreeView: null,
@@ -176,7 +176,9 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _selectPuzzleSet: function() {
-        selectedPuzzleSetPath = this._settings.get_string("selected-puzzle-set");
+        var selectedPuzzleSetPath =
+            this._settings.get_string("selected-puzzle-set");
+
         this._puzzleSetsListStore.foreach(Lang.bind(this,
             function(widget, treePath, iter) {
                 var returnValue = {};
@@ -281,6 +283,8 @@ DashboardWidget = new GType(_DashboardWidget = {
                 this._settings.set_string("selected-puzzle-set", puzzleSetPath);
             })
         );
+
+        this._selectPuzzle();
     },
 
     _isValidPuzzle: function(directoryPath, fileInfo) {
@@ -307,25 +311,25 @@ DashboardWidget = new GType(_DashboardWidget = {
             NonogramIO.list_store_set_value(
                 this._puzzlesListStore,
                 rowNumber.toString(),
-                this._PUZZLE_STORE_DISPLAY_NAME_COLUMN,
+                this._PUZZLES_STORE_DISPLAY_NAME_COLUMN,
                 GObject.TYPE_STRING,
                 displayName);
             NonogramIO.list_store_set_value(
                 this._puzzlesListStore,
                 rowNumber.toString(),
-                this._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN,
+                this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN,
                 GObject.TYPE_STRING,
                 files[rowNumber].absolutePath);
             NonogramIO.list_store_set_value(
                 this._puzzlesListStore,
                 rowNumber.toString(),
-                this._PUZZLE_STORE_PIXBUF_COLUMN,
+                this._PUZZLES_STORE_PIXBUF_COLUMN,
                 GdkPixbuf.Pixbuf.type,
                 pixbuf);
             NonogramIO.list_store_set_value(
                 this._puzzlesListStore,
                 rowNumber.toString(),
-                this._PUZZLE_STORE_INDEX_COLUMN,
+                this._PUZZLES_STORE_INDEX_COLUMN,
                 GObject.TYPE_UINT,
                 files[rowNumber].index);
         }
@@ -356,7 +360,7 @@ DashboardWidget = new GType(_DashboardWidget = {
         var puzzlePath = NonogramIO.list_store_get_value(
             this._puzzlesListStore,
             path.to_string(),
-            this._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN);
+            this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN);
 
         this.signal.puzzle_activated.emit(puzzlePath);
     },
@@ -375,11 +379,35 @@ DashboardWidget = new GType(_DashboardWidget = {
 
                 var returnValue = {};
                 this._puzzlesListStore.get_value(iter,
-                    this._PUZZLE_STORE_ABSOLUTE_PATH_COLUMN,
+                    this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN,
                     returnValue);
                 var puzzlePath = returnValue.value.value;
 
                 this._settings.set_string("selected-puzzle", puzzlePath);
+            }
+        ));
+    },
+
+    _selectPuzzle: function() {
+        var selectedPuzzlePath = this._settings.get_string("selected-puzzle");
+
+        this._puzzlesListStore.foreach(Lang.bind(this,
+            function(widget, treePath, iter) {
+                var returnValue = {};
+                this._puzzlesListStore.get_value(
+                    iter,
+                    this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN,
+                    returnValue);
+
+                var puzzlePath = returnValue.value.value;
+
+                if (selectedPuzzlePath == "") {
+                    selectedPuzzlePath = puzzlePath;
+                }
+
+                if (selectedPuzzlePath == puzzlePath) {
+                    this._puzzlesIconView.select_path(treePath);
+                }
             }
         ));
     }
