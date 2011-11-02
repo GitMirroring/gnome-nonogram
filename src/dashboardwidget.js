@@ -410,5 +410,30 @@ DashboardWidget = new GType(_DashboardWidget = {
                 }
             }
         ));
+    },
+
+    getSelectedPuzzle: function() {
+        return this._settings.get_string("selected-puzzle");
+    },
+
+    selectAndGetNextPuzzle: function() {
+        var selectedItems = this._puzzlesIconView.get_selected_items();
+        if (selectedItems.length == 0)
+            return null;
+
+        var selectedItemPath = selectedItems[0];
+        var selectedItemIter = {};
+        this._puzzlesListStore.get_iter(selectedItemIter, selectedItemPath);
+        selectedItemIter = selectedItemIter.iter;
+
+        var isNextItemAvailable = this._puzzlesListStore.iter_next(selectedItemIter);
+        if (isNextItemAvailable == false) {
+            return null;
+        }
+
+        selectedItemPath = this._puzzlesListStore.get_path(selectedItemIter);
+
+        this._puzzlesIconView.select_path(selectedItemPath);
+        return this.getSelectedPuzzle();
     }
 });
