@@ -105,6 +105,10 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _acquireChildren: function(builder) {
+        var uiManager = builder.get_object("uimanager");
+        var toolbar = uiManager.get_widget("/toolbar");
+        toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_PRIMARY_TOOLBAR);
+
         this._viewNotebook = builder.get_object("view_notebook");
 
         builder.add_from_file(Config.uiDataDir + "/dashboard-view.ui");
