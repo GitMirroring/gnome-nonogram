@@ -195,6 +195,11 @@ DashboardWidget = new GType(_DashboardWidget = {
 
                 if (selectedPuzzleSetPath == puzzleSetPath) {
                     this._puzzleSetsSelection.select_iter(iter);
+                    this._puzzleSetsTreeView.scroll_to_cell(treePath,
+                                                            null,
+                                                            true,
+                                                            0.5,
+                                                            0);
                 }
             }
         ));
@@ -407,6 +412,10 @@ DashboardWidget = new GType(_DashboardWidget = {
 
                 if (selectedPuzzlePath == puzzlePath) {
                     this._puzzlesIconView.select_path(treePath);
+                    this._puzzlesIconView.scroll_to_path(treePath,
+                                                         true,
+                                                         0.5,
+                                                         0.5);
                 }
             }
         ));
