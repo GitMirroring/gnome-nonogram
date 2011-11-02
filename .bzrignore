@@ -35,3 +35,4 @@ debian/stamp-autotools
 debian/stamp-autotools-files
 debian/stamp-makefile-build
 debian/stamp-makefile-install
+*.gschema.valid

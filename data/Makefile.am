@@ -38,7 +38,13 @@ desktop_DATA = \
 	gnome-nonogram.desktop \
 	$(NULL)
 
+gsettings_SCHEMAS = \
+	org.gnome.gnome-nonogram.gschema.xml \
+	$(NULL)
+@GSETTINGS_RULES@
+
 EXTRA_DIST = \
 	$(man_MANS) \
 	$(desktop_DATA) \
+	$(gsettings_SCHEMAS) \
 	$(NULL)

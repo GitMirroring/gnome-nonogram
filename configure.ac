@@ -41,6 +41,9 @@ AC_SUBST(GTK_LIBS)
 # Documentation
 GNOME_DOC_INIT([0.17.2])
 
+# Settings
+GLIB_GSETTINGS
+
 AC_CONFIG_FILES([
     Makefile
     data/Makefile

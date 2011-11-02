@@ -54,10 +54,12 @@ DashboardWidget = new GType(_DashboardWidget = {
 
     _puzzleSetsListStore: null,
     _puzzleSetsTreeView: null,
+    _puzzleSetsSelection: null,
     _puzzlesListStore: null,
     _puzzlesIconView: null,
 
     _puzzleSetCountScanIter: null,
+    _settings: null,
 
     class_init: function(klass, prototype) {
         prototype._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID =
@@ -85,10 +87,12 @@ DashboardWidget = new GType(_DashboardWidget = {
 
         prototype._puzzleSetsListStore = _DashboardWidget._puzzleSetsListStore;
         prototype._puzzleSetsTreeView = _DashboardWidget._puzzleSetsTreeView;
+        prototype._puzzleSetsSelection = _DashboardWidget._puzzleSetsSelection;
         prototype._puzzlesListStore = _DashboardWidget._puzzlesListStore;
         prototype._puzzlesIconView = _DashboardWidget._puzzlesIconView;
         prototype._puzzleSetCountScanIter =
             _DashboardWidget._puzzleSetCountScanIter;
+        prototype._settings = _DashboardWidget._settings;
 
         prototype.connectSignalsAndChildren =
             _DashboardWidget.connectSignalsAndChildren;
@@ -96,6 +100,7 @@ DashboardWidget = new GType(_DashboardWidget = {
         prototype._onRealize = _DashboardWidget._onRealize;
         prototype._isValidPuzzleSet = _DashboardWidget._isValidPuzzleSet;
         prototype._scanForPuzzleSets = _DashboardWidget._scanForPuzzleSets;
+        prototype._selectPuzzleSet = _DashboardWidget._selectPuzzleSet;
         prototype._scanForPuzzleCountIdle =
             _DashboardWidget._scanForPuzzleCountIdle;
         prototype._getFilesInDirectory = _DashboardWidget._getFilesInDirectory;
@@ -111,15 +116,16 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     init: function() {
+        this._settings = new Gio.Settings({schema: "org.gnome.gnome-nonogram"});
         this.signal.realize.connect(Lang.bind(this, this._onRealize));
     },
 
     connectSignalsAndChildren: function(builder) {
         this._acquireChildren(builder);
 
-        var puzzleSetsSelection = this._puzzleSetsTreeView.get_selection();
-        puzzleSetsSelection.set_mode(Gtk.SelectionMode.BROWSE);
-        puzzleSetsSelection.signal.changed.connect(
+        this._puzzleSetsSelection = this._puzzleSetsTreeView.get_selection();
+        this._puzzleSetsSelection.set_mode(Gtk.SelectionMode.BROWSE);
+        this._puzzleSetsSelection.signal.changed.connect(
             Lang.bind(this, this._onPuzzleSetSelectionChanged));
 
         this._puzzlesIconView.signal.item_activated.connect(
@@ -140,6 +146,7 @@ DashboardWidget = new GType(_DashboardWidget = {
 
     _onRealize: function() {
         this._scanForPuzzleSets(Config.puzzlesDataDir);
+        this._selectPuzzleSet();
     },
 
     _isValidPuzzleSet: function(directory, fileInfo) {
@@ -213,6 +220,29 @@ DashboardWidget = new GType(_DashboardWidget = {
 
         GLib.idle_add(GLib.PRIORITY_LOW,
                       Lang.bind(this, this._scanForPuzzleCountIdle));
+    },
+
+    _selectPuzzleSet: function() {
+        selectedPuzzleSetPath = this._settings.get_string("selected-puzzle-set");
+        this._puzzleSetsListStore.foreach(Lang.bind(this,
+            function(widget, treePath, iter) {
+                var ret = {};
+                this._puzzleSetsListStore.get_value(
+                    iter,
+                    this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN,
+                    ret);
+
+                var puzzleSetPath = ret.value.value;
+
+                if (selectedPuzzleSetPath == "") {
+                    selectedPuzzleSetPath = puzzleSetPath;
+                }
+
+                if (selectedPuzzleSetPath == puzzleSetPath) {
+                    this._puzzleSetsSelection.select_iter(iter);
+                }
+            }
+        ));
     },
 
     _scanForPuzzleCountIdle: function () {
@@ -295,6 +325,7 @@ DashboardWidget = new GType(_DashboardWidget = {
                     path.to_string(),
                     this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN);
                 this._scanForPuzzles(puzzleSetPath);
+                this._settings.set_string("selected-puzzle-set", puzzleSetPath);
             })
         );
     },
