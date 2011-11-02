@@ -362,6 +362,11 @@ DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _onPuzzlesSelectionChanged: function(treeSelection) {
+        if (this._puzzlesIconView.get_selected_items().length == 0) {
+            this._settings.set_string("selected-puzzle", "");
+            return;
+        }
+
         this._puzzlesIconView.selected_foreach(Lang.bind(this,
             function(iconView, treePath) {
                 var iter = {};
