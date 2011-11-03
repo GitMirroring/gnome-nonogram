@@ -75,6 +75,8 @@ MainWindow = new GType(_MainWindow = {
         this._dashboardWidget.connectSignalsAndChildren(builder);
         this._gameWidget.connectSignalsAndChildren(builder);
 
+        this._viewNotebook.signal.switch_page.connect(
+            Lang.bind(this, this._onViewNotebookSwitchPage));
         this._dashboardWidget.signal.puzzle_activated.connect(
             Lang.bind(this, this._onPuzzleActivated));
         this._gameWidget.signal.puzzle_solved.connect(
@@ -218,6 +220,10 @@ MainWindow = new GType(_MainWindow = {
     _switchToDashboardView: function() {
         this._viewNotebook.set_current_page(this._DASHBOARD_VIEW_PAGE);
         this._gameViewActionGroup.set_visible(false);
+    },
+
+    _onViewNotebookSwitchPage: function() {
+        this._infoBar.hide();
     },
 
     _onPuzzleActivated: function(object, puzzleFile) {
