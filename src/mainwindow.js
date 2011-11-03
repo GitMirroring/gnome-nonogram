@@ -77,6 +77,10 @@ MainWindow = new GType(_MainWindow = {
 
         this._dashboardWidget.signal.puzzle_activated.connect(
             Lang.bind(this, this._onPuzzleActivated));
+        this._gameWidget.signal.puzzle_solved.connect(
+            Lang.bind(this, this._onPuzzleSolved));
+        this._gameWidget.signal.puzzle_incorrect_solution.connect(
+            Lang.bind(this, this._onPuzzleIncorrectSolution));
         this._gameWidget.signal.undo_redo_available.connect(
             Lang.bind(this, this._onUndoRedoAvailable));
 
@@ -226,6 +230,16 @@ MainWindow = new GType(_MainWindow = {
 
     _redo: function() {
         this._gameWidget.redo();
+    },
+
+    _onPuzzleSolved: function() {
+        this._showInfoBar(Gtk.MessageType.INFO,
+                          "Congratulations! You have solved the puzzle!");
+    },
+
+    _onPuzzleIncorrectSolution: function() {
+        this._showInfoBar(Gtk.MessageType.WARNING,
+            "Oops! Some of the clues don't match your solution. Please revisit your solution!");
     },
 
     _onUndoRedoAvailable: function(gameWidget, undoAvailable, redoAvailable) {

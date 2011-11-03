@@ -59,7 +59,9 @@
             <child internal-child="content_area">
               <object class="GtkBin" id="infobar_bin">
                 <child>
-                  <object class="GtkLabel" id="infobar_label"/>
+                  <object class="GtkLabel" id="infobar_label">
+                    <property name="wrap">True</property>
+                  </object>
                 </child>
               </object>
             </child>

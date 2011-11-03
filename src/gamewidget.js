@@ -44,6 +44,12 @@ GameWidget = new GType(_GameWidget = {
     ],
     signals: [
         {
+            name: "puzzle_solved"
+        },
+        {
+            name: "puzzle_incorrect_solution"
+        },
+        {
             name: "undo_redo_available",
             parameters: [GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN]
         }
@@ -62,9 +68,6 @@ GameWidget = new GType(_GameWidget = {
     _columnClueTable: null,
     _pixelGrid: null,
     _palette: null,
-    _correctSolutionDialog: null,
-    _incorrectSolutionDialog: null,
-    _incorrectSolutionDialogShown: false,
 
     class_init: function(klass, prototype) {
         Utils.classInitBoilerplate(klass, prototype, _GameWidget);
@@ -124,27 +127,6 @@ GameWidget = new GType(_GameWidget = {
         this._columnClueTable = builder.get_object("columncluetable");
         this._pixelGrid = builder.get_object("pixelgrid");
         this._palette = builder.get_object("palette");
-
-        builder.add_from_file(Config.uiDataDir + "/puzzle-end-dialog.ui");
-        this._correctSolutionDialog =
-            builder.get_object("correct_solution_dialog");
-        this._correctSolutionDialog.transient_for = this.get_toplevel();
-        // TODO: Clean up this mess
-        var dashboardButton = this._correctSolutionDialog.add_button(
-            "Go to Dashboard", 0);
-        var dashboardAction = builder.get_object("switch_to_dashboard_action");
-        dashboardButton.set_use_action_appearance(false);
-        dashboardButton.set_related_action(dashboardAction);
-        var dashboardStockId = dashboardAction.get_stock_id();
-        var dashboardImage = new Gtk.Image.from_stock(dashboardStockId,
-                                                      Gtk.IconSize.BUTTON);
-        dashboardButton.set_image(dashboardImage);
-        this._correctSolutionDialog.add_button("gtk-close",
-                                               Gtk.ResponseType.CLOSE);
-
-        this._incorrectSolutionDialog =
-            builder.get_object("incorrect_solution_dialog");
-        this._incorrectSolutionDialog.transient_for = this.get_toplevel();
     },
 
     _getPuzzleFile: function() {
@@ -171,8 +153,6 @@ GameWidget = new GType(_GameWidget = {
         this._updateClueTables();
         this._updatePixelGrid();
         this._updatePalette();
-
-        this._incorrectSolutionDialogShown = false;
     },
 
     _listColorIndices: function() {
@@ -226,18 +206,11 @@ GameWidget = new GType(_GameWidget = {
         this._rowClueTable.markAllCluesSatisfied();
         this._columnClueTable.markAllCluesSatisfied();
 
-        this._correctSolutionDialog.run();
-        this._correctSolutionDialog.hide();
+        this.signal.puzzle_solved.emit();
     },
 
     _onPuzzleIncorrectSolution: function() {
-        if (this._incorrectSolutionDialogShown)
-            return;
-
-        this._incorrectSolutionDialogShown = true;
-
-        this._incorrectSolutionDialog.run();
-        this._incorrectSolutionDialog.hide();
+        this.signal.puzzle_incorrect_solution.emit();
     },
 
     _onClueTableAllCluesSatisfied: function() {

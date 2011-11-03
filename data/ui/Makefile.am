@@ -31,6 +31,5 @@ dist_ui_DATA = \
 	dashboard-view.ui \
 	game-view.ui \
 	main-window.ui \
-	puzzle-end-dialog.ui \
 	ui-manager.ui \
 	$(NULL)
