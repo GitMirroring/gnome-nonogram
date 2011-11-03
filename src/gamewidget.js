@@ -50,6 +50,10 @@ GameWidget = new GType(_GameWidget = {
             name: "puzzle_incorrect_solution"
         },
         {
+            name: "puzzle_full_status_changed",
+            parameters: [GObject.TYPE_BOOLEAN]
+        },
+        {
             name: "undo_redo_available",
             parameters: [GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN]
         }
@@ -95,8 +99,8 @@ GameWidget = new GType(_GameWidget = {
         this._pixelGrid.signal.highlight_changed.connect(
             Lang.bind(this._columnClueTable,
                       this._columnClueTable.onHighlightChanged));
-        this._pixelGrid.signal.puzzle_full.connect(
-            Lang.bind(this, this._onPuzzleFull));
+        this._pixelGrid.signal.puzzle_full_status_changed.connect(
+            Lang.bind(this, this._onPuzzleFullStatusChanged));
         this._pixelGrid.signal.undo_redo_available.connect(
             Lang.bind(this, this._emitUndoRedoAvailability));
 
@@ -186,8 +190,10 @@ GameWidget = new GType(_GameWidget = {
             this._BACKGROUND_COLOR);
     },
 
-    _onPuzzleFull: function() {
-        if (this._isPuzzleSolved() == false)
+    _onPuzzleFullStatusChanged: function(pixelGrid, puzzleFullStatus) {
+        this.signal.puzzle_full_status_changed.emit(puzzleFullStatus);
+
+        if (puzzleFullStatus == true && this._isPuzzleSolved() == false)
             this._onPuzzleIncorrectSolution();
     },
 

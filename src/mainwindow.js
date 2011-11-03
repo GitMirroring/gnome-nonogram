@@ -82,6 +82,8 @@ MainWindow = new GType(_MainWindow = {
             Lang.bind(this, this._onViewNotebookSwitchPage));
         this._dashboardWidget.signal.puzzle_activated.connect(
             Lang.bind(this, this._onPuzzleActivated));
+        this._gameWidget.signal.puzzle_full_status_changed.connect(
+            Lang.bind(this, this._onPuzzleFullStatusChanged));
         this._gameWidget.signal.puzzle_solved.connect(
             Lang.bind(this, this._onPuzzleSolved));
         this._gameWidget.signal.puzzle_incorrect_solution.connect(
@@ -245,6 +247,12 @@ MainWindow = new GType(_MainWindow = {
 
     _redo: function() {
         this._gameWidget.redo();
+    },
+
+    _onPuzzleFullStatusChanged: function(gameWidget, puzzleFullStatus) {
+        if (puzzleFullStatus == false) {
+            this._infoBar.hide();
+        }
     },
 
     _onPuzzleSolved: function() {

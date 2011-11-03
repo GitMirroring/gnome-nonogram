@@ -55,7 +55,8 @@ PixelGrid = new GType(_PixelGrid = {
     signals: [
         // Maintain this order to work around argument count bug in seed
         {
-            name: "puzzle_full"
+            name: "puzzle_full_status_changed",
+            parameters: [GObject.TYPE_BOOLEAN]
         },
         {
             name: "puzzle_changed",
@@ -468,6 +469,8 @@ PixelGrid = new GType(_PixelGrid = {
     },
 
     _setPixelsColor: function(pixelChanges) {
+        var previousUnknownPixelsCount = this._unknownPixelsCount;
+
         var emitPixelChanges = new PixelChanges();
         emitPixelChanges.puzzlePixels = this._puzzlePixels;
         emitPixelChanges.changeArray = [];
@@ -495,7 +498,10 @@ PixelGrid = new GType(_PixelGrid = {
         this.signal.puzzle_changed.emit(emitPixelChanges);
 
         if (this._unknownPixelsCount == 0)
-            this.signal.puzzle_full.emit();
+            this.signal.puzzle_full_status_changed.emit(true);
+
+        if (previousUnknownPixelsCount == 0 && this._unknownPixelsCount != 0)
+            this.signal.puzzle_full_status_changed.emit(false);
     },
 
     revealRemaining: function() {
