@@ -288,7 +288,16 @@ GameWidget = new GType(_GameWidget = {
     saveGame: function() {
         this._removePendingSaveTimeout();
 
-        NonogramIO.save_puzzle("/tmp/nonogram-save.png",
-                               this._pixelGrid.puzzlePixels);
+        var savePathDir = Config.saveDataDir;
+
+        var returnValue = GLib.mkdir_with_parents(savePathDir, 0755);
+        if (returnValue == -1){
+            // TODO: Indicate error
+            print("Unable to create directory for saving puzzle");
+            return;
+        }
+
+        var savePath = GLib.build_filenamev([savePathDir, "nonogam-save.png"]);
+        NonogramIO.save_puzzle(savePath, this._pixelGrid.puzzlePixels);
     }
 });

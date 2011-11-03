@@ -23,6 +23,8 @@
 
 // %GENERATED_FILE_WARNING% // To put a warning in the output file
 
+const GLib = imports.gi.GLib;
+
 const dataDir = "%pkgdatadir%";
 const uiDataDir = dataDir + "/ui";
 const puzzlesDataDir = dataDir + "/puzzles";
@@ -30,5 +32,9 @@ const iconsDataDir = dataDir + "/icons";
 
 const libDir = "%pkglibdir%";
 const version = "%VERSION%";
+
+const userDataDir = GLib.build_filenamev([GLib.get_user_data_dir(),
+                                          "gnome-nonogram"]);
+const saveDataDir = GLib.build_filenamev([userDataDir, "save"]);
 
 const saveIntervalMilliseconds = 1000;
