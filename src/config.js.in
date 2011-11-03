@@ -30,3 +30,5 @@ const iconsDataDir = dataDir + "/icons";
 
 const libDir = "%pkglibdir%";
 const version = "%VERSION%";
+
+const saveIntervalMilliseconds = 1000;

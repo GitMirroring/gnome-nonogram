@@ -22,6 +22,7 @@
 */
 
 const Lang = imports.lang;
+const GLib = imports.gi.GLib;
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
@@ -73,6 +74,8 @@ GameWidget = new GType(_GameWidget = {
     _pixelGrid: null,
     _palette: null,
 
+    _puzzleSaveTimeout: null,
+
     class_init: function(klass, prototype) {
         Utils.classInitBoilerplate(klass, prototype, _GameWidget);
 
@@ -88,6 +91,8 @@ GameWidget = new GType(_GameWidget = {
     connectSignalsAndChildren: function(builder) {
         this._acquireChildren(builder);
 
+        this._pixelGrid.signal.puzzle_changed.connect(
+            Lang.bind(this, this._onPuzzleChanged));
         this._pixelGrid.signal.puzzle_changed.connect(
             Lang.bind(this._rowClueTable, this._rowClueTable.onPuzzleChanged));
         this._pixelGrid.signal.puzzle_changed.connect(
@@ -206,6 +211,17 @@ GameWidget = new GType(_GameWidget = {
         return false;
     },
 
+    _onPuzzleChanged: function() {
+        if (this._puzzleSaveTimeout != null) {
+            GLib.source_remove(this._puzzleSaveTimeout);
+            this._puzzleSaveTimeout = null;
+        }
+
+        this._puzzleSaveTimeout = GLib.timeout_add(GLib.PRIORITY_LOW,
+            Config.saveIntervalMilliseconds,
+            Lang.bind(this, this._onPuzzleSaveScheduleTimeout));
+    },
+
     _onPuzzleSolved: function() {
         this._pixelGrid.set_sensitive(false);
         this._pixelGrid.revealRemaining();
@@ -258,5 +274,10 @@ GameWidget = new GType(_GameWidget = {
                                         undoAvailable,
                                         redoAvailable) {
         this.signal.undo_redo_available.emit(undoAvailable, redoAvailable);
+    },
+
+    _onPuzzleSaveScheduleTimeout: function() {
+        print("Stub for saving puzzle");
+        return false;
     }
 });
