@@ -57,8 +57,9 @@ MainWindow = new GType(_MainWindow = {
 
     connectSignalsAndChildren: function(builder) {
         var signalHandlers = {
+            windowDelete: Lang.bind(this, this._windowDelete),
             tutorial: Lang.bind(this, this._tutorial),
-            quit: Gtk.main_quit,
+            quit: Lang.bind(this, this._quit),
             helpContents: Lang.bind(this, this._helpContents),
             howToPlay: Lang.bind(this, this._howToPlay),
             about: Lang.bind(this, this._about),
@@ -150,8 +151,19 @@ MainWindow = new GType(_MainWindow = {
         this._switchToDashboardView();
     },
 
+    _windowDelete: function() {
+        this._quit();
+        return false;
+    },
+
     _tutorial: function() {
         this._openHelp("tutorial");
+    },
+
+    _quit: function() {
+        this._gameWidget.saveGame();
+
+        Gtk.main_quit();
     },
 
     _helpContents: function() {
