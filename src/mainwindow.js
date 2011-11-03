@@ -211,11 +211,13 @@ MainWindow = new GType(_MainWindow = {
     },
 
     _startGame: function(puzzlePath) {
+        this._infoBar.hide();
         this._switchToGameView();
         this._gameWidget.puzzleFile = puzzlePath;
     },
 
     _restartGame: function() {
+        this._infoBar.hide();
         this._gameWidget.restart();
     },
 
