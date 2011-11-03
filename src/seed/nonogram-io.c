@@ -29,12 +29,16 @@
 #define SUPPORTED_BITS_PER_SAMPLE 8
 #define SUPPORTED_COLORSPACE GDK_COLORSPACE_RGB
 
-static GdkPixbuf * load_puzzle_file(guchar *path,
-                                    SeedContext ctx,
-                                    SeedException *exception);
+static GdkPixbuf * load_puzzle_from_file(guchar *path,
+                                         SeedContext ctx,
+                                         SeedException *exception);
 static SeedValue puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
                                         SeedContext ctx,
                                         SeedException *exception);
+static gboolean save_puzzle_to_file(guchar * path,
+                                    SeedValue puzzlePixels,
+                                    SeedContext ctx,
+                                    SeedException *exception);
 static gboolean value_to_gvalue(SeedContext ctx,
                                 SeedValue value,
                                 GType type,
@@ -71,7 +75,7 @@ load_puzzle(SeedContext ctx,
   if (path == NULL)
     return seed_make_undefined(ctx);
 
-  pixbuf = load_puzzle_file(path, ctx, exception);
+  pixbuf = load_puzzle_from_file(path, ctx, exception);
   if (pixbuf == NULL)
     return seed_make_undefined(ctx);
 
@@ -85,9 +89,9 @@ load_puzzle(SeedContext ctx,
 }
 
 static GdkPixbuf *
-load_puzzle_file(guchar * path,
-                 SeedContext ctx,
-                 SeedException *exception)
+load_puzzle_from_file(guchar * path,
+                      SeedContext ctx,
+                      SeedException *exception)
 {
   GError *error = NULL;
   GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file(path, &error);
@@ -170,6 +174,117 @@ puzzle_new_from_pixbuf(const GdkPixbuf *pixbuf,
 
   puzzle_seed_array = seed_make_array(ctx, puzzle, height, exception);
   return puzzle_seed_array;
+}
+
+SeedValue
+save_puzzle(SeedContext ctx,
+            SeedObject function,
+            SeedObject this_object,
+            gsize argument_count,
+            const SeedValue arguments[],
+            SeedException *exception)
+{
+  // FIXME: Use CHECK_ARG_COUNT macro instead.
+  // Currently, including seed-module.h results in build failure because
+  // of mismatched include path and location of header file.
+  if (argument_count != 2)
+    {
+      seed_make_exception(ctx,
+                          exception,
+                          "ArgumentError",
+                          "Wrong number of arguments; expected %u, got %lu",
+                          2,
+                          (unsigned long) argument_count);
+      return seed_make_undefined(ctx);
+    }
+
+  guchar *path = seed_value_to_string(ctx, arguments[0], exception);
+  if (path == NULL)
+    return seed_make_undefined(ctx);
+
+  SeedValue puzzlePixels = arguments[1];
+
+  save_puzzle_to_file(path, puzzlePixels, ctx, exception);
+
+  g_free(path);
+
+  return seed_make_undefined(ctx);
+}
+
+static gboolean
+save_puzzle_to_file(guchar * path,
+                    SeedValue puzzlePixels,
+                    SeedContext ctx,
+                    SeedException *exception)
+{
+  SeedValue js_height = seed_object_get_property(ctx, puzzlePixels, "length");
+  int height = seed_value_to_uint(ctx, js_height, exception);
+
+  SeedValue first_row = seed_object_get_property_at_index(ctx,
+                                                          puzzlePixels,
+                                                          0,
+                                                          exception);
+  SeedValue js_width = seed_object_get_property(ctx, first_row, "length");
+  int width = seed_value_to_uint(ctx, js_width, exception);
+
+  GdkPixbuf * pixbuf = gdk_pixbuf_new(GDK_COLORSPACE_RGB,
+                                      TRUE,
+                                      8,
+                                      width,
+                                      height);
+  if (pixbuf == NULL)
+    {
+      seed_make_exception(ctx,
+                          exception,
+                          "PuzzleSaveError",
+                          "Unable to create image buffer");
+      return FALSE;
+    }
+
+  guchar * pixels = gdk_pixbuf_get_pixels(pixbuf);
+  int rowstride = gdk_pixbuf_get_rowstride(pixbuf);
+  int n_channels = 4;
+
+  for (int y = 0; y < height; y++)
+    {
+      SeedValue row = seed_object_get_property_at_index(ctx,
+                                                        puzzlePixels,
+                                                        y,
+                                                        exception);
+      for (int x = 0; x < width; x++)
+        {
+          SeedValue js_color = seed_object_get_property_at_index(ctx,
+                                                                 row,
+                                                                 x,
+                                                                 exception);
+          guint color = seed_value_to_uint(ctx, js_color, exception);
+          guchar red = (color >> 24) & 0xff;
+          guchar green = (color >> 16) & 0xff;
+          guchar blue = (color >> 8) & 0xff;
+          guchar alpha = color & 0xff;
+
+          guchar * current_pixel = pixels + (y * rowstride) + (x * n_channels);
+          current_pixel[0] = red;
+          current_pixel[1] = green;
+          current_pixel[2] = blue;
+          current_pixel[3] = alpha;
+        }
+    }
+
+  GError *error = NULL;
+  gboolean success = gdk_pixbuf_save(pixbuf, path, "png", &error, NULL);
+  if (success == FALSE)
+    {
+      seed_make_exception(ctx,
+                          exception,
+                          "PuzzleSaveError",
+                          "Unable to save image: %s",
+                          error->message);
+      g_error_free(error);
+      return FALSE;
+    }
+
+  return TRUE;
 }
 
 SeedValue
@@ -382,6 +497,7 @@ value_from_gvalue(SeedContext ctx,
 
 seed_static_function static_functions[] = {
   {"load_puzzle", load_puzzle, 0},
+  {"save_puzzle", save_puzzle, 0},
   {"list_store_set_value", list_store_set_value, 0},
   {"list_store_get_value", list_store_get_value, 0}
 };

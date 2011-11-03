@@ -212,14 +212,18 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _onPuzzleChanged: function() {
-        if (this._puzzleSaveTimeout != null) {
-            GLib.source_remove(this._puzzleSaveTimeout);
-            this._puzzleSaveTimeout = null;
-        }
+        this._removePendingSaveTimeout();
 
         this._puzzleSaveTimeout = GLib.timeout_add(GLib.PRIORITY_LOW,
             Config.saveIntervalMilliseconds,
             Lang.bind(this, this._onPuzzleSaveScheduleTimeout));
+    },
+
+    _removePendingSaveTimeout: function() {
+        if (this._puzzleSaveTimeout != null) {
+            GLib.source_remove(this._puzzleSaveTimeout);
+            this._puzzleSaveTimeout = null;
+        }
     },
 
     _onPuzzleSolved: function() {
@@ -277,7 +281,14 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _onPuzzleSaveScheduleTimeout: function() {
-        print("Stub for saving puzzle");
+        this.saveGame();
         return false;
+    },
+
+    saveGame: function() {
+        this._removePendingSaveTimeout();
+
+        NonogramIO.save_puzzle("/tmp/nonogram-save.png",
+                               this._pixelGrid.puzzlePixels);
     }
 });
