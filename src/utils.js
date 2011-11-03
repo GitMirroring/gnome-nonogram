@@ -21,6 +21,8 @@
 * along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 */
 
+const GLib = imports.gi.GLib;
+
 function classInitBoilerplate(klass, prototype, classDefinitionHash) {
     for (key in classDefinitionHash) {
         if (key == "init" ||
@@ -32,4 +34,12 @@ function classInitBoilerplate(klass, prototype, classDefinitionHash) {
 
         prototype[key] = classDefinitionHash[key];
     }
+}
+
+function getPuzzleSetAndPuzzleNames(puzzleFile) {
+    var puzzleName = GLib.path_get_basename(puzzleFile);
+    var puzzleDirname = GLib.path_get_dirname(puzzleFile);
+    var puzzleSetName = GLib.path_get_basename(puzzleDirname);
+
+    return { puzzleName: puzzleName, puzzleSetName: puzzleSetName };
 }

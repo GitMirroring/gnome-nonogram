@@ -143,6 +143,8 @@ GameWidget = new GType(_GameWidget = {
     },
 
     _setPuzzleFile: function(value) {
+        this.saveGame();
+
         try {
             this._solutionPuzzlePixels = NonogramIO.load_puzzle(value);
         } catch (e) {
@@ -286,10 +288,15 @@ GameWidget = new GType(_GameWidget = {
     },
 
     saveGame: function() {
+        if (this.__puzzleFile == null)
+            return;
+
         this._removePendingSaveTimeout();
 
-        var savePathDir = Config.saveDataDir;
+        var names = Utils.getPuzzleSetAndPuzzleNames(this.__puzzleFile);
 
+        var savePathDir = GLib.build_filenamev([Config.saveDataDir,
+                                                names.puzzleSetName]);
         var returnValue = GLib.mkdir_with_parents(savePathDir, 0755);
         if (returnValue == -1){
             // TODO: Indicate error
@@ -297,7 +304,7 @@ GameWidget = new GType(_GameWidget = {
             return;
         }
 
-        var savePath = GLib.build_filenamev([savePathDir, "nonogam-save.png"]);
+        var savePath = GLib.build_filenamev([savePathDir, names.puzzleName]);
         NonogramIO.save_puzzle(savePath, this._pixelGrid.puzzlePixels);
     }
 });

@@ -31,7 +31,7 @@
     <property name="title" translatable="yes">GNOME Nonogram</property>
     <property name="default_width">640</property>
     <property name="default_height">480</property>
-    <signal name="hide" handler="quit" swapped="no"/>
+    <signal name="delete_event" handler="windowDelete" swapped="no"/>
     <accel-groups>
       <group name="palette_accelgroup"/>
     </accel-groups>
