@@ -51,6 +51,36 @@
           </packing>
         </child>
         <child>
+          <object class="GtkInfoBar" id="infobar">
+            <property name="no_show_all">True</property>
+            <action-widgets>
+              <action-widget response="-7">infobar_close_button</action-widget>
+            </action-widgets>
+            <child internal-child="content_area">
+              <object class="GtkBin" id="infobar_bin">
+                <child>
+                  <object class="GtkLabel" id="infobar_label"/>
+                </child>
+              </object>
+            </child>
+            <child internal-child="action_area">
+              <object class="GtkVButtonBox" id="infobar_buttonbox">
+                <child>
+                  <object class="GtkButton" id="infobar_close_button">
+                    <property name="label">gtk-close</property>
+                    <property name="use_stock">True</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+            <property name="position">2</property>
+          </packing>
+        </child>
+        <child>
           <object class="GtkNotebook" id="view_notebook">
             <property name="show_tabs">False</property>
           </object>

@@ -38,13 +38,15 @@ MainWindow = new GType(_MainWindow = {
     _aboutDialog: null,
     _dashboardWidget: null,
     _gameWidget: null,
+    _infoBar: null,
+    _infoBarLabel: null,
     _viewNotebook: null,
     _gameViewActionGroup: null,
     _undoAction: null,
     _redoAction: null,
 
     class_init: function(klass, prototype) {
-		Utils.classInitBoilerplate(klass, prototype, _MainWindow);
+        Utils.classInitBoilerplate(klass, prototype, _MainWindow);
     },
 
     init: function() {
@@ -77,6 +79,9 @@ MainWindow = new GType(_MainWindow = {
             Lang.bind(this, this._onPuzzleActivated));
         this._gameWidget.signal.undo_redo_available.connect(
             Lang.bind(this, this._onUndoRedoAvailable));
+
+        this._infoBar.signal.response.connect(
+            Lang.bind(this, this._onInfoBarResponse));
     },
 
     _acquireChildren: function(builder) {
@@ -84,6 +89,8 @@ MainWindow = new GType(_MainWindow = {
         var toolbar = uiManager.get_widget("/toolbar");
         toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_PRIMARY_TOOLBAR);
 
+        this._infoBar = builder.get_object("infobar");
+        this._infoBarLabel = builder.get_object("infobar_label");
         this._viewNotebook = builder.get_object("view_notebook");
 
         builder.add_from_file(Config.uiDataDir + "/dashboard-view.ui");
@@ -224,5 +231,18 @@ MainWindow = new GType(_MainWindow = {
     _onUndoRedoAvailable: function(gameWidget, undoAvailable, redoAvailable) {
         this._undoAction.set_sensitive(undoAvailable);
         this._redoAction.set_sensitive(redoAvailable);
+    },
+
+    _showInfoBar: function(type, message) {
+        this._infoBar.message_type = type;
+        this._infoBarLabel.label = message;
+        this._infoBar.no_show_all = false;
+        this._infoBar.show_all();
+    },
+
+    _onInfoBarResponse: function(infoBar, responseId) {
+        if (responseId == Gtk.ResponseType.CLOSE) {
+            this._infoBar.hide();
+        }
     }
 });
