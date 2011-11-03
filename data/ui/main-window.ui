@@ -24,6 +24,9 @@
 <interface>
   <requires lib="gtk+" version="2.16"/>
   <object class="GtkAccelGroup" id="palette_accelgroup"/>
+  <object class="GtkImage" id="switch_to_dashboard_image">
+    <property name="stock">gtk-go-back</property>
+  </object>
   <object class="MainWindow" id="mainwindow">
     <property name="title" translatable="yes">GNOME Nonogram</property>
     <property name="default_width">640</property>
@@ -71,6 +74,12 @@
                   <object class="GtkButton" id="infobar_close_button">
                     <property name="label">gtk-close</property>
                     <property name="use_stock">True</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="infobar_switch_to_dashboard_button">
+                    <property name="related-action">switch_to_dashboard_action</property>
+                    <property name="image">switch_to_dashboard_image</property>
                   </object>
                 </child>
               </object>

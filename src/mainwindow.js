@@ -40,6 +40,9 @@ MainWindow = new GType(_MainWindow = {
     _gameWidget: null,
     _infoBar: null,
     _infoBarLabel: null,
+    _infoBarButtonBox: null,
+    _infoBarCloseButton: null,
+    _infoBarSwitchToDashboardButton: null,
     _viewNotebook: null,
     _gameViewActionGroup: null,
     _undoAction: null,
@@ -97,6 +100,10 @@ MainWindow = new GType(_MainWindow = {
 
         this._infoBar = builder.get_object("infobar");
         this._infoBarLabel = builder.get_object("infobar_label");
+        this._infoBarButtonBox = builder.get_object("infobar_buttonbox");
+        this._infoBarCloseButton = builder.get_object("infobar_close_button");
+        this._infoBarSwitchToDashboardButton =
+            builder.get_object("infobar_switch_to_dashboard_button");
         this._viewNotebook = builder.get_object("view_notebook");
 
         builder.add_from_file(Config.uiDataDir + "/dashboard-view.ui");
@@ -240,7 +247,8 @@ MainWindow = new GType(_MainWindow = {
 
     _onPuzzleSolved: function() {
         this._showInfoBar(Gtk.MessageType.INFO,
-                          "Congratulations! You have solved the puzzle!");
+                          "Congratulations! You have solved the puzzle!",
+                          [this._infoBarSwitchToDashboardButton]);
     },
 
     _onPuzzleIncorrectSolution: function() {
@@ -253,7 +261,23 @@ MainWindow = new GType(_MainWindow = {
         this._redoAction.set_sensitive(redoAvailable);
     },
 
-    _showInfoBar: function(type, message) {
+    _showInfoBar: function(type, message, buttons) {
+        this._infoBarButtonBox.foreach(
+            function(widget) {
+                widget.no_show_all = true;
+                widget.hide();
+            }
+        );
+
+        if (buttons != null) {
+            buttons.forEach(
+                function(button) {
+                    button.no_show_all = false;
+                }
+            );
+        }
+        this._infoBarCloseButton.no_show_all = false;
+
         this._infoBar.message_type = type;
         this._infoBarLabel.label = message;
         this._infoBar.no_show_all = false;
