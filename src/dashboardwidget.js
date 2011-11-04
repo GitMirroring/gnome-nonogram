@@ -74,8 +74,7 @@ DashboardWidget = new GType(_DashboardWidget = {
         this._settings = new Gio.Settings({schema: "org.gnome.gnome-nonogram"});
         this.signal.realize.connect(Lang.bind(this, this._onRealize));
     },
-
-    connectSignalsAndChildren: function(builder) {
+connectSignalsAndChildren: function(builder) {
         this._acquireChildren(builder);
 
         this._puzzleSetsSelection.set_mode(Gtk.SelectionMode.BROWSE);
@@ -514,5 +513,32 @@ DashboardWidget = new GType(_DashboardWidget = {
 
         this._puzzlesIconView.select_path(selectedItemPath);
         return this.getSelectedPuzzle();
+    },
+
+    updateForPuzzle: function(pathOfUpdatedPuzzle) {
+        if (pathOfUpdatedPuzzle == null)
+            return;
+
+        this._puzzlesListStore.foreach(Lang.bind(this,
+            function(widget, treePath, iter) {
+                var returnValue = {};
+                this._puzzlesListStore.get_value(
+                    iter,
+                    this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN,
+                    returnValue);
+
+                var puzzlePath = returnValue.value.value;
+
+                if (puzzlePath == pathOfUpdatedPuzzle) {
+                    var pixbuf = this._getIconForPuzzle(puzzlePath);
+                    NonogramIO.list_store_set_value(
+                        this._puzzlesListStore,
+                        treePath.to_string(),
+                        this._PUZZLES_STORE_PIXBUF_COLUMN,
+                        GdkPixbuf.Pixbuf.type,
+                        pixbuf);
+                }
+            }
+        ));
     }
 });

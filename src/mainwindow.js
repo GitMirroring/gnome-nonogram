@@ -243,6 +243,7 @@ MainWindow = new GType(_MainWindow = {
     _switchToDashboardView: function() {
         this._viewNotebook.set_current_page(this._DASHBOARD_VIEW_PAGE);
         this._gameViewActionGroup.set_visible(false);
+        this._dashboardWidget.updateForPuzzle(this._gameWidget.puzzleFile);
     },
 
     _onViewNotebookSwitchPage: function() {
