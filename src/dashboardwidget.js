@@ -25,6 +25,7 @@ const Lang = imports.lang;
 const GLib = imports.gi.GLib;
 const GObject = imports.gi.GObject;
 const Gio = imports.gi.Gio;
+const Gdk = imports.gi.Gdk;
 const GdkPixbuf = imports.gi.GdkPixbuf;
 const Gtk = imports.gi.Gtk;
 
@@ -42,6 +43,9 @@ DashboardWidget = new GType(_DashboardWidget = {
     }],
 
     _GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID: -2,
+
+    _UNKNOWN_PIXEL_COLOR: 0x7f7f7fff,
+
     _PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN: 0,
     _PUZZLE_SETS_STORE_MARKUP_COLUMN: 1,
     _PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN: 2,
@@ -307,10 +311,9 @@ DashboardWidget = new GType(_DashboardWidget = {
         this._puzzlesListStore.set_sort_column_id(
             this._GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID);
 
-        var pixbuf = new GdkPixbuf.Pixbuf.from_file(
-            Config.iconsDataDir + "/unsolved-puzzle.png");
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
             var displayName = this._normalizeName(files[rowNumber].displayName);
+            var pixbuf = this._getIconForPuzzle(files[rowNumber].absolutePath);
 
             var newRow = this._puzzlesListStore.append();
             NonogramIO.list_store_set_value(
@@ -351,6 +354,73 @@ DashboardWidget = new GType(_DashboardWidget = {
                                 return boundaryMatch + letterMatch.toUpperCase();
                             }
                           );
+    },
+
+    _getIconForPuzzle: function(puzzlePath) {
+        var names = Utils.getPuzzleSetAndPuzzleNames(puzzlePath);
+        var saveFilePath = GLib.build_filenamev([Config.saveDataDir,
+                                                 names.puzzleSetName,
+                                                 names.puzzleName]);
+
+        try {
+            var scaledPixbuf = this._makeIconForPuzzle(saveFilePath);
+            return scaledPixbuf;
+        } catch (e) {
+            // Usually this means the puzzle hasn't been saved earlier.
+            // It need not mean an error has occured.
+            var pixbuf = new GdkPixbuf.Pixbuf.from_file(
+                GLib.build_filenamev([Config.iconsDataDir,
+                                      "unsolved-puzzle.png"]));
+            return pixbuf;
+        }
+    },
+
+    _makeIconForPuzzle: function(puzzleFile) {
+        var pixbuf = new GdkPixbuf.Pixbuf.from_file(puzzleFile);
+        var height = pixbuf.get_height();
+        var width = pixbuf.get_width();
+
+        var iconSize = Config.dashboardPuzzleIconSize;
+        var scale = iconSize / Math.max(height, width);
+
+        var destinationWidth = scale * width;
+        var destinationHeight = scale * height;
+        var destinationOffsetX = Math.floor((iconSize - destinationWidth) / 2);
+        var destinationOffsetY = Math.floor((iconSize - destinationHeight) / 2);
+
+        var scaledPixbuf = new GdkPixbuf.Pixbuf.c_new(GdkPixbuf.Colorspace.RGB,
+                                                      true,
+                                                      8,
+                                                      iconSize,
+                                                      iconSize);
+        scaledPixbuf.fill(0x00000000);
+        var backgroundPixbuf = new GdkPixbuf.Pixbuf.c_new(
+            GdkPixbuf.Colorspace.RGB, true, 8, iconSize, iconSize);
+        backgroundPixbuf.fill(this._UNKNOWN_PIXEL_COLOR);
+        backgroundPixbuf.scale(scaledPixbuf,
+                               destinationOffsetX,
+                               destinationOffsetY,
+                               Math.floor(destinationWidth),
+                               Math.floor(destinationHeight),
+                               0,
+                               0,
+                               1,
+                               1,
+                               GdkPixbuf.InterpType.NEAREST);
+
+        pixbuf.composite(scaledPixbuf,
+                         destinationOffsetX,
+                         destinationOffsetY,
+                         Math.floor(destinationWidth),
+                         Math.floor(destinationHeight),
+                         destinationOffsetX,
+                         destinationOffsetY,
+                         scale,
+                         scale,
+                         GdkPixbuf.InterpType.NEAREST,
+                         255);
+
+        return scaledPixbuf;
     },
 
     _getIndexFromFileName: function(fileName) {

@@ -38,3 +38,5 @@ const userDataDir = GLib.build_filenamev([GLib.get_user_data_dir(),
 const saveDataDir = GLib.build_filenamev([userDataDir, "save"]);
 
 const saveIntervalMilliseconds = 1000;
+
+const dashboardPuzzleIconSize = 128;
