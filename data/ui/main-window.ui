@@ -29,8 +29,8 @@
   </object>
   <object class="MainWindow" id="mainwindow">
     <property name="title" translatable="yes">GNOME Nonogram</property>
-    <property name="default_width">640</property>
-    <property name="default_height">480</property>
+    <property name="default_width">800</property>
+    <property name="default_height">600</property>
     <signal name="delete_event" handler="windowDelete" swapped="no"/>
     <accel-groups>
       <group name="palette_accelgroup"/>
