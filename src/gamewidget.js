@@ -23,6 +23,7 @@
 
 const Lang = imports.lang;
 const GLib = imports.gi.GLib;
+const Gio = imports.gi.Gio;
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
@@ -129,6 +130,8 @@ GameWidget = new GType(_GameWidget = {
         this._pixelGrid.set_sensitive(true);
         this._rowClueTable.reset();
         this._columnClueTable.reset();
+
+        this._markPuzzleUnsolved();
     },
 
     _acquireChildren: function(builder) {
@@ -240,6 +243,7 @@ GameWidget = new GType(_GameWidget = {
         this._rowClueTable.markAllCluesSatisfied();
         this._columnClueTable.markAllCluesSatisfied();
 
+        this._markPuzzleSolved();
         this.signal.puzzle_solved.emit();
     },
 
@@ -323,6 +327,31 @@ GameWidget = new GType(_GameWidget = {
             // Usually this means the puzzle hasn't been saved earlier.
             // It need not mean an error has occured.
             return null;
+        }
+    },
+
+    _markPuzzleSolved: function() {
+        var saveFilePath = Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
+        var markFilePath = saveFilePath + ".solved";
+
+        try {
+            var file = Gio.file_new_for_path(markFilePath);
+            file.replace(null, false, 2, null);
+        } catch (e) {
+            print("Unable to mark puzzle as solved: " + e.message);
+        }
+    },
+
+    _markPuzzleUnsolved: function() {
+        var saveFilePath = Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
+        var markFilePath = saveFilePath + ".solved";
+
+        try {
+            var file = Gio.file_new_for_path(markFilePath);
+            file.delete(null);
+        } catch (e) {
+            // Usually this means the puzzle hasn't been solved earlier.
+            // It need not mean an error has occured.
         }
     }
 });
