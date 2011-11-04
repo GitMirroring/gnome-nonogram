@@ -97,8 +97,15 @@ ClueTable = new GType(_ClueTable = {
         if (puzzlePixels == null) {
             this.reset();
         } else {
+            this.allClueLinesAreSatisfied = false;
+            this._clueLineIsSatisfied = [];
             changedLines = {};
             for (var i = 0; i < this._numClueLines; ++i) {
+                if (this._clues[i].length == 0)
+                    this._clueLineIsSatisfied.push(true);
+                else
+                    this._clueLineIsSatisfied.push(false);
+
                 changedLines[i] = true;
             }
 
