@@ -23,6 +23,8 @@
 
 const GLib = imports.gi.GLib;
 
+const Config = imports.config;
+
 function classInitBoilerplate(klass, prototype, classDefinitionHash) {
     for (key in classDefinitionHash) {
         if (key == "init" ||
@@ -42,4 +44,12 @@ function getPuzzleSetAndPuzzleNames(puzzleFile) {
     var puzzleSetName = GLib.path_get_basename(puzzleDirname);
 
     return { puzzleName: puzzleName, puzzleSetName: puzzleSetName };
+}
+
+function getSaveFilePathForPuzzle(puzzleFile) {
+    var names = getPuzzleSetAndPuzzleNames(puzzleFile);
+    var saveFilePath = GLib.build_filenamev([Config.saveDataDir,
+                                             names.puzzleSetName,
+                                             names.puzzleName]);
+    return saveFilePath;
 }

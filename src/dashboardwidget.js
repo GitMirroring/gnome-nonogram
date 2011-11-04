@@ -356,10 +356,7 @@ connectSignalsAndChildren: function(builder) {
     },
 
     _getIconForPuzzle: function(puzzlePath) {
-        var names = Utils.getPuzzleSetAndPuzzleNames(puzzlePath);
-        var saveFilePath = GLib.build_filenamev([Config.saveDataDir,
-                                                 names.puzzleSetName,
-                                                 names.puzzleName]);
+        var saveFilePath = Utils.getSaveFilePathForPuzzle(puzzlePath);
 
         try {
             var scaledPixbuf = this._makeIconForPuzzle(saveFilePath);

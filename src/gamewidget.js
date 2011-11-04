@@ -315,11 +315,7 @@ GameWidget = new GType(_GameWidget = {
     },
 
     loadGame: function() {
-        var names = Utils.getPuzzleSetAndPuzzleNames(this.__puzzleFile);
-        var saveFilePath = GLib.build_filenamev([Config.saveDataDir,
-                                                names.puzzleSetName,
-                                                names.puzzleName]);
-
+        var saveFilePath = Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
         try {
             var savedPuzzlePixels = NonogramIO.load_puzzle(saveFilePath);
             return savedPuzzlePixels;
