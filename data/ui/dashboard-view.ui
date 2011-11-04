@@ -82,6 +82,7 @@
             <property name="model">puzzles_liststore</property>
             <property name="text_column">0</property>
             <property name="pixbuf_column">2</property>
+            <property name="item_width">128</property>
           </object>
         </child>
       </object>
