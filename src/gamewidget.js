@@ -165,6 +165,7 @@ GameWidget = new GType(_GameWidget = {
         this._listColorIndices();
 
         var savedPuzzlePixels = this.loadGame(this.__puzzleFile);
+
         this._updateClueTables(savedPuzzlePixels);
         this._updatePixelGrid(savedPuzzlePixels);
         this._updatePalette();
@@ -198,7 +199,13 @@ GameWidget = new GType(_GameWidget = {
         }
 
         this._setPixelGridMinimumSize();
-        this._pixelGrid.set_sensitive(true);
+
+        if (savedPuzzlePixels != null &&
+            this._isPuzzleMarkedAsSolved(this.__puzzleFile)) {
+            this._pixelGrid.set_sensitive(false);
+        } else {
+            this._pixelGrid.set_sensitive(true);
+        }
     },
 
     _updatePalette: function() {
@@ -352,6 +359,20 @@ GameWidget = new GType(_GameWidget = {
         } catch (e) {
             // Usually this means the puzzle hasn't been solved earlier.
             // It need not mean an error has occured.
+        }
+    },
+
+    _isPuzzleMarkedAsSolved: function() {
+        var saveFilePath = Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
+        var markFilePath = saveFilePath + ".solved";
+
+        try {
+            var file = Gio.file_new_for_path(markFilePath);
+            return file.query_exists(null);
+        } catch (e) {
+            // Usually this means the puzzle hasn't been solved earlier.
+            // It need not mean an error has occured.
+            return false;
         }
     }
 });
