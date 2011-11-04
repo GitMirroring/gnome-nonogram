@@ -129,6 +129,10 @@ PixelGrid = new GType(_PixelGrid = {
         this.reset();
     },
 
+    createFromPixels: function(pixels) {
+        this.puzzlePixels = pixels;
+    },
+
     reset: function() {
         this.__puzzlePixels = [];
         for (var y = 0; y < this._numRows; ++y) {
@@ -138,12 +142,16 @@ PixelGrid = new GType(_PixelGrid = {
             }
         }
 
+        this.resetUndoRedo();
+        this._unknownPixelsCount = this._numRows * this._numColumns;
+
+        this.queue_draw();
+    },
+
+    resetUndoRedo: function() {
         this._undoStack = [];
         this._redoStack = [];
         this._emitUndoRedoAvailable(null, null);
-
-        this.queue_draw();
-        this._unknownPixelsCount = this._numRows * this._numColumns;
     },
 
     _getPuzzlePixels: function() {
@@ -156,6 +164,7 @@ PixelGrid = new GType(_PixelGrid = {
         this._numRows = this._puzzlePixels.length;
         this._numColumns = this._puzzlePixels[0].length;
 
+        this.resetUndoRedo();
         this._countUnknownPixels();
 
         this.queue_draw();

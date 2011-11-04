@@ -161,8 +161,9 @@ GameWidget = new GType(_GameWidget = {
 
         this._listColorIndices();
 
-        this._updateClueTables();
-        this._updatePixelGrid();
+        var savedPuzzlePixels = this.loadGame(this.__puzzleFile);
+        this._updateClueTables(savedPuzzlePixels);
+        this._updatePixelGrid(savedPuzzlePixels);
         this._updatePalette();
     },
 
@@ -179,15 +180,20 @@ GameWidget = new GType(_GameWidget = {
         }
     },
 
-    _updateClueTables: function() {
-        this._rowClueTable.setSolutionPuzzlePixels(
-            this._solutionPuzzlePixels);
-        this._columnClueTable.setSolutionPuzzlePixels(
-            this._solutionPuzzlePixels);
+    _updateClueTables: function(savedPuzzlePixels) {
+        this._rowClueTable.initializeClues(this._solutionPuzzlePixels,
+                                           savedPuzzlePixels);
+        this._columnClueTable.initializeClues(this._solutionPuzzlePixels,
+                                              savedPuzzlePixels);
     },
 
-    _updatePixelGrid: function() {
-        this._pixelGrid.createBlank(this._numColumns, this._numRows);
+    _updatePixelGrid: function(savedPuzzlePixels) {
+        if (savedPuzzlePixels == null) {
+            this._pixelGrid.createBlank(this._numColumns, this._numRows);
+        } else {
+            this._pixelGrid.createFromPixels(savedPuzzlePixels);
+        }
+
         this._setPixelGridMinimumSize();
         this._pixelGrid.set_sensitive(true);
     },
@@ -306,5 +312,21 @@ GameWidget = new GType(_GameWidget = {
 
         var savePath = GLib.build_filenamev([savePathDir, names.puzzleName]);
         NonogramIO.save_puzzle(savePath, this._pixelGrid.puzzlePixels);
+    },
+
+    loadGame: function() {
+        var names = Utils.getPuzzleSetAndPuzzleNames(this.__puzzleFile);
+        var saveFilePath = GLib.build_filenamev([Config.saveDataDir,
+                                                names.puzzleSetName,
+                                                names.puzzleName]);
+
+        try {
+            var savedPuzzlePixels = NonogramIO.load_puzzle(saveFilePath);
+            return savedPuzzlePixels;
+        } catch (e) {
+            // Usually this means the puzzle hasn't been saved earlier.
+            // It need not mean an error has occured.
+            return null;
+        }
     }
 });

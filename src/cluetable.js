@@ -28,7 +28,6 @@ const Gdk = imports.gi.Gdk;
 const Gtk = imports.gi.Gtk;
 
 const Utils = imports.utils;
-const PixelGrid = imports.pixelgrid;
 
 ClueTable = new GType(_ClueTable = {
     parent: Gtk.Table.type,
@@ -58,7 +57,8 @@ ClueTable = new GType(_ClueTable = {
         this.signal.draw.connect(Lang.bind(this, this._onDraw));
     },
 
-    setSolutionPuzzlePixels: function(solutionPuzzlePixels) {
+    initializeClues: function(solutionPuzzlePixels,
+                              currentPuzzlePixels) {
         this._solutionPuzzlePixels = solutionPuzzlePixels;
         this._numPixelRows = this._solutionPuzzlePixels.length;
         this._numPixelColumns = this._solutionPuzzlePixels[0].length;
@@ -86,11 +86,24 @@ ClueTable = new GType(_ClueTable = {
         // Create new children
         this._populateClues();
 
-        // Reset satisfied flags
-        this.reset();
+        // Mark satisfied clues
+        this._initializeSatisfiedClues(currentPuzzlePixels);
 
         // Show the new children
         this.show_all();
+    },
+
+    _initializeSatisfiedClues: function(puzzlePixels) {
+        if (puzzlePixels == null) {
+            this.reset();
+        } else {
+            changedLines = {};
+            for (var i = 0; i < this._numClueLines; ++i) {
+                changedLines[i] = true;
+            }
+
+            this._onPuzzleLinesChanged(puzzlePixels, changedLines);
+        }
     },
 
     reset: function() {
