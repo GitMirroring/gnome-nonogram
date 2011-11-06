@@ -29,7 +29,8 @@ const Gtk = imports.gi.Gtk;
 
 const Utils = imports.utils;
 
-PixelGrid = new GType(_PixelGrid = {
+var _PixelGrid;
+var PixelGrid = new GType(_PixelGrid = {
     parent: Gtk.DrawingArea.type,
     name: "PixelGrid",
     properties: [
@@ -612,12 +613,14 @@ PixelGrid = new GType(_PixelGrid = {
     }
 });
 
-PixelChanges = new GType(_PixelChanges = {
+var _PixelChanges;
+var PixelChanges = new GType(_PixelChanges = {
     parent: GObject.TYPE_OBJECT,
     name: "PixelChanges"
 });
 
-Pixel = new GType(_Pixel = {
+var _Pixel;
+var Pixel = new GType(_Pixel = {
     parent: GObject.TYPE_OBJECT,
     name: "Pixel"
 });

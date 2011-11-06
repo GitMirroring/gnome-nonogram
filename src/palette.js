@@ -28,7 +28,8 @@ const Gtk = imports.gi.Gtk;
 
 const Utils = imports.utils;
 
-Palette = new GType(_Palette = {
+var _Palette;
+var Palette = new GType(_Palette = {
     parent:Gtk.HButtonBox.type,
     name: "Palette",
 
@@ -228,7 +229,8 @@ Palette = new GType(_Palette = {
 
 // TODO: See if we can make a property called "color" with a setter and getter.
 //       Attempting to do this has caused mysterious crashes at the moment.
-PaletteButton = new GType(_PaletteButton = {
+var _PaletteButton;
+var PaletteButton = new GType(_PaletteButton = {
     parent: Gtk.RadioButton.type,
     name: "PaletteButton",
 
@@ -266,7 +268,7 @@ PaletteButton = new GType(_PaletteButton = {
                                            // until the next call
 
         var size = this._drawingArea.get_allocation().allocation;
-        color = this.__color;
+        var color = this.__color;
         if (color == this._NO_COLOR)
             color = this._UNKNOWN_PIXEL_COLOR;
 

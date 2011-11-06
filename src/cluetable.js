@@ -29,7 +29,8 @@ const Gtk = imports.gi.Gtk;
 
 const Utils = imports.utils;
 
-ClueTable = new GType(_ClueTable = {
+var _ClueTable;
+var ClueTable = new GType(_ClueTable = {
     parent: Gtk.Table.type,
     name: "ClueTable",
 
@@ -99,7 +100,7 @@ ClueTable = new GType(_ClueTable = {
         } else {
             this.allClueLinesAreSatisfied = false;
             this._clueLineIsSatisfied = [];
-            changedLines = {};
+            var changedLines = {};
             for (var i = 0; i < this._numClueLines; ++i) {
                 if (this._clues[i].length == 0)
                     this._clueLineIsSatisfied.push(true);
@@ -251,7 +252,7 @@ ClueTable = new GType(_ClueTable = {
         // strips.
         // In that case mark the entire line as unsatisfied.
         var allCluesMarkedSatisfied = true;
-        for (var i = 0; i < solutionClues.length; ++i) {
+        for (i = 0; i < solutionClues.length; ++i) {
             if (solutionClues[i].isSatisfied == false) {
                 allCluesMarkedSatisfied = false;
                 break;
@@ -335,7 +336,7 @@ ClueTable = new GType(_ClueTable = {
             }
         }
 
-        for(var line in changedLines) {
+        for(line in changedLines) {
             line = parseInt(line);
             var lineClues = this._generateSingleLineCluesOriented(
                 puzzlePixels, false, line);
@@ -346,8 +347,8 @@ ClueTable = new GType(_ClueTable = {
     _setClueSatisfied: function(clueLineIndex, clueIndex, isSatisfied) {
         this._clues[clueLineIndex][clueIndex].isSatisfied = isSatisfied;
 
-        label = this._clues[clueLineIndex][clueIndex].label;
-        labelText = this._clues[clueLineIndex][clueIndex].bareLabelText;
+        var label = this._clues[clueLineIndex][clueIndex].label;
+        var labelText = this._clues[clueLineIndex][clueIndex].bareLabelText;
 
         if (isSatisfied == false) {
             labelText = "<b><big>" + labelText + "</big></b>";
@@ -384,7 +385,8 @@ ClueTable = new GType(_ClueTable = {
     }
 });
 
-RowClueTable = new GType(_RowClueTable = {
+var _RowClueTable;
+var RowClueTable = new GType(_RowClueTable = {
     parent: ClueTable.type,
     name: "RowClueTable",
     class_init: function(klass, prototype) {
@@ -483,7 +485,8 @@ RowClueTable = new GType(_RowClueTable = {
     }
 });
 
-ColumnClueTable = new GType(_ColumnClueTable = {
+var _ColumnClueTable;
+var ColumnClueTable = new GType(_ColumnClueTable = {
     parent: ClueTable.type,
     name: "ColumnClueTable",
     class_init: function(klass, prototype) {

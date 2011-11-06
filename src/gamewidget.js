@@ -31,7 +31,8 @@ const Config = imports.config;
 const Utils = imports.utils;
 const NonogramIO = imports.nonogramio;
 
-GameWidget = new GType(_GameWidget = {
+var _GameWidget;
+var GameWidget = new GType(_GameWidget = {
     parent: Gtk.Table.type,
     name: "GameWidget",
     properties: [

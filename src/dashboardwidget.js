@@ -33,7 +33,8 @@ const Config = imports.config;
 const Utils = imports.utils;
 const NonogramIO = imports.nonogramio;
 
-DashboardWidget = new GType(_DashboardWidget = {
+var _DashboardWidget;
+var DashboardWidget = new GType(_DashboardWidget = {
     parent: Gtk.HPaned.type,
     name: "DashboardWidget",
 
@@ -74,7 +75,8 @@ DashboardWidget = new GType(_DashboardWidget = {
         this._settings = new Gio.Settings({schema: "org.gnome.gnome-nonogram"});
         this.signal.realize.connect(Lang.bind(this, this._onRealize));
     },
-connectSignalsAndChildren: function(builder) {
+
+    connectSignalsAndChildren: function(builder) {
         this._acquireChildren(builder);
 
         this._puzzleSetsSelection.set_mode(Gtk.SelectionMode.BROWSE);

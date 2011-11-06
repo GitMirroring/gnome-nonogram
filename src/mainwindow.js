@@ -29,7 +29,8 @@ const GtkBuilder = imports.gtkbuilder;
 const Config = imports.config;
 const Utils = imports.utils;
 
-MainWindow = new GType(_MainWindow = {
+var _MainWindow;
+var MainWindow = new GType(_MainWindow = {
     parent: Gtk.Window.type,
     name: "MainWindow",
 
