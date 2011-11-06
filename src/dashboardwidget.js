@@ -127,24 +127,20 @@ var DashboardWidget = new GType(_DashboardWidget = {
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
             var displayName = this._normalizeName(files[rowNumber].displayName);
 
-            var newRow = this._puzzleSetsListStore.append();
-            NonogramIO.list_store_set_value(
-                this._puzzleSetsListStore,
-                rowNumber.toString(),
+            var newRow = {};
+            this._puzzleSetsListStore.append(newRow);
+            newRow = newRow.value;
+            this._puzzleSetsListStore.set_value(
+                newRow,
                 this._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN,
-                GObject.TYPE_STRING,
                 displayName);
-            NonogramIO.list_store_set_value(
-                this._puzzleSetsListStore,
-                rowNumber.toString(),
+            this._puzzleSetsListStore.set_value(
+                newRow,
                 this._PUZZLE_SETS_STORE_MARKUP_COLUMN,
-                GObject.TYPE_STRING,
                 "<b>" + displayName + "</b>\n");
-            NonogramIO.list_store_set_value(
-                this._puzzleSetsListStore,
-                rowNumber.toString(),
+            this._puzzleSetsListStore.set_value(
+                newRow,
                 this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN,
-                GObject.TYPE_STRING,
                 files[rowNumber].absolutePath);
             NonogramIO.list_store_set_value(
                 this._puzzleSetsListStore,
@@ -152,11 +148,9 @@ var DashboardWidget = new GType(_DashboardWidget = {
                 this._PUZZLE_SETS_STORE_INDEX_COLUMN,
                 GObject.TYPE_UINT,
                 files[rowNumber].index);
-            NonogramIO.list_store_set_value(
-                this._puzzleSetsListStore,
-                rowNumber.toString(),
+            this._puzzleSetsListStore.set_value(
+                newRow,
                 this._PUZZLE_SETS_STORE_STOCK_ID_COLUMN,
-                GObject.TYPE_STRING,
                 Gtk.STOCK_DIRECTORY);
             NonogramIO.list_store_set_value(
                 this._puzzleSetsListStore,
@@ -215,25 +209,26 @@ var DashboardWidget = new GType(_DashboardWidget = {
             return false;
         }
 
-        var treePath = this._puzzleSetsListStore.get_string_from_iter(
-            this._puzzleSetCountScanIter);
-        var puzzleSetPath = NonogramIO.list_store_get_value(
-            this._puzzleSetsListStore,
-            treePath,
-            this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN);
+        var puzzleSetPath = {};
+        this._puzzleSetsListStore.get_value(
+            this._puzzleSetCountScanIter,
+            this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN,
+            puzzleSetPath);
+        puzzleSetPath = puzzleSetPath.value.value;
         var files = this._getFilesInDirectory(puzzleSetPath,
                                               this._isValidPuzzle);
-        var displayName = NonogramIO.list_store_get_value(
-            this._puzzleSetsListStore,
-            treePath,
-            this._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN);
-        NonogramIO.list_store_set_value(this._puzzleSetsListStore,
-                                        treePath,
-                                        this._PUZZLE_SETS_STORE_MARKUP_COLUMN,
-                                        GObject.TYPE_STRING,
-                                        "<b>" + displayName +
-                                        "</b>\n<i><small>" +
-                                        files.length + " puzzles</small></i>");
+        var displayName = {};
+        this._puzzleSetsListStore.get_value(
+            this._puzzleSetCountScanIter,
+            this._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN,
+            displayName);
+        displayName = displayName.value.value;
+        var markup = "<b>" + displayName + "</b>\n<i><small>" +
+            files.length + " puzzles</small></i>";
+        this._puzzleSetsListStore.set_value(
+            this._puzzleSetCountScanIter,
+            this._PUZZLE_SETS_STORE_MARKUP_COLUMN,
+            markup);
 
         var moreItemsAvailable = this._puzzleSetsListStore.iter_next(
             this._puzzleSetCountScanIter);
@@ -285,10 +280,12 @@ var DashboardWidget = new GType(_DashboardWidget = {
     _onPuzzleSetSelectionChanged: function(puzzleSetSelection) {
         puzzleSetSelection.selected_foreach(Lang.bind(this,
             function (model, path, iter) {
-                var puzzleSetPath = NonogramIO.list_store_get_value(
-                    this._puzzleSetsListStore,
-                    path.to_string(),
-                    this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN);
+                var puzzleSetPath = {};
+                this._puzzleSetsListStore.get_value(
+                    iter,
+                    this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN,
+                    puzzleSetPath);
+                puzzleSetPath = puzzleSetPath.value.value;
                 this._scanForPuzzles(puzzleSetPath);
                 this._settings.set_string("selected-puzzle-set", puzzleSetPath);
             })
@@ -316,18 +313,16 @@ var DashboardWidget = new GType(_DashboardWidget = {
             var displayName = this._normalizeName(files[rowNumber].displayName);
             var pixbuf = this._getIconForPuzzle(files[rowNumber].absolutePath);
 
-            var newRow = this._puzzlesListStore.append();
-            NonogramIO.list_store_set_value(
-                this._puzzlesListStore,
-                rowNumber.toString(),
+            var newRow = {};
+            this._puzzlesListStore.append(newRow);
+            newRow = newRow.value;
+            this._puzzlesListStore.set_value(
+                newRow,
                 this._PUZZLES_STORE_DISPLAY_NAME_COLUMN,
-                GObject.TYPE_STRING,
                 displayName);
-            NonogramIO.list_store_set_value(
-                this._puzzlesListStore,
-                rowNumber.toString(),
+            this._puzzlesListStore.set_value(
+                newRow,
                 this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN,
-                GObject.TYPE_STRING,
                 files[rowNumber].absolutePath);
             NonogramIO.list_store_set_value(
                 this._puzzlesListStore,
@@ -430,10 +425,15 @@ var DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _onPuzzleActivated: function(iconview, path) {
-        var puzzlePath = NonogramIO.list_store_get_value(
-            this._puzzlesListStore,
-            path.to_string(),
-            this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN);
+        var iter = {};
+        this._puzzlesListStore.get_iter(iter, path);
+        iter = iter.value;
+        var puzzlePath = {};
+        this._puzzlesListStore.get_value(
+            iter,
+            this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN,
+            puzzlePath);
+        puzzlePath = puzzlePath.value.value;
 
         this.signal.puzzle_activated.emit(puzzlePath);
     },
