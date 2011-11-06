@@ -26,9 +26,9 @@
 const GLib = imports.gi.GLib;
 
 const dataDir = "%pkgdatadir%";
-const uiDataDir = dataDir + "/ui";
-const puzzlesDataDir = dataDir + "/puzzles";
-const iconsDataDir = dataDir + "/icons";
+const uiDataDir = GLib.build_filenamev([dataDir, "ui"]);
+const puzzlesDataDir = GLib.build_filenamev([dataDir, "puzzles"]);
+const iconsDataDir = GLib.build_filenamev([dataDir, "icons"]);
 
 const libDir = "%pkglibdir%";
 const version = "%VERSION%";

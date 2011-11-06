@@ -22,6 +22,7 @@
 */
 
 const Lang = imports.lang;
+const GLib = imports.gi.GLib;
 const Gtk = imports.gi.Gtk;
 const GtkBuilder = imports.gtkbuilder;
 
@@ -109,17 +110,20 @@ MainWindow = new GType(_MainWindow = {
             builder.get_object("infobar_switch_to_dashboard_button");
         this._viewNotebook = builder.get_object("view_notebook");
 
-        builder.add_from_file(Config.uiDataDir + "/dashboard-view.ui");
+        builder.add_from_file(GLib.build_filenamev([Config.uiDataDir,
+                                                    "dashboard-view.ui"]));
         this._dashboardWidget = builder.get_object("dashboardwidget");
         this._viewNotebook.append_page(this._dashboardWidget);
 
-        builder.add_from_file(Config.uiDataDir + "/game-view.ui");
+        builder.add_from_file(GLib.build_filenamev([Config.uiDataDir,
+                                                    "game-view.ui"]));
         var gameViewVBox = builder.get_object("game_view_vbox");
         this._viewNotebook.append_page(gameViewVBox);
 
         this._gameWidget = builder.get_object("gamewidget");
 
-        builder.add_from_file(Config.uiDataDir + "/about-dialog.ui");
+        builder.add_from_file(GLib.build_filenamev([Config.uiDataDir,
+                                                    "about-dialog.ui"]));
         this._aboutDialog = builder.get_object("aboutdialog");
         this._aboutDialog.version = Config.version;
         this._aboutDialog.transient_for = this;
