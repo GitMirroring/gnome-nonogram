@@ -37,10 +37,8 @@ var DashboardWidget = new GType(_DashboardWidget = {
     parent: Gtk.HPaned.type,
     name: "DashboardWidget",
 
-    signals: [{
-        name: "puzzle_activated",
-        parameters: [GObject.TYPE_STRING]
-    }],
+    signals: [{name: "puzzle_activated",
+               parameters: [GObject.TYPE_STRING]}],
 
     _GTK_TREE_SORTABLE_UNSORTED_SORT_COLUMN_ID: -2,
 
@@ -89,16 +87,12 @@ var DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _acquireChildren: function(builder) {
-        this._puzzleSetsListStore =
-            builder.get_object("puzzle_sets_liststore");
-        this._puzzleSetsTreeView =
-            builder.get_object("puzzle_sets_treeview");
+        this._puzzleSetsListStore = builder.get_object("puzzle_sets_liststore");
+        this._puzzleSetsTreeView = builder.get_object("puzzle_sets_treeview");
         this._puzzleSetsSelection = this._puzzleSetsTreeView.get_selection();
 
-        this._puzzlesListStore =
-            builder.get_object("puzzles_liststore");
-        this._puzzlesIconView =
-            builder.get_object("puzzles_iconview");
+        this._puzzlesListStore = builder.get_object("puzzles_liststore");
+        this._puzzlesIconView = builder.get_object("puzzles_iconview");
     },
 
     _onRealize: function() {
@@ -155,15 +149,15 @@ var DashboardWidget = new GType(_DashboardWidget = {
                 [GObject.TYPE_UINT, Gtk.IconSize.DIALOG]);
         }
 
-        this._puzzleSetsListStore.set_sort_column_id(2,
-            Gtk.SortType.ASCENDING);
+        this._puzzleSetsListStore.set_sort_column_id(2, Gtk.SortType.ASCENDING);
 
         this._puzzleSetCountScanIter = null;
         var returnValue = {};
         var itemsAvailable =
             this._puzzleSetsListStore.get_iter_first(returnValue);
-        if (itemsAvailable)
+        if (itemsAvailable) {
             this._puzzleSetCountScanIter = returnValue.iter;
+        }
 
         GLib.idle_add(GLib.PRIORITY_LOW,
                       Lang.bind(this, this._scanForPuzzleCountIdle));
