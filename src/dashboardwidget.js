@@ -31,7 +31,6 @@ const Gtk = imports.gi.Gtk;
 
 const Config = imports.config;
 const Utils = imports.utils;
-const NonogramIO = imports.nonogramio;
 
 var _DashboardWidget;
 var DashboardWidget = new GType(_DashboardWidget = {
@@ -127,37 +126,33 @@ var DashboardWidget = new GType(_DashboardWidget = {
         for (var rowNumber = 0; rowNumber < files.length; ++rowNumber) {
             var displayName = this._normalizeName(files[rowNumber].displayName);
 
-            var newRow = {};
-            this._puzzleSetsListStore.append(newRow);
-            newRow = newRow.value;
+            var newRowIter = {};
+            this._puzzleSetsListStore.append(newRowIter);
+            newRowIter = newRowIter.value;
             this._puzzleSetsListStore.set_value(
-                newRow,
+                newRowIter,
                 this._PUZZLE_SETS_STORE_DISPLAY_NAME_COLUMN,
                 displayName);
             this._puzzleSetsListStore.set_value(
-                newRow,
+                newRowIter,
                 this._PUZZLE_SETS_STORE_MARKUP_COLUMN,
                 "<b>" + displayName + "</b>\n");
             this._puzzleSetsListStore.set_value(
-                newRow,
+                newRowIter,
                 this._PUZZLE_SETS_STORE_ABSOLUTE_PATH_COLUMN,
                 files[rowNumber].absolutePath);
-            NonogramIO.list_store_set_value(
-                this._puzzleSetsListStore,
-                rowNumber.toString(),
-                this._PUZZLE_SETS_STORE_INDEX_COLUMN,
-                GObject.TYPE_UINT,
-                files[rowNumber].index);
             this._puzzleSetsListStore.set_value(
-                newRow,
+                newRowIter,
+                this._PUZZLE_SETS_STORE_INDEX_COLUMN,
+                [GObject.TYPE_UINT, files[rowNumber].index]);
+            this._puzzleSetsListStore.set_value(
+                newRowIter,
                 this._PUZZLE_SETS_STORE_STOCK_ID_COLUMN,
                 Gtk.STOCK_DIRECTORY);
-            NonogramIO.list_store_set_value(
-                this._puzzleSetsListStore,
-                rowNumber.toString(),
+            this._puzzleSetsListStore.set_value(
+                newRowIter,
                 this._PUZZLE_SETS_STORE_STOCK_ICON_SIZE_COLUMN,
-                GObject.TYPE_UINT,
-                Gtk.IconSize.DIALOG);
+                [GObject.TYPE_UINT, Gtk.IconSize.DIALOG]);
         }
 
         this._puzzleSetsListStore.set_sort_column_id(2,
@@ -313,29 +308,25 @@ var DashboardWidget = new GType(_DashboardWidget = {
             var displayName = this._normalizeName(files[rowNumber].displayName);
             var pixbuf = this._getIconForPuzzle(files[rowNumber].absolutePath);
 
-            var newRow = {};
-            this._puzzlesListStore.append(newRow);
-            newRow = newRow.value;
+            var newRowIter = {};
+            this._puzzlesListStore.append(newRowIter);
+            newRowIter = newRowIter.value;
             this._puzzlesListStore.set_value(
-                newRow,
+                newRowIter,
                 this._PUZZLES_STORE_DISPLAY_NAME_COLUMN,
                 displayName);
             this._puzzlesListStore.set_value(
-                newRow,
+                newRowIter,
                 this._PUZZLES_STORE_ABSOLUTE_PATH_COLUMN,
                 files[rowNumber].absolutePath);
-            NonogramIO.list_store_set_value(
-                this._puzzlesListStore,
-                rowNumber.toString(),
+            this._puzzlesListStore.set_value(
+                newRowIter,
                 this._PUZZLES_STORE_PIXBUF_COLUMN,
-                GdkPixbuf.Pixbuf.type,
-                pixbuf);
-            NonogramIO.list_store_set_value(
-                this._puzzlesListStore,
-                rowNumber.toString(),
+                [GdkPixbuf.Pixbuf.type, pixbuf]);
+            this._puzzlesListStore.set_value(
+                newRowIter,
                 this._PUZZLES_STORE_INDEX_COLUMN,
-                GObject.TYPE_UINT,
-                files[rowNumber].index);
+                [GObject.TYPE_UINT, files[rowNumber].index]);
         }
 
         this._puzzlesListStore.set_sort_column_id(3, Gtk.SortType.ASCENDING);
@@ -530,12 +521,10 @@ var DashboardWidget = new GType(_DashboardWidget = {
 
                 if (puzzlePath == pathOfUpdatedPuzzle) {
                     var pixbuf = this._getIconForPuzzle(puzzlePath);
-                    NonogramIO.list_store_set_value(
-                        this._puzzlesListStore,
-                        treePath.to_string(),
+                    this._puzzlesListStore.set_value(
+                        iter,
                         this._PUZZLES_STORE_PIXBUF_COLUMN,
-                        GdkPixbuf.Pixbuf.type,
-                        pixbuf);
+                        [GdkPixbuf.Pixbuf.type, pixbuf]);
                 }
             }
         ));
