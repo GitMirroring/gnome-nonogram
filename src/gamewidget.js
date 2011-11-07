@@ -311,19 +311,15 @@ var GameWidget = new GType(_GameWidget = {
 
         this._removePendingSaveTimeout();
 
-        var names = Utils.getPuzzleSetAndPuzzleNames(this.__puzzleFile);
+        try {
+            this._createSaveDirForPuzzle(this._puzzleFile);
 
-        var savePathDir = GLib.build_filenamev([Config.saveDataDir,
-                                                names.puzzleSetName]);
-        var returnValue = GLib.mkdir_with_parents(savePathDir, 0755);
-        if (returnValue == -1){
+            var savePath = Utils.getSaveFilePathForPuzzle(this.__puzzleFile)
+            NonogramIO.save_puzzle(savePath, this._pixelGrid.puzzlePixels);
+        } catch (e) {
             // TODO: Indicate error
-            print("Unable to create directory for saving puzzle");
-            return;
+            print("Unable to save puzzle progress: " + e.message);
         }
-
-        var savePath = GLib.build_filenamev([savePathDir, names.puzzleName]);
-        NonogramIO.save_puzzle(savePath, this._pixelGrid.puzzlePixels);
     },
 
     loadGame: function() {
@@ -339,22 +335,25 @@ var GameWidget = new GType(_GameWidget = {
     },
 
     _markPuzzleSolved: function() {
-        var saveFilePath = Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
-        var markFilePath = saveFilePath + ".solved";
-
         try {
+            this._createSaveDirForPuzzle(this._puzzleFile);
+
+            var saveFilePath =
+                Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
+            var markFilePath = saveFilePath + ".solved";
             var file = Gio.file_new_for_path(markFilePath);
             file.replace(null, false, 2, null);
         } catch (e) {
+            // TODO: Indicate error
             print("Unable to mark puzzle as solved: " + e.message);
         }
     },
 
     _markPuzzleUnsolved: function() {
-        var saveFilePath = Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
-        var markFilePath = saveFilePath + ".solved";
-
         try {
+            var saveFilePath =
+                Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
+            var markFilePath = saveFilePath + ".solved";
             var file = Gio.file_new_for_path(markFilePath);
             file.delete(null);
         } catch (e) {
@@ -364,10 +363,10 @@ var GameWidget = new GType(_GameWidget = {
     },
 
     _isPuzzleMarkedAsSolved: function() {
-        var saveFilePath = Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
-        var markFilePath = saveFilePath + ".solved";
-
         try {
+            var saveFilePath =
+                Utils.getSaveFilePathForPuzzle(this.__puzzleFile);
+            var markFilePath = saveFilePath + ".solved";
             var file = Gio.file_new_for_path(markFilePath);
             return file.query_exists(null);
         } catch (e) {
@@ -375,5 +374,19 @@ var GameWidget = new GType(_GameWidget = {
             // It need not mean an error has occured.
             return false;
         }
+    },
+
+    _createSaveDirForPuzzle: function(puzzlePath) {
+        var names = Utils.getPuzzleSetAndPuzzleNames(puzzlePath);
+        var saveDirPath = GLib.build_filenamev([Config.saveDataDir,
+                                                names.puzzleSetName]);
+        var saveDir = Gio.file_new_for_path(saveDirPath);
+
+        var alreadyExists = saveDir.query_exists(null);
+        if (alreadyExists) {
+            return;
+        }
+
+        saveDir.make_directory_with_parents(null);
     }
 });
