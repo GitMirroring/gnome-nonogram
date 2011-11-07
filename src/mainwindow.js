@@ -201,6 +201,7 @@ var MainWindow = new GType(_MainWindow = {
     _newGame: function() {
         var puzzlePath;
         if (this._viewNotebook.get_current_page() == this._GAME_VIEW_PAGE) {
+            this._dashboardWidget.updateForPuzzle(this._gameWidget.puzzleFile);
             puzzlePath = this._dashboardWidget.selectAndGetNextPuzzle();
         } else {
             puzzlePath = this._dashboardWidget.getSelectedPuzzle();
