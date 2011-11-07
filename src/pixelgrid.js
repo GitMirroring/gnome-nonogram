@@ -500,7 +500,7 @@ var PixelGrid = new GType(_PixelGrid = {
                 ++this._unknownPixelsCount;
         }
 
-        if(emitPixelChanges.changeArray.length == 0)
+        if (emitPixelChanges.changeArray.length == 0)
             return;
 
         this.queue_draw();

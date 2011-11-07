@@ -58,8 +58,7 @@ var ClueTable = new GType(_ClueTable = {
         this.signal.draw.connect(Lang.bind(this, this._onDraw));
     },
 
-    initializeClues: function(solutionPuzzlePixels,
-                              currentPuzzlePixels) {
+    initializeClues: function(solutionPuzzlePixels, currentPuzzlePixels) {
         this._solutionPuzzlePixels = solutionPuzzlePixels;
         this._numPixelRows = this._solutionPuzzlePixels.length;
         this._numPixelColumns = this._solutionPuzzlePixels[0].length;
@@ -77,8 +76,9 @@ var ClueTable = new GType(_ClueTable = {
         this._numClueLines = this._clues.length;
         this._maxClueLineLength = 0;
         for (var i = 0; i < this._numClueLines; ++i) {
-            if (this._maxClueLineLength < this._clues[i].length)
+            if (this._maxClueLineLength < this._clues[i].length) {
                 this._maxClueLineLength = this._clues[i].length;
+            }
         }
 
         // Resize
@@ -102,10 +102,11 @@ var ClueTable = new GType(_ClueTable = {
             this._clueLineIsSatisfied = [];
             var changedLines = {};
             for (var i = 0; i < this._numClueLines; ++i) {
-                if (this._clues[i].length == 0)
-                    this._clueLineIsSatisfied.push(true);
-                else
-                    this._clueLineIsSatisfied.push(false);
+                var clueLineSatisfied = false;
+                if (this._clues[i].length == 0) {
+                    clueLineSatisfied = true;
+                }
+                this._clueLineIsSatisfied.push(clueLineSatisfied);
 
                 changedLines[i] = true;
             }
@@ -120,10 +121,11 @@ var ClueTable = new GType(_ClueTable = {
         for (var i = 0; i < this._numClueLines; ++i) {
             // Rows and columns which are empty should be marked as
             // satisfied by default
-            if (this._clues[i].length == 0)
-                this._clueLineIsSatisfied.push(true);
-            else
-                this._clueLineIsSatisfied.push(false);
+            var clueLineSatisfied = false;
+            if (this._clues[i].length == 0) {
+                clueLineSatisfied = true;
+            }
+            this._clueLineIsSatisfied.push(clueLineSatisfied);
 
             for (var j = 0; j < this._clues[i].length; ++j) {
                 this._setClueSatisfied(i, j, false);
@@ -159,8 +161,8 @@ var ClueTable = new GType(_ClueTable = {
         var currentCount = 0;
 
         for (var x = columnStart, y = rowStart;
-            true;
-            x += columnIncrement, y += rowIncrement) {
+             true;
+             x += columnIncrement, y += rowIncrement) {
             var endReached = ((x >= this._numPixelColumns) ||
                               (y >= this._numPixelRows));
 
@@ -173,14 +175,15 @@ var ClueTable = new GType(_ClueTable = {
                                           isSatisfied: false});
                 }
 
-                if (endReached)
+                if (endReached) {
                     break;
+                }
 
                 currentColor = puzzlePixels[y][x];
                 currentCount = 0;
             }
 
-            currentCount++;
+            ++currentCount;
         }
 
         return singleLineClues;
@@ -268,32 +271,35 @@ var ClueTable = new GType(_ClueTable = {
     },
 
     _populateClues: function() {
-        for (var clueLineIndex = 0; clueLineIndex < this._numClueLines; ++clueLineIndex) {
+        for (var clueLineIndex = 0;
+             clueLineIndex < this._numClueLines;
+             ++clueLineIndex) {
             var array = this._clues[clueLineIndex];
 
-            for (var clueIndex = 0; clueIndex < this._maxClueLineLength; ++clueIndex) {
+            for (var clueIndex = 0;
+                 clueIndex < this._maxClueLineLength;
+                 ++clueIndex) {
                 var labelText = " ";
-                var arrayIndex = clueIndex - this._maxClueLineLength + array.length;
+                var arrayIndex =
+                    clueIndex - this._maxClueLineLength + array.length;
                 if (arrayIndex >= 0) {
                     labelText = array[arrayIndex].count.toString();
 
                     var labelColor = array[arrayIndex].color.toString(16);
-                    labelColor = "00000000".slice(0, -labelColor.length)
-                                    + labelColor;
+                    labelColor = "00000000".slice(0, -labelColor.length) +
+                                 labelColor;
                     labelColor = labelColor.slice(0, -2);
 
-                    labelText = "<span color='#"
-                                    + labelColor
-                                    + "'>"
-                                    + labelText
-                                    + "</span>";
+                    labelText = "<span color='#" +
+                                labelColor +
+                                "'>" +
+                                labelText +
+                                "</span>";
                 }
 
-                var label = new Gtk.Label({
-                                              label: labelText,
-                                              xalign: this.labelTextXAlign,
-                                              use_markup: true
-                                          });
+                var label = new Gtk.Label({label: labelText,
+                                           xalign: this.labelTextXAlign,
+                                           use_markup: true});
 
                 if (arrayIndex >= 0) {
                     array[arrayIndex].label = label;
@@ -328,18 +334,19 @@ var ClueTable = new GType(_ClueTable = {
             }
 
             for (var i = 0; i < this._clues[line].length; ++i) {
-                if (this._clues[line][i].color != singleLineClues[i].color
-                    || this._clues[line][i].count != singleLineClues[i].count) {
+                if (this._clues[line][i].color != singleLineClues[i].color ||
+                    this._clues[line][i].count != singleLineClues[i].count) {
                     this._clueLineIsSatisfied[line] = false;
                     break;
                 }
             }
         }
 
-        for(line in changedLines) {
+        for (line in changedLines) {
             line = parseInt(line);
-            var lineClues = this._generateSingleLineCluesOriented(
-                puzzlePixels, false, line);
+            var lineClues = this._generateSingleLineCluesOriented(puzzlePixels,
+                                                                  false,
+                                                                  line);
             this._markSatisfiedCluesInLine(line, lineClues);
         }
     },
@@ -376,8 +383,9 @@ var ClueTable = new GType(_ClueTable = {
             }
         }
 
-        if (this.allClueLinesAreSatisfied)
+        if (this.allClueLinesAreSatisfied) {
             this.signal.all_clues_satisfied.emit();
+        }
     },
 
     _onDraw: function() {
@@ -389,6 +397,7 @@ var _RowClueTable;
 var RowClueTable = new GType(_RowClueTable = {
     parent: ClueTable.type,
     name: "RowClueTable",
+
     class_init: function(klass, prototype) {
         prototype.labelTextXAlign = 1.0;
 
@@ -404,13 +413,14 @@ var RowClueTable = new GType(_RowClueTable = {
         var y = clueLineIndex;
 
         this.attach(label,
-                    x, x + 1,
-                    y, y + 1,
-                    Gtk.AttachOptions.EXPAND |
-                    Gtk.AttachOptions.FILL,
-                    Gtk.AttachOptions.EXPAND |
-                    Gtk.AttachOptions.FILL,
-                    5, 2);
+                    x,
+                    x + 1,
+                    y,
+                    y + 1,
+                    Gtk.AttachOptions.EXPAND | Gtk.AttachOptions.FILL,
+                    Gtk.AttachOptions.EXPAND | Gtk.AttachOptions.FILL,
+                    5,
+                    2);
     },
 
     _generateClues: function() {
@@ -451,8 +461,9 @@ var RowClueTable = new GType(_RowClueTable = {
     },
 
     _onDraw: function(widget, cairoContextStruct) {
-        if (this._highlightedPixel == null)
+        if (this._highlightedPixel == null) {
             return false;
+        }
 
         var cairoContext = new Cairo.Context.steal(cairoContextStruct);
         this._cairoContext = cairoContext; // FIXME: this is only to keep a ref
@@ -466,18 +477,20 @@ var RowClueTable = new GType(_RowClueTable = {
 
         var highlightEdgeThickness = 10.0 * this._numPixelRows / height;
 
-        var pattern = new Cairo.LinearGradient(
-            0, this._highlightedPixel.y,
-            0, this._highlightedPixel.y + 1);
+        var pattern = new Cairo.LinearGradient(0,
+                                               this._highlightedPixel.y,
+                                               0,
+                                               this._highlightedPixel.y + 1);
         cairoContext.set_source(pattern);
         pattern.add_color_stop_rgba(0.0, 0.5, 0.5, 0.5, 1.0);
-        pattern.add_color_stop_rgba(highlightEdgeThickness,
-                                    1.0, 1.0, 1.0, 0.0);
+        pattern.add_color_stop_rgba(highlightEdgeThickness, 1.0, 1.0, 1.0, 0.0);
         pattern.add_color_stop_rgba(1 - highlightEdgeThickness,
-                                    1.0, 1.0, 1.0, 0.0);
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    0.0);
         pattern.add_color_stop_rgba(1.0, 0.5, 0.5, 0.5, 1.0);
-        cairoContext.rectangle(0, this._highlightedPixel.y,
-                               1, 1);
+        cairoContext.rectangle(0, this._highlightedPixel.y, 1, 1);
         cairoContext.fill();
         cairoContext.restore();
 
@@ -489,6 +502,7 @@ var _ColumnClueTable;
 var ColumnClueTable = new GType(_ColumnClueTable = {
     parent: ClueTable.type,
     name: "ColumnClueTable",
+
     class_init: function(klass, prototype) {
         prototype.labelTextXAlign = 0.5;
 
@@ -504,13 +518,14 @@ var ColumnClueTable = new GType(_ColumnClueTable = {
         var y = clueIndex;
 
         this.attach(label,
-                    x, x + 1,
-                    y, y + 1,
-                    Gtk.AttachOptions.EXPAND |
-                    Gtk.AttachOptions.FILL,
-                    Gtk.AttachOptions.EXPAND |
-                    Gtk.AttachOptions.FILL,
-                    5, 2);
+                    x,
+                    x + 1,
+                    y,
+                    y + 1,
+                    Gtk.AttachOptions.EXPAND | Gtk.AttachOptions.FILL,
+                    Gtk.AttachOptions.EXPAND | Gtk.AttachOptions.FILL,
+                    5,
+                    2);
     },
 
     _generateClues: function() {
@@ -551,8 +566,9 @@ var ColumnClueTable = new GType(_ColumnClueTable = {
     },
 
     _onDraw: function(widget, cairoContextStruct) {
-        if (this._highlightedPixel == null)
+        if (this._highlightedPixel == null) {
             return false;
+        }
 
         var cairoContext = new Cairo.Context.steal(cairoContextStruct);
         this._cairoContext = cairoContext; // FIXME: this is only to keep a ref
@@ -566,18 +582,20 @@ var ColumnClueTable = new GType(_ColumnClueTable = {
 
         var highlightEdgeThickness = 10.0 * this._numPixelColumns / width;
 
-        var pattern = new Cairo.LinearGradient(
-            this._highlightedPixel.x, 0,
-            this._highlightedPixel.x + 1, 0);
+        var pattern = new Cairo.LinearGradient(this._highlightedPixel.x,
+                                               0,
+                                               this._highlightedPixel.x + 1,
+                                               0);
         cairoContext.set_source(pattern);
         pattern.add_color_stop_rgba(0.0, 0.5, 0.5, 0.5, 1.0);
-        pattern.add_color_stop_rgba(highlightEdgeThickness,
-                                    1.0, 1.0, 1.0, 0.0);
+        pattern.add_color_stop_rgba(highlightEdgeThickness, 1.0, 1.0, 1.0, 0.0);
         pattern.add_color_stop_rgba(1 - highlightEdgeThickness,
-                                    1.0, 1.0, 1.0, 0.0);
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    0.0);
         pattern.add_color_stop_rgba(1.0, 0.5, 0.5, 0.5, 1.0);
-        cairoContext.rectangle(this._highlightedPixel.x, 0,
-                               1, 1);
+        cairoContext.rectangle(this._highlightedPixel.x, 0, 1, 1);
         cairoContext.fill();
         cairoContext.restore();
 
