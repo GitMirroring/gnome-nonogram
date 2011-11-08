@@ -1,0 +1,55 @@
+Coding Standard
+===============
+
+- Use only spaces and not tabs.
+- Use 4-space indentation to demarcate blocks.
+- Always declare variables before using them.
+
+var widget;
+
+- Use 'const' keyword for constants
+
+const GLib = imports.gi.GLib;
+
+- Use prepend '_' before identifiers of members meant to be private
+
+this._state = true; // Private
+this.state = true; // Public
+this._func = function() {} // Private
+this.func = function() {} // Public
+
+- Use the following hack for defining GType classes
+
+const Utils = imports.utils;
+
+var _MyWidget;
+var MyWidget = new GType(_MyWidget = {
+    parent: Gtk.Widget.type,
+    name: "MyWidget",
+
+    signals: xxx,
+
+    properties: xxx,
+
+    _privateVar: null,
+
+    publicVar: null,
+
+    class_init: function(klass, prototype) {
+        Utils.classInitBoilerplate(klass, prototype, _MyWidget);
+    },
+
+    init: function() {
+    },
+
+    _privateFunc: function() {
+    },
+
+    publicFunc: function() {
+    }
+});
+
+- Use a space after 'for', 'if' and 'switch'
+- No space after a 'function' or function name in a function call
+- Binary operators have space on either side
+- Parenthesis open on the same line as the function, for, if etc.
