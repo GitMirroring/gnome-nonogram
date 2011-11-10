@@ -28,13 +28,28 @@ defaultsetdir = $(pkgdatadir)/puzzles/0020_Default
 
 dist_defaultset_DATA = \
 	balaji.png \
+	bear.png \
+	blue-bird.png \
+	camel.png \
 	cardio.png \
+	dolphin.png \
 	evil-octopus.png \
+	giraffe.png \
+	halloween.png \
 	hot-air.png \
 	leisure-and-warmth.png \
 	marvin.png \
+	orange.png \
+	phone.png \
+	pig.png \
 	rookie.png \
 	rosie.png \
+	seahorse.png \
+	smiley.png \
+	spring-flower.png \
+	star.png \
 	starship-enterprise.png \
 	strings.png \
+	tortoise.png \
+	tree.png \
 	$(NULL)
