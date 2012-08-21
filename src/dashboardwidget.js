@@ -101,10 +101,22 @@ var DashboardWidget = new GType(_DashboardWidget = {
     },
 
     _isValidPuzzleSet: function(directory, fileInfo) {
-        var fileType = fileInfo.get_file_type();
-        var accept = false;
-        if (fileType == Gio.FileType.DIRECTORY)
-            accept = true;
+        // FIXME: Since fileIfo.get_file_type() is returning junk, we are using
+        // an alternate method.
+        // We are now checking if the file has non-zero children upon
+        // enumerating. If there are zero children, it is not a directory.
+        // This also has a useful side-effect of not showing empty directories
+        // in the dashboard
+        var absolutePath = directory.resolve_relative_path(
+            fileInfo.get_name()).get_path();
+
+        var file = Gio.file_new_for_path(absolutePath);
+        var enumerator = file.enumerate_children();
+
+        var accept = true;
+        if(enumerator.next_file() == null)
+            accept = false;
+
         return accept;
     },
 
