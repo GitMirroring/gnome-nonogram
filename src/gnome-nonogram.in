@@ -25,5 +25,13 @@
 
 # %GENERATED_FILE_WARNING% # To put a warning in the output file
 
+SEED_AVAILABLE=`which seed`
+if [ -z "$SEED_AVAILABLE" ]; then
+    printf "Error: This game needs seed to run.\n" 1>&2
+    printf "Error: Unable to run seed.\n" 1>&2
+    printf "Error: Please check if you have seed installed.\n" 1>&2
+    exit
+fi
+
 export XDG_DATA_DIRS="%datadir%:${XDG_DATA_DIRS}"
 /usr/bin/env seed %pkgdatadir%/main.js $@
