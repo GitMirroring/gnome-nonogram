@@ -21,13 +21,13 @@
 # along with GNOME Nonogram. If not, see <http://www.gnu.org/licenses/>.
 #
 
-include $(top_srcdir)/gnome-doc-utils.make
+@YELP_HELP_RULES@
 
 NULL =
 
-DOC_ID = gnome-nonogram
+HELP_ID = gnome-nonogram
 
-DOC_PAGES = \
+HELP_FILES = \
 	index.page \
 	introduction.page \
 	rules.page \
@@ -48,7 +48,7 @@ DOC_PAGES = \
 	when_you_start.page \
 	$(NULL)
 
-DOC_FIGURES = \
+HELP_MEDIA = \
 	figures/main-window-dashboard.png \
 	figures/main-window-game-view.png \
 	figures/rules1.png \
@@ -91,7 +91,5 @@ DOC_FIGURES = \
 	figures/tutorial11-2.png \
 	$(NULL)
 
-DOC_LINGUAS = \
+HELP_LINGUAS = \
 	$(NULL)
-
-dist-hook: doc-dist-hook

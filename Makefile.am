@@ -29,10 +29,6 @@ SUBDIRS = \
 	src \
 	$(NULL)
 
-EXTRA_DIST = \
-	gnome-doc-utils.make \
-	$(NULL)
-
 DISTCLEANFILES = \
 	$(NULL)
 
