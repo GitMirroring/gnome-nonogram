@@ -9,8 +9,8 @@ Build-Depends: cdbs,
                libseed-gtk3-dev (>= 3.2),
 Standards-Version: 3.9.2
 Homepage: https://savannah.nongnu.org/projects/gnome-nonogram/
-Vcs-Bzr: http://bzr.savannah.nongnu.org/gnome-nonogram/branch
-Vcs-Browser: http://bzr.savannah.gnu.org/lh/gnome-nonogram
+Vcs-Git: https://git.savannah.nongnu.org/git/gnome-nonogram.git
+Vcs-Browser: https://git.savannah.nongnu.org/cgit/gnome-nonogram.git
 
 Package: gnome-nonogram
 Architecture: any
