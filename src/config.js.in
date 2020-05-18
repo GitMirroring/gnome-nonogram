@@ -23,20 +23,20 @@
 
 // %GENERATED_FILE_WARNING% // To put a warning in the output file
 
-const GLib = imports.gi.GLib;
+var GLib = imports.gi.GLib;
 
-const dataDir = "%pkgdatadir%";
-const uiDataDir = GLib.build_filenamev([dataDir, "ui"]);
-const puzzlesDataDir = GLib.build_filenamev([dataDir, "puzzles"]);
-const iconsDataDir = GLib.build_filenamev([dataDir, "icons"]);
+var dataDir = "%pkgdatadir%";
+var uiDataDir = GLib.build_filenamev([dataDir, "ui"]);
+var puzzlesDataDir = GLib.build_filenamev([dataDir, "puzzles"]);
+var iconsDataDir = GLib.build_filenamev([dataDir, "icons"]);
 
-const libDir = "%pkglibdir%";
-const version = "%VERSION%";
+var libDir = "%pkglibdir%";
+var version = "%VERSION%";
 
-const userDataDir = GLib.build_filenamev([GLib.get_user_data_dir(),
+var userDataDir = GLib.build_filenamev([GLib.get_user_data_dir(),
                                           "gnome-nonogram"]);
-const saveDataDir = GLib.build_filenamev([userDataDir, "save"]);
+var saveDataDir = GLib.build_filenamev([userDataDir, "save"]);
 
-const saveIntervalMilliseconds = 1000;
+var saveIntervalMilliseconds = 1000;
 
-const dashboardPuzzleIconSize = 128;
+var dashboardPuzzleIconSize = 128;
