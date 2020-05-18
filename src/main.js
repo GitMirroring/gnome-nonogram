@@ -24,7 +24,6 @@
 imports.gi.versions.Gtk = "3.0";
 
 const Gtk = imports.gi.Gtk;
-const GtkBuilder = imports.gtkbuilder; // Seed fixes for GtkBuilder
 
 const Config = imports.config;
 

@@ -24,7 +24,6 @@
 const Lang = imports.lang;
 const GLib = imports.gi.GLib;
 const Gtk = imports.gi.Gtk;
-const GtkBuilder = imports.gtkbuilder;
 
 const Config = imports.config;
 const Utils = imports.utils;
