@@ -62,11 +62,11 @@ GENERATED_FILES = \
 
 $(GENERATED_FILES):: % : %.in Makefile
 	$(AM_V_GEN) $(SED) \
-		-e "s|%datadir%|$(datadir)|" \
-		-e "s|%pkgdatadir%|$(pkgdatadir)|" \
-		-e "s|%pkglibdir%|$(pkglibdir)|" \
-		-e "s|%VERSION%|$(VERSION)|" \
-		-e "s|%GENERATED_FILE_WARNING%.*$$|Generated from $<, DO NOT EDIT|" $< > $@
+		-e "s|%datadir%|$(datadir)|g" \
+		-e "s|%pkgdatadir%|$(pkgdatadir)|g" \
+		-e "s|%pkglibdir%|$(pkglibdir)|g" \
+		-e "s|%VERSION%|$(VERSION)|g" \
+		-e "s|%GENERATED_FILE_WARNING%.*$$|Generated from $<, DO NOT EDIT|g" $< > $@
 
 CLEANFILES = \
 	$(GENERATED_FILES) \
